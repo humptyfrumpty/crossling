@@ -26,7 +26,6 @@ export function validatePuzzle(p, file, { date, region } = {}) {
   if (region && p.region !== region) e(`region "${p.region}" does not match file name ${region}`);
   if (!Number.isInteger(p.number) || p.number < 1) e('number must be a positive integer');
   if (!text(p.keystone)) e('keystone is missing');
-  if (!text(p.riddle)) e('riddle is missing');
   if (!text(p.roots)) e('roots paragraph is missing');
 
   const want = langsOf(p.region);
@@ -52,7 +51,7 @@ export function validatePuzzle(p, file, { date, region } = {}) {
 
   const twists = want.filter((l) => p.entries?.[l]?.soundNote);
   if (twists.length > 1) e(`only one tricky-sounding word per puzzle; soundNote is on ${twists.join(', ')}`);
-  if (p.entries?.en?.soundNote) e('en: the mystery word cannot have a soundNote');
+  if (p.entries?.en?.soundNote) e('en: the English word is shown, so it cannot have a soundNote');
 
   if (!out.length) {
     const n = buildTiles(p).length;

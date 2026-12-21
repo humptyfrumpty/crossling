@@ -1,6 +1,6 @@
 # Crossling
 
-A daily multilingual word mixup: one keystone word, five languages, one shared pile of letters. Players sort the tiles into a row per language; English is the mystery row, clued only by the riddle.
+A daily multilingual word mixup: one keystone word, five languages, one shared pile of letters. Today's English word is shown at the top, and players sort the tiles into its Spanish, French, German and Italian versions, one row per language.
 
 - Creative direction: the Crossling creative direction brief
 - Build plan: the Crossling production roadmap
@@ -41,7 +41,7 @@ Each day is one JSON file per region. Answers are plain capitals (what goes on t
 ```json
 {
   "date": "2026-12-08", "region": "europe", "number": 3,
-  "keystone": "Heart", "riddle": "It skips a beat when you’re in love.",
+  "keystone": "Heart",
   "entries": {
     "en": { "answer": "HEART", "display": "heart" },
     "es": { "answer": "CORAZON", "display": "corazón", "clue": "…",
@@ -57,7 +57,7 @@ Each day is one JSON file per region. Answers are plain capitals (what goes on t
 
 A full row checks itself. If it's wrong, letters in the right spot stay and the rest go back to the pile.
 
-Hear it is the only hint: tapping a row's language plays that word. Written pronunciation appears only on the "you learned" card, never during the puzzle. Hearing counts as a hint once per row, before the row is solved, and keeps the row's colour in the share. The English row is the mystery word, so it stays silent; `HEAR_MYSTERY` in `src/game/engine.js` changes that.
+Hear it is the only hint: tapping a row's language plays that word. Written pronunciation appears only on the "you learned" card, never during the puzzle. Hearing counts as a hint once per row, before the row is solved, and keeps the row's colour in the share. English is the word shown at the top, so it has no row and nothing to hear.
 
 `soundNote` marks the one word per puzzle that doesn't sound like it's spelled (eau: "oh"); the note shows on the learn card. `audio` points to a recorded native-speaker file under `public/`; without one the device's own voice reads the word.
 

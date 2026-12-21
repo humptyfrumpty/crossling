@@ -31,19 +31,34 @@ export function shuffle(a, rng = Math.random) {
   return a;
 }
 
-export function newState(p, rng) {
+// given: languages shown already solved at the start (the game passes ['en']: today's English word is shown).
+// Their tiles sit in their row, so they never appear in the pile.
+export function newState(p, rng, { given = [] } = {}) {
   const tiles = buildTiles(p);
-  return {
+  const st = {
     order: shuffle(tiles.map((_, i) => i), rng),
     // one slot per letter; null is an empty slot, a number is a tile from the pile
     rows: Object.fromEntries(order(p).map((l) => [l, Array(answer(p, l).length).fill(null)])),
-    solved: [], hints: {}, t: 0, done: false, act: 'en'
+    solved: [], given: [], hints: {}, t: 0, done: false, act: 'en'
   };
+  let start = 0;
+  for (const l of order(p)) {
+    const n = answer(p, l).length;
+    if (given.includes(l)) {
+      st.rows[l] = Array.from({ length: n }, (_, j) => start + j);
+      st.solved.push(l);
+      st.given.push(l);
+    }
+    start += n;
+  }
+  st.act = order(p).find((l) => !st.solved.includes(l));
+  return st;
 }
 
 // A saved state is only reused if it still matches the puzzle's tiles.
-export function isValidState(p, st) {
-  const ok = !!(st && Array.isArray(st.order) && st.order.length === buildTiles(p).length && st.rows);
+export function isValidState(p, st, { given = [] } = {}) {
+  const ok = !!(st && Array.isArray(st.order) && st.order.length === buildTiles(p).length && st.rows
+    && (st.given || []).join() === given.join());
   if (!ok) return false;
   st.hints ||= {}; // states saved before hints existed
   for (const l of order(p)) { // states saved before rows had fixed slots: pad with empty slots
@@ -54,9 +69,8 @@ export function isValidState(p, st) {
 }
 
 // The only hint at launch: tap a row's language to hear its word, any time.
-// The English row is the mystery word, so it stays silent while HEAR_MYSTERY is false.
-export const HEAR_MYSTERY = false;
-export const canHear = (l) => l !== 'en' || HEAR_MYSTERY;
+// English is the word shown at the top, so there is nothing to hear for it.
+export const canHear = (l) => l !== 'en';
 export const heard = (st, l) => !!st.hints?.[l];
 
 // Record that a row's word was heard. Counts as a hint once per row, only before it is solved.
@@ -154,15 +168,16 @@ export const fmtTime = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart
 // Spoiler-free share: squares in the order each language was solved.
 // Hearing a word counts as a hint but keeps the colour.
 export function shareText(p, st) {
-  const squares = st.solved.map((l) => LANGS[l].square).join('');
+  const solvedByPlayer = st.solved.filter((l) => !(st.given || []).includes(l));
+  const squares = solvedByPlayer.map((l) => LANGS[l].square).join('');
   const n = hintCount(st);
   const hints = n ? `${n} hint${n > 1 ? 's' : ''}` : 'no hints';
-  const first = st.solved[0] ? LANGS[st.solved[0]].name : '';
+  const first = solvedByPlayer[0] ? LANGS[solvedByPlayer[0]].name : '';
   return `Crossling #${p.number} · ${REGIONS[p.region].name}\n${squares}\nCracked ${first} first · ${fmtTime(st.t)} · ${hints}`;
 }
 
 export function clueFor(p, l) {
-  return l === 'en' ? 'Solve the riddle above' : p.entries[l].clue;
+  return p.entries[l].clue ?? '';
 }
 
 

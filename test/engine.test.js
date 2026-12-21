@@ -87,11 +87,10 @@ test('tapping a language to hear it is the only hint, counted once per row', () 
   assert.equal(E.hintCount(st), 1);
 });
 
-test('the mystery English row stays silent', () => {
-  const st = E.newState(heart, seeded());
+test('English, the word shown at the top, has nothing to hear', () => {
+  const st = E.newState(heart, seeded(), { given: ['en'] });
   assert.equal(E.canHear('en'), false);
   assert.equal(E.hear(st, 'en'), null);
-  assert.equal(E.clueFor(heart, 'en'), 'Solve the riddle above');
 });
 
 test('hearing a solved word is free', () => {
@@ -137,4 +136,17 @@ test('solveAll finishes a half-done puzzle using every tile once', () => {
   assert.equal(st.done, true);
   assert.equal(E.placed(st).size, tiles.length);
   for (const l of E.order(heart)) assert.equal(E.rowWord(st, tiles, l), E.answer(heart, l));
+});
+
+test('English-shown mode: English starts solved and its letters are out of the pile', () => {
+  const tiles = E.buildTiles(heart), mode = { given: ['en'] }, st = E.newState(heart, seeded(), mode);
+  assert.deepEqual(st.solved, ['en']);
+  assert.equal(E.rowWord(st, tiles, 'en'), 'HEART');
+  assert.equal(tiles.length - E.placed(st).size, 21);
+  assert.notEqual(st.act, 'en');
+  for (const l of ['fr', 'es', 'de', 'it']) solveRow(heart, st, tiles, l);
+  assert.equal(st.done, true);
+  assert.match(E.shareText(heart, st), /^Crossling #3 · European\n🟦🟥🟨🟩\nCracked French first/);
+  assert.ok(E.isValidState(heart, st, mode));
+  assert.ok(!E.isValidState(heart, st)); // a save from the other mode starts fresh
 });

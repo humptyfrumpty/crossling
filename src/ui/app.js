@@ -11,6 +11,8 @@ const $ = (id) => document.getElementById(id);
 const DAYS_SHOWN = 3;
 // Playtest builds only (npm run build:playtest): buttons to solve a puzzle at once and to replay it.
 const PLAYTEST = import.meta.env.VITE_PLAYTEST === '1';
+// Today's English word is shown from the start; players solve the other languages.
+const MODE = { given: ['en'] };
 
 let store, region, dates, p, tiles, st, timer = null;
 
@@ -30,7 +32,7 @@ async function show(date) {
   stopClock();
   p = await loadPuzzle(date, region);
   tiles = G.buildTiles(p);
-  st = G.isValidState(p, store[key()]) ? store[key()] : (store[key()] = G.newState(p));
+  st = G.isValidState(p, store[key()], MODE) ? store[key()] : (store[key()] = G.newState(p, undefined, MODE));
   persist();
   $('msg').textContent = '';
   renderDays();
@@ -50,12 +52,9 @@ function renderDays() {
   }).join('');
 }
 
-function riddleHTML() {
+function wordHTML() {
   const when = new Date(p.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-  const head = `<small>Puzzle ${p.number} · ${when}</small>`;
-  // Mystery reveal: once English lands, the riddle line becomes the word.
-  if (st.solved.includes('en')) return `${head}<span class="word">${esc(p.keystone)}</span><small class="was">${esc(p.riddle)}</small>`;
-  return `${head}${esc(p.riddle)}`;
+  return `<small>Puzzle ${p.number} · ${when}</small><span class="lead">Today’s word</span><span class="word">${esc(p.keystone)}</span>`;
 }
 
 function slotsHTML(l, solved, on) {
@@ -74,15 +73,16 @@ function slotsHTML(l, solved, on) {
 
 function render(pop) {
   const used = G.placed(st);
-  const riddle = riddleHTML();
-  if ($('riddle').innerHTML !== riddle) $('riddle').innerHTML = riddle; // keeps the reveal animation to once
-  $('rows').innerHTML = G.order(p).map((l) => {
+  const word = wordHTML();
+  if ($('word').innerHTML !== word) $('word').innerHTML = word;
+  // The English word sits at the top, so its row isn't repeated.
+  $('rows').innerHTML = G.order(p).filter((l) => !(st.given || []).includes(l)).map((l) => {
     const e = p.entries[l], ok = st.solved.includes(l), on = st.act === l && !st.done;
-    const clue = ok ? (l === 'en' ? p.keystone : e.display) : G.clueFor(p, l);
+    // A solved row's tiles already spell the word (with accents), so no clue line under it.
     const cls = `row${on ? ' on' : ''}${ok ? ' solved' : ''}${ok && LANGS[l].dark ? ' dk' : ''}${pop === l ? ' pop' : ''}`;
     return `<div class="${cls}" data-row="${l}" role="button" tabindex="0" aria-label="${LANGS[l].name} row, ${e.answer.length} letters${ok ? ', solved' : ''}">`
       + `${G.canHear(l) ? hearTagHTML(l) : tagHTML(l)}<span class="slots">${slotsHTML(l, ok, on)}</span>`
-      + `<span class="clue">${ok ? '✓ ' : ''}${esc(clue)}${ok ? '' : ` <span class="len">(${e.answer.length})</span>`}</span></div>`;
+      + (ok ? '' : `<span class="clue">${esc(G.clueFor(p, l))} <span class="len">(${e.answer.length})</span></span>`) + '</div>';
   }).join('');
   const left = st.order.filter((t) => !used.has(t));
   $('pile').innerHTML = left.length
@@ -106,7 +106,7 @@ function after(result) {
   if (!result) return;
   if (result.type === 'solved') {
     const l = result.lang;
-    $('msg').textContent = l === 'en' ? `The mystery word is ${p.keystone}!` : `${LANGS[l].name}: ${p.entries[l].display} ✓`;
+    $('msg').textContent = ''; // the row's colour and the tiles say it; English also shows at the top
     track('row_solved', { lang: l, position: st.solved.length });
     if (result.done) {
       stopClock();
