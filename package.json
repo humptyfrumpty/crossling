@@ -1,0 +1,16 @@
+{
+  "name": "crossling",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run validate && vite build",
+    "preview": "vite preview",
+    "validate": "node tools/validate-puzzle.js",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "vite": "^8.4.5"
+  }
+}
