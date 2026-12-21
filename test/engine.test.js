@@ -1,0 +1,116 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import * as E from '../src/game/engine.js';
+import { validatePuzzle } from '../tools/validate-puzzle.js';
+
+const load = (d) => JSON.parse(fs.readFileSync(new URL(`../public/puzzles/${d}/europe.json`, import.meta.url), 'utf8'));
+const heart = load('2026-12-08');
+const seeded = () => { let s = 1; return () => ((s = (s * 16807) % 2147483647) / 2147483647); };
+
+function solveRow(p, st, tiles, l) {
+  E.selectRow(st, l);
+  let r;
+  for (const ch of E.answer(p, l)) r = E.typeKey(p, st, tiles, ch);
+  return r;
+}
+
+test('plain() strips accents and ligatures to the typed tiles', () => {
+  assert.equal(E.plain('corazón'), 'CORAZON');
+  assert.equal(E.plain('cœur'), 'COEUR');
+  assert.equal(E.plain('Straße'), 'STRASSE');
+});
+
+test('pile holds every letter of all five answers', () => {
+  assert.equal(E.buildTiles(heart).length, 26);
+});
+
+test('solving all five rows finishes the puzzle', () => {
+  const tiles = E.buildTiles(heart), st = E.newState(heart, seeded());
+  const results = E.order(heart).map((l) => solveRow(heart, st, tiles, l));
+  assert.ok(results.every((r) => r.type === 'solved'));
+  assert.equal(st.done, true);
+  assert.equal(E.placed(st).size, tiles.length);
+});
+
+test('a wrong full row stays put and is reported', () => {
+  const tiles = E.buildTiles(heart), st = E.newState(heart, seeded());
+  E.selectRow(st, 'de'); // HERZ
+  let r;
+  for (const ch of 'HERA') r = E.typeKey(heart, st, tiles, ch);
+  assert.equal(r.type, 'wrong');
+  assert.equal(st.rows.de.length, 4);
+  assert.ok(!st.solved.includes('de'));
+});
+
+test('reveal fills the next correct letter and marks the row', () => {
+  const tiles = E.buildTiles(heart), st = E.newState(heart, seeded());
+  E.selectRow(st, 'es');
+  E.typeKey(heart, st, tiles, 'C');
+  E.typeKey(heart, st, tiles, 'X'); // no X tile: ignored
+  E.typeKey(heart, st, tiles, 'A'); // wrong second letter
+  E.reveal(heart, st, tiles);
+  assert.equal(E.rowWord(st, tiles, 'es'), 'CO');
+  assert.equal(st.rev, 1);
+  assert.deepEqual(st.revRows, ['es']);
+});
+
+test('share text hides the word and lists solve order', () => {
+  const tiles = E.buildTiles(heart), st = E.newState(heart, seeded());
+  for (const l of ['de', 'en', 'es', 'fr', 'it']) solveRow(heart, st, tiles, l);
+  const s = E.shareText(heart, st);
+  assert.match(s, /^Crossling #3 · European\n🟨🟪🟥🟦🟩\nCracked German first/);
+  assert.ok(!/heart/i.test(s));
+});
+
+test('tapping a language to hear it is the only hint, counted once per row', () => {
+  const water = load('2026-12-06'), st = E.newState(water, seeded());
+  assert.equal(E.heard(st, 'fr'), false);
+  assert.equal(E.hear(st, 'fr').counted, true);
+  assert.equal(E.hear(st, 'fr').counted, false); // replaying is free
+  assert.equal(E.heard(st, 'fr'), true);
+  assert.equal(E.soundText(water, 'fr'), 'oh');
+  assert.equal(E.hintCount(st), 1);
+});
+
+test('the mystery English row stays silent', () => {
+  const st = E.newState(heart, seeded());
+  assert.equal(E.canHear('en'), false);
+  assert.equal(E.hear(st, 'en'), null);
+  assert.equal(E.clueFor(heart, 'en'), 'Solve the riddle above');
+});
+
+test('hearing a solved word is free', () => {
+  const tiles = E.buildTiles(heart), st = E.newState(heart, seeded());
+  solveRow(heart, st, tiles, 'de');
+  assert.equal(E.hear(st, 'de').counted, false);
+  assert.equal(E.hintCount(st), 0);
+});
+
+test('hearing a word keeps its colour in the share', () => {
+  const tiles = E.buildTiles(heart), st = E.newState(heart, seeded());
+  E.hear(st, 'de');
+  for (const l of ['de', 'en', 'es', 'fr', 'it']) solveRow(heart, st, tiles, l);
+  assert.match(E.shareText(heart, st), /^Crossling #3 · European\n🟨🟪🟥🟦🟩\n.*· 1 hint$/);
+});
+
+test('states saved before hints existed still load', () => {
+  const st = E.newState(heart, seeded());
+  delete st.hints;
+  assert.ok(E.isValidState(heart, st));
+  assert.deepEqual(st.hints, {});
+});
+
+test('validator accepts the sample days and catches mistakes', () => {
+  for (const d of ['2026-12-06', '2026-12-07', '2026-12-08']) assert.deepEqual(validatePuzzle(load(d)), []);
+  const bad = structuredClone(heart);
+  bad.entries.es.display = 'corazon';
+  bad.entries.es.answer = 'CORAZN';
+  bad.entries.fr.clue = 'The French word for heart';
+  bad.entries.de.soundNote = 'Z says ts.';
+  bad.entries.it.soundNote = 'Two vowels together.';
+  const msgs = validatePuzzle(bad).join('\n');
+  assert.match(msgs, /es: display/);
+  assert.match(msgs, /fr: clue must not/);
+  assert.match(msgs, /only one tricky-sounding word/);
+});

@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-07",
+  "region": "europe",
+  "number": 2,
+  "keystone": "Friend",
+  "riddle": "The person you call at 2 a.m.",
+  "entries": {
+    "en": {
+      "answer": "FRIEND",
+      "display": "friend"
+    },
+    "es": {
+      "answer": "AMIGO",
+      "display": "amigo",
+      "clue": "“Hola, ___!” in a hundred western films",
+      "learn": {
+        "art": "el amigo · la amiga",
+        "say": "ah-MEE-go",
+        "ipa": "aˈmi.ɣo",
+        "tip": "Change -o to -a for a female friend.",
+        "ex": "Ella es mi mejor amiga.",
+        "tr": "She is my best friend."
+      }
+    },
+    "fr": {
+      "answer": "AMI",
+      "display": "ami",
+      "clue": "“Mon ___”, said to a pal",
+      "learn": {
+        "art": "un ami · une amie",
+        "say": "ah-MEE",
+        "ipa": "a.mi",
+        "tip": "Ami and amie sound the same. Before a vowel it is always “mon”: mon amie.",
+        "ex": "C’est mon meilleur ami.",
+        "tr": "He’s my best friend."
+      }
+    },
+    "de": {
+      "answer": "FREUND",
+      "display": "Freund",
+      "clue": "The English word, with E-U where English has I-E",
+      "learn": {
+        "art": "der Freund · die Freundin",
+        "say": "FROYNT",
+        "ipa": "fʁɔʏ̯nt",
+        "tip": "“Mein Freund” can also mean my boyfriend. For just a friend, say “ein Freund von mir”.",
+        "ex": "Das ist ein Freund von mir.",
+        "tr": "That’s a friend of mine."
+      }
+    },
+    "it": {
+      "answer": "AMICO",
+      "display": "amico",
+      "clue": "Like the Spanish word, with a C instead of a G",
+      "learn": {
+        "art": "l’amico · l’amica",
+        "say": "ah-MEE-ko",
+        "ipa": "aˈmi.ko",
+        "tip": "The plural is amici, with a soft “chee” sound.",
+        "ex": "Siamo amici da anni.",
+        "tr": "We’ve been friends for years."
+      }
+    }
+  },
+  "roots": "Amigo, ami and amico come from Latin amicus, a cousin of amare, “to love”. Freund and friend come from an old Germanic verb that also meant “to love”. Two families, one idea."
+}

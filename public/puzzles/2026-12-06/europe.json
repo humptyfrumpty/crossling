@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-06",
+  "region": "europe",
+  "number": 1,
+  "keystone": "Water",
+  "riddle": "Covers most of the planet, and most of you.",
+  "entries": {
+    "en": {
+      "answer": "WATER",
+      "display": "water"
+    },
+    "es": {
+      "answer": "AGUA",
+      "display": "agua",
+      "clue": "Mexican street drink: ___ fresca",
+      "learn": {
+        "art": "el agua · feminine",
+        "say": "AH-gwah",
+        "ipa": "ˈa.ɣwa",
+        "tip": "It is feminine, but takes “el” because it starts with a stressed a.",
+        "ex": "¿Me das un vaso de agua?",
+        "tr": "Could you give me a glass of water?"
+      }
+    },
+    "fr": {
+      "answer": "EAU",
+      "display": "eau",
+      "clue": "Perfume counters sell ___ de toilette",
+      "soundNote": "Three letters, one sound: oh.",
+      "learn": {
+        "art": "l’eau · feminine",
+        "say": "oh",
+        "ipa": "o",
+        "tip": "Three letters, one sound. The plural “eaux” sounds the same.",
+        "ex": "Une bouteille d’eau, s’il vous plaît.",
+        "tr": "A bottle of water, please."
+      }
+    },
+    "de": {
+      "answer": "WASSER",
+      "display": "Wasser",
+      "clue": "The English word with a double S, said with a V sound",
+      "learn": {
+        "art": "das Wasser · neuter",
+        "say": "VAH-ser",
+        "ipa": "ˈvasɐ",
+        "tip": "German W is said like an English V. Nouns always start with a capital.",
+        "ex": "Ich trinke viel Wasser.",
+        "tr": "I drink a lot of water."
+      }
+    },
+    "it": {
+      "answer": "ACQUA",
+      "display": "acqua",
+      "clue": "Latin “aqua” with a C slipped in",
+      "learn": {
+        "art": "l’acqua · feminine",
+        "say": "AHK-kwah",
+        "ipa": "ˈak.kwa",
+        "tip": "Hold the double consonant: “ak” then “kwa”.",
+        "ex": "Un bicchiere d’acqua, per favore.",
+        "tr": "A glass of water, please."
+      }
+    }
+  },
+  "roots": "Agua, acqua and eau all come from Latin aqua. French wore it down over centuries until only one sound was left. Wasser and water share an old Germanic root, which is why they still look like twins."
+}

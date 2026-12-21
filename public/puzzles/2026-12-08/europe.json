@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-08",
+  "region": "europe",
+  "number": 3,
+  "keystone": "Heart",
+  "riddle": "It skips a beat when you’re in love.",
+  "entries": {
+    "en": {
+      "answer": "HEART",
+      "display": "heart"
+    },
+    "es": {
+      "answer": "CORAZON",
+      "display": "corazón",
+      "clue": "Begins like “core”; the stress falls on the end",
+      "learn": {
+        "art": "el corazón · masculine",
+        "say": "ko-rah-SOHN",
+        "ipa": "ko.ɾaˈson",
+        "tip": "The accent marks the stress. In Spain the z sounds like “th”: ko-rah-THON.",
+        "ex": "Te quiero con todo mi corazón.",
+        "tr": "I love you with all my heart."
+      }
+    },
+    "fr": {
+      "answer": "COEUR",
+      "display": "cœur",
+      "clue": "Learn it “par ___” and you know it by heart",
+      "learn": {
+        "art": "le cœur · masculine",
+        "say": "kur, lips rounded",
+        "ipa": "kœʁ",
+        "tip": "Œ is an o and an e joined into one letter.",
+        "ex": "Je le connais par cœur.",
+        "tr": "I know it by heart."
+      }
+    },
+    "de": {
+      "answer": "HERZ",
+      "display": "Herz",
+      "clue": "Short and sharp: four letters, ends in Z",
+      "learn": {
+        "art": "das Herz · neuter",
+        "say": "HAIRTS",
+        "ipa": "hɛʁts",
+        "tip": "German Z is always “ts”, like at the end of “cats”.",
+        "ex": "Mein Herz schlägt schneller.",
+        "tr": "My heart is beating faster."
+      }
+    },
+    "it": {
+      "answer": "CUORE",
+      "display": "cuore",
+      "clue": "Rhymes with “amore” in a thousand songs",
+      "learn": {
+        "art": "il cuore · masculine",
+        "say": "KWOH-reh",
+        "ipa": "ˈkwɔ.re",
+        "tip": "“Grazie di cuore” is a warm thank-you, straight from the heart.",
+        "ex": "Grazie di cuore.",
+        "tr": "Thank you from the bottom of my heart."
+      }
+    }
+  },
+  "roots": "Corazón, cœur and cuore grow from Latin cor, which also gave English “courage”. Herz and heart are Germanic siblings, and “cardiac” comes from their Greek cousin kardia."
+}
