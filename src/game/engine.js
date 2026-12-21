@@ -31,7 +31,7 @@ export function shuffle(a, rng = Math.random) {
   return a;
 }
 
-// given: languages shown already solved at the start (the English-shown experiment passes ['en']).
+// given: languages shown already solved at the start (the game passes ['en']: today's English word is shown).
 // Their tiles sit in their row, so they never appear in the pile.
 export function newState(p, rng, { given = [] } = {}) {
   const tiles = buildTiles(p);
@@ -69,9 +69,8 @@ export function isValidState(p, st, { given = [] } = {}) {
 }
 
 // The only hint at launch: tap a row's language to hear its word, any time.
-// The English row is the mystery word, so it stays silent while HEAR_MYSTERY is false.
-export const HEAR_MYSTERY = false;
-export const canHear = (l) => l !== 'en' || HEAR_MYSTERY;
+// English is the word shown at the top, so there is nothing to hear for it.
+export const canHear = (l) => l !== 'en';
 export const heard = (st, l) => !!st.hints?.[l];
 
 // Record that a row's word was heard. Counts as a hint once per row, only before it is solved.
@@ -178,7 +177,7 @@ export function shareText(p, st) {
 }
 
 export function clueFor(p, l) {
-  return l === 'en' ? 'Solve the riddle above' : p.entries[l].clue;
+  return p.entries[l].clue ?? '';
 }
 
 

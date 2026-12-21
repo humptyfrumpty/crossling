@@ -7,7 +7,6 @@
     "dev": "vite",
     "build": "npm run validate && vite build",
     "build:playtest": "npm run validate && VITE_PLAYTEST=1 vite build",
-    "build:playtest-english-shown": "npm run validate && VITE_PLAYTEST=1 VITE_ENGLISH_SHOWN=1 vite build",
     "preview": "vite preview",
     "validate": "node tools/validate-puzzle.js",
     "test": "node --test"

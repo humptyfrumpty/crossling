@@ -87,11 +87,10 @@ test('tapping a language to hear it is the only hint, counted once per row', () 
   assert.equal(E.hintCount(st), 1);
 });
 
-test('the mystery English row stays silent', () => {
-  const st = E.newState(heart, seeded());
+test('English, the word shown at the top, has nothing to hear', () => {
+  const st = E.newState(heart, seeded(), { given: ['en'] });
   assert.equal(E.canHear('en'), false);
   assert.equal(E.hear(st, 'en'), null);
-  assert.equal(E.clueFor(heart, 'en'), 'Solve the riddle above');
 });
 
 test('hearing a solved word is free', () => {
