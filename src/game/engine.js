@@ -47,28 +47,18 @@ export function isValidState(p, st) {
   return ok;
 }
 
-// Hint ladder, one row at a time: hear the word first, then see its first letter,
-// then reveal tiles one by one. The English row is the mystery, so hearing it would
-// give the answer away: it starts at the first letter.
-export const HINT_STEPS = ['hear', 'first', 'reveal'];
-const stepsFor = (l) => (l === 'en' ? HINT_STEPS.filter((s) => s !== 'hear') : HINT_STEPS);
+// The only hint at launch: tap a row's language to hear its word, any time.
+// The English row is the mystery word, so it stays silent while HEAR_MYSTERY is false.
+export const HEAR_MYSTERY = false;
+export const canHear = (l) => l !== 'en' || HEAR_MYSTERY;
+export const heard = (st, l) => !!st.hints?.[l];
 
-// Steps already taken on a row, e.g. ['hear'] or ['hear', 'first'].
-export const hintsUsed = (st, l) => stepsFor(l).slice(0, Math.min(st.hints?.[l] || 0, stepsFor(l).length - 1));
-
-export function nextHint(st, l) {
-  const steps = stepsFor(l);
-  return steps[Math.min(st.hints?.[l] || 0, steps.length - 1)];
-}
-
-// Take the next hint on the active row. Returns {type:'hint', step} or a reveal result.
-export function useHint(p, st, tiles) {
-  const l = st.act;
-  if (st.done || st.solved.includes(l)) return null;
-  const step = nextHint(st, l);
-  if (step === 'reveal') return reveal(p, st, tiles);
-  st.hints[l] = (st.hints[l] || 0) + 1;
-  return { type: 'hint', step, lang: l };
+// Record that a row's word was heard. Counts as a hint once per row, only before it is solved.
+export function hear(st, l) {
+  if (!canHear(l)) return null;
+  const counts = !st.done && !st.solved.includes(l) && !heard(st, l);
+  if (counts) st.hints[l] = 1;
+  return { type: 'hint', step: 'hear', lang: l, counted: counts };
 }
 
 export const hintCount = (st) => Object.values(st.hints || {}).reduce((a, b) => a + b, 0) + st.rev;
@@ -120,6 +110,7 @@ export function typeKey(p, st, tiles, ch) {
   return t === undefined ? null : place(p, st, tiles, t);
 }
 
+// Not offered at launch (Hear it is the only hint); kept for a later hint option.
 // Fill the next correct letter of the active row, borrowing it from another open row if needed.
 export function reveal(p, st, tiles) {
   if (st.done) return null;
@@ -147,7 +138,7 @@ export function reveal(p, st, tiles) {
 export const fmtTime = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
 
 // Spoiler-free share: squares in solve order, white only for a row that needed a revealed tile.
-// Hearing a word or seeing its first letter counts as a hint but keeps the colour.
+// Hearing a word counts as a hint but keeps the colour.
 export function shareText(p, st) {
   const squares = st.solved.map((l) => (st.revRows.includes(l) ? '⬜' : LANGS[l].square)).join('');
   const n = hintCount(st);
@@ -160,10 +151,5 @@ export function clueFor(p, l) {
   return l === 'en' ? 'Solve the riddle above' : p.entries[l].clue;
 }
 
-// What a row shows for the hints taken so far: the sound as text, then the first letter.
-export function hintLines(p, st, l) {
-  const e = p.entries[l], used = hintsUsed(st, l), out = [];
-  if (used.includes('hear')) out.push({ step: 'hear', text: e.learn.say });
-  if (used.includes('first')) out.push({ step: 'first', text: `Starts with ${e.answer[0]}` });
-  return out;
-}
+// The sound as text, for players on mute or hard of hearing.
+export const soundText = (p, l) => p.entries[l].learn?.say || '';

@@ -35,7 +35,8 @@ main { max-width: 640px; margin: 0 auto; padding: 14px max(16px, 4vw) 28px; disp
 .row .len { opacity: .7; }
 .hints { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 .hints .hl { font: 800 13px/1 var(--font-ui); color: var(--lemon); background: #ffffff14; border: 0; border-radius: 999px; padding: 5px 9px; }
-button.hl { cursor: pointer; }
+.hear-tag { border: 0; cursor: pointer; box-shadow: 0 2px 0 #0003; }
+.hear-tag:active { transform: translateY(1px); box-shadow: none; }
 .stamp .note { font-weight: 800; }
 .row.solved .clue { color: var(--ink); font: 600 16px var(--font-word); }
 .slots { display: flex; gap: 4px; flex-wrap: nowrap; }

@@ -63,31 +63,33 @@ test('share text hides the word and lists solve order', () => {
   assert.ok(!/heart/i.test(s));
 });
 
-test('hints go hear it, then first letter, then reveal', () => {
-  const water = load('2026-12-06'), tiles = E.buildTiles(water), st = E.newState(water, seeded());
-  E.selectRow(st, 'fr');
-  assert.equal(E.nextHint(st, 'fr'), 'hear');
-  assert.deepEqual(E.useHint(water, st, tiles), { type: 'hint', step: 'hear', lang: 'fr' });
-  assert.deepEqual(E.hintLines(water, st, 'fr'), [{ step: 'hear', text: 'oh' }]);
-  assert.equal(E.useHint(water, st, tiles).step, 'first');
-  assert.equal(E.hintLines(water, st, 'fr')[1].text, 'Starts with E');
-  assert.equal(E.nextHint(st, 'fr'), 'reveal');
-  E.useHint(water, st, tiles);
-  E.useHint(water, st, tiles);
-  assert.equal(E.rowWord(st, tiles, 'fr'), 'EA');
-  assert.equal(E.hintCount(st), 4);
-  assert.equal(E.nextHint(st, 'fr'), 'reveal');
+test('tapping a language to hear it is the only hint, counted once per row', () => {
+  const water = load('2026-12-06'), st = E.newState(water, seeded());
+  assert.equal(E.heard(st, 'fr'), false);
+  assert.equal(E.hear(st, 'fr').counted, true);
+  assert.equal(E.hear(st, 'fr').counted, false); // replaying is free
+  assert.equal(E.heard(st, 'fr'), true);
+  assert.equal(E.soundText(water, 'fr'), 'oh');
+  assert.equal(E.hintCount(st), 1);
 });
 
-test('the mystery English row never offers Hear it', () => {
+test('the mystery English row stays silent', () => {
   const st = E.newState(heart, seeded());
-  assert.equal(E.nextHint(st, 'en'), 'first');
+  assert.equal(E.canHear('en'), false);
+  assert.equal(E.hear(st, 'en'), null);
   assert.equal(E.clueFor(heart, 'en'), 'Solve the riddle above');
+});
+
+test('hearing a solved word is free', () => {
+  const tiles = E.buildTiles(heart), st = E.newState(heart, seeded());
+  solveRow(heart, st, tiles, 'de');
+  assert.equal(E.hear(st, 'de').counted, false);
+  assert.equal(E.hintCount(st), 0);
 });
 
 test('hearing a word keeps its colour in the share', () => {
   const tiles = E.buildTiles(heart), st = E.newState(heart, seeded());
-  E.selectRow(st, 'de'); E.useHint(heart, st, tiles);
+  E.hear(st, 'de');
   for (const l of ['de', 'en', 'es', 'fr', 'it']) solveRow(heart, st, tiles, l);
   assert.match(E.shareText(heart, st), /^Crossling #3 · European\n🟨🟪🟥🟦🟩\n.*· 1 hint$/);
 });

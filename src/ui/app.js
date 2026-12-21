@@ -5,11 +5,10 @@ import * as storage from '../services/storage.js';
 import { track } from '../services/analytics.js';
 import { sayWord } from '../services/audio.js';
 import { openLearn, closeLearn, isLearnOpen } from './learn.js';
-import { esc, tagHTML } from './html.js';
+import { esc, tagHTML, hearTagHTML } from './html.js';
 
 const $ = (id) => document.getElementById(id);
 const DAYS_SHOWN = 3;
-const HINT_LABEL = { hear: '🔊 Hear it', first: 'First letter', reveal: 'Reveal letter' };
 
 let store, region, dates, p, tiles, st, timer = null;
 
@@ -71,13 +70,10 @@ function slotsHTML(l, solved, on) {
   }).join('');
 }
 
-// Hints taken on a row: the sound as text (tap to hear again), then the first letter.
+// Once heard, the row shows its sound as text too.
 function hintsHTML(l) {
-  const lines = G.hintLines(p, st, l);
-  if (!lines.length) return '';
-  return `<span class="hints">${lines.map((h) => h.step === 'hear'
-    ? `<button class="hl" data-replay="${l}" aria-label="Hear it again">🔊 ${esc(h.text)}</button>`
-    : `<span class="hl">${esc(h.text)}</span>`).join('')}</span>`;
+  if (!G.heard(st, l)) return '';
+  return `<span class="hints"><span class="hl">🔊 ${esc(G.soundText(p, l))}</span></span>`;
 }
 
 function render(pop) {
@@ -89,7 +85,7 @@ function render(pop) {
     const clue = ok ? (l === 'en' ? p.keystone : e.display) : G.clueFor(p, l);
     const cls = `row${on ? ' on' : ''}${ok ? ' solved' : ''}${ok && LANGS[l].dark ? ' dk' : ''}${pop === l ? ' pop' : ''}`;
     return `<div class="${cls}" data-row="${l}" role="button" tabindex="0" aria-label="${LANGS[l].name} row, ${e.answer.length} letters${ok ? ', solved' : ''}">`
-      + `${tagHTML(l)}<span class="slots">${slotsHTML(l, ok, on)}</span>`
+      + `${G.canHear(l) ? hearTagHTML(l) : tagHTML(l)}<span class="slots">${slotsHTML(l, ok, on)}</span>`
       + `<span class="clue">${ok ? '✓ ' : ''}${esc(clue)}${ok ? '' : ` <span class="len">(${e.answer.length})</span>`}${ok ? '' : hintsHTML(l)}</span></div>`;
   }).join('');
   const left = st.order.filter((t) => !used.has(t));
@@ -97,8 +93,7 @@ function render(pop) {
     ? left.map((t) => `<button data-t="${t}" aria-label="Letter ${tiles[t]}">${tiles[t]}</button>`).join('')
     : (st.done ? '' : '<span class="empty">All tiles placed. Tap a letter in a row to move it.</span>');
   $('learnBtn').hidden = !st.done;
-  for (const id of ['shuffle', 'clear', 'hint']) $(id).hidden = st.done;
-  if (!st.done) $('hint').textContent = HINT_LABEL[G.nextHint(st, st.act)];
+  for (const id of ['shuffle', 'clear']) $(id).hidden = st.done;
   $('clock').textContent = G.fmtTime(st.t);
   $('clock').classList.toggle('done', st.done);
 }
@@ -119,7 +114,7 @@ function after(result) {
     track('row_solved', { lang: l, position: st.solved.length });
     if (result.done) {
       stopClock();
-      track('puzzle_completed', { date: p.date, region, seconds: st.t, reveals: st.rev });
+      track('puzzle_completed', { date: p.date, region, seconds: st.t, hints: G.hintCount(st) });
       persist(); renderDays(); render(l);
       setTimeout(() => openLearn(p, st), 800);
       return;
@@ -134,10 +129,6 @@ function after(result) {
     if (r) { r.classList.remove('shake'); void r.offsetWidth; r.classList.add('shake'); }
     return;
   }
-  if (result.type === 'hint') {
-    track('hint_used', { lang: result.lang, step: result.step });
-    if (result.step === 'hear') sayWord(p.entries[result.lang], result.lang);
-  }
   $('msg').textContent = '';
   persist(); render();
 }
@@ -146,8 +137,15 @@ function act(fn) { if (st.done) return; startClock(); after(fn()); }
 
 function bindEvents() {
   $('rows').addEventListener('click', (ev) => {
-    const replay = ev.target.closest('[data-replay]');
-    if (replay) { sayWord(p.entries[replay.dataset.replay], replay.dataset.replay); return; }
+    const h = ev.target.closest('[data-hear]');
+    if (h) {
+      const l = h.dataset.hear, r = G.hear(st, l);
+      if (!r) return;
+      sayWord(p.entries[l], l);
+      if (r.counted) track('hint_used', { lang: l, step: 'hear' });
+      G.selectRow(st, l); persist(); render();
+      return;
+    }
     const r = ev.target.closest('[data-row]'); if (!r) return;
     const l = r.dataset.row, s = ev.target.closest('.slot.f');
     if (s && s.dataset.j !== undefined && G.unplace(st, l, +s.dataset.j)) { $('msg').textContent = ''; persist(); render(); return; }
@@ -166,10 +164,6 @@ function bindEvents() {
   });
   $('shuffle').onclick = () => { G.shuffle(st.order); persist(); render(); };
   $('clear').onclick = () => { if (!st.solved.includes(st.act)) { st.rows[st.act] = []; persist(); render(); } };
-  $('hint').onclick = () => act(() => {
-    if (G.nextHint(st, st.act) === 'reveal') track('hint_used', { lang: st.act, step: 'reveal' });
-    return G.useHint(p, st, tiles);
-  });
   $('learnBtn').onclick = () => openLearn(p, st);
   document.addEventListener('learn:closed', () => render());
   document.addEventListener('keydown', (ev) => {

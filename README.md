@@ -54,7 +54,7 @@ Each day is one JSON file per region. Answers are plain capitals (what goes on t
 
 ### Hints
 
-Each row's hint button steps through **Hear it** (plays the word and shows its sound as text, from `learn.say`), then **First letter**, then **Reveal letter**, one tile at a time. The English row is the mystery, so it starts at the first letter. The steps live in `HINT_STEPS` in `src/game/engine.js`.
+Hear it is the only hint: tapping a row's language plays that word and shows its sound as text (from `learn.say`). It counts as a hint once per row, before the row is solved, and keeps the row's colour in the share. The English row is the mystery word, so it stays silent; `HEAR_MYSTERY` in `src/game/engine.js` changes that. A letter-reveal rule (`reveal`) stays in the engine for a later hint option but isn't offered in the game.
 
 `soundNote` marks the one word per puzzle that doesn't sound like it's spelled (eau: "oh"); the note shows when that row is solved. `audio` points to a recorded native-speaker file under `public/`; without one the device's own voice reads the word.
 
