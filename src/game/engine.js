@@ -131,6 +131,24 @@ export function typeKey(p, st, tiles, ch) {
   return t === undefined ? null : place(p, st, tiles, t);
 }
 
+// Playtest helper: fill every open row with its answer and finish the puzzle.
+export function solveAll(p, st, tiles) {
+  if (st.done) return null;
+  const open = order(p).filter((l) => !st.solved.includes(l));
+  for (const l of open) st.rows[l] = st.rows[l].map(() => null);
+  for (const l of open) {
+    const used = placed(st);
+    st.rows[l] = [...answer(p, l)].map((ch) => {
+      const t = st.order.find((x) => !used.has(x) && tiles[x] === ch);
+      used.add(t);
+      return t;
+    });
+    st.solved.push(l);
+  }
+  st.done = true;
+  return { type: 'solved', lang: open.at(-1), done: true };
+}
+
 export const fmtTime = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
 
 // Spoiler-free share: squares in the order each language was solved.

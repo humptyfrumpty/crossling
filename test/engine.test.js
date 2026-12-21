@@ -128,3 +128,13 @@ test('validator accepts the sample days and catches mistakes', () => {
   assert.match(msgs, /fr: clue must not/);
   assert.match(msgs, /only one tricky-sounding word/);
 });
+
+test('solveAll finishes a half-done puzzle using every tile once', () => {
+  const tiles = E.buildTiles(heart), st = E.newState(heart, seeded());
+  solveRow(heart, st, tiles, 'de');
+  E.selectRow(st, 'fr'); E.typeKey(heart, st, tiles, 'C');
+  E.solveAll(heart, st, tiles);
+  assert.equal(st.done, true);
+  assert.equal(E.placed(st).size, tiles.length);
+  for (const l of E.order(heart)) assert.equal(E.rowWord(st, tiles, l), E.answer(heart, l));
+});

@@ -9,7 +9,7 @@ import { esc, tagHTML, hearTagHTML } from './html.js';
 
 const $ = (id) => document.getElementById(id);
 const DAYS_SHOWN = 3;
-// Playtest builds only (npm run build:playtest): a button to replay a puzzle from scratch.
+// Playtest builds only (npm run build:playtest): buttons to solve a puzzle at once and to replay it.
 const PLAYTEST = import.meta.env.VITE_PLAYTEST === '1';
 
 let store, region, dates, p, tiles, st, timer = null;
@@ -90,6 +90,7 @@ function render(pop) {
     : (st.done ? '' : '<span class="empty">All tiles placed. Tap a letter in a row to move it.</span>');
   $('learnBtn').hidden = !st.done;
   for (const id of ['shuffle', 'clear']) $(id).hidden = st.done;
+  if (PLAYTEST) $('solveAll').hidden = st.done;
   $('clock').textContent = G.fmtTime(st.t);
   $('clock').classList.toggle('done', st.done);
 }
@@ -164,6 +165,7 @@ function bindEvents() {
   $('learnBtn').onclick = () => openLearn(p, st);
   if (PLAYTEST) {
     $('restart').hidden = false;
+    $('solveAll').onclick = () => act(() => G.solveAll(p, st, tiles));
     $('restart').onclick = () => { stopClock(); delete store[key()]; storage.save(store); show(p.date); };
   }
   document.addEventListener('learn:closed', () => render());

@@ -13,7 +13,7 @@ npm run dev        # local dev server
 npm test           # game-rule and validator tests
 npm run validate   # check every puzzle file
 npm run build      # validates puzzles, then builds the site into dist/
-npm run build:playtest  # same, plus a "Start this puzzle over" button for testers
+npm run build:playtest  # same, plus "Solve puzzle" and "Start this puzzle over" buttons for testers
 ```
 
 ## Layout
