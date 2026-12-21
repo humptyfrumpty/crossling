@@ -78,11 +78,11 @@ function render(pop) {
   if ($('riddle').innerHTML !== riddle) $('riddle').innerHTML = riddle; // keeps the reveal animation to once
   $('rows').innerHTML = G.order(p).map((l) => {
     const e = p.entries[l], ok = st.solved.includes(l), on = st.act === l && !st.done;
-    const clue = ok ? (l === 'en' ? p.keystone : e.display) : G.clueFor(p, l);
+    // A solved row's tiles already spell the word (with accents), so no clue line under it.
     const cls = `row${on ? ' on' : ''}${ok ? ' solved' : ''}${ok && LANGS[l].dark ? ' dk' : ''}${pop === l ? ' pop' : ''}`;
     return `<div class="${cls}" data-row="${l}" role="button" tabindex="0" aria-label="${LANGS[l].name} row, ${e.answer.length} letters${ok ? ', solved' : ''}">`
       + `${G.canHear(l) ? hearTagHTML(l) : tagHTML(l)}<span class="slots">${slotsHTML(l, ok, on)}</span>`
-      + `<span class="clue">${ok ? '✓ ' : ''}${esc(clue)}${ok ? '' : ` <span class="len">(${e.answer.length})</span>`}</span></div>`;
+      + (ok ? '' : `<span class="clue">${esc(G.clueFor(p, l))} <span class="len">(${e.answer.length})</span></span>`) + '</div>';
   }).join('');
   const left = st.order.filter((t) => !used.has(t));
   $('pile').innerHTML = left.length
@@ -106,7 +106,7 @@ function after(result) {
   if (!result) return;
   if (result.type === 'solved') {
     const l = result.lang;
-    $('msg').textContent = l === 'en' ? `The mystery word is ${p.keystone}!` : `${LANGS[l].name}: ${p.entries[l].display} ✓`;
+    $('msg').textContent = ''; // the row's colour and the tiles say it; English also shows at the top
     track('row_solved', { lang: l, position: st.solved.length });
     if (result.done) {
       stopClock();
