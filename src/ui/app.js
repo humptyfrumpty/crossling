@@ -9,6 +9,8 @@ import { esc, tagHTML, hearTagHTML } from './html.js';
 
 const $ = (id) => document.getElementById(id);
 const DAYS_SHOWN = 3;
+// Playtest builds only (npm run build:playtest): buttons to solve a puzzle at once and to replay it.
+const PLAYTEST = import.meta.env.VITE_PLAYTEST === '1';
 
 let store, region, dates, p, tiles, st, timer = null;
 
@@ -65,15 +67,9 @@ function slotsHTML(l, solved, on) {
       `<span class="slot f${mark}" style="background:${LANGS[l].col}">${esc(ch)}</span>`).join('');
   }
   return [...e.answer].map((_, j) => {
-    const t = st.rows[l][j], f = t !== undefined;
-    return `<span class="slot${f ? ' f' : ''}${on && j === st.rows[l].length ? ' next' : ''}" data-l="${l}" data-j="${j}">${f ? tiles[t] : ''}</span>`;
+    const t = st.rows[l][j], f = t !== null;
+    return `<span class="slot${f ? ' f' : ''}${on && j === G.nextSlot(st, l) ? ' next' : ''}" data-l="${l}" data-j="${j}">${f ? tiles[t] : ''}</span>`;
   }).join('');
-}
-
-// Once heard, the row shows its sound as text too.
-function hintsHTML(l) {
-  if (!G.heard(st, l)) return '';
-  return `<span class="hints"><span class="hl">🔊 ${esc(G.soundText(p, l))}</span></span>`;
 }
 
 function render(pop) {
@@ -86,7 +82,7 @@ function render(pop) {
     const cls = `row${on ? ' on' : ''}${ok ? ' solved' : ''}${ok && LANGS[l].dark ? ' dk' : ''}${pop === l ? ' pop' : ''}`;
     return `<div class="${cls}" data-row="${l}" role="button" tabindex="0" aria-label="${LANGS[l].name} row, ${e.answer.length} letters${ok ? ', solved' : ''}">`
       + `${G.canHear(l) ? hearTagHTML(l) : tagHTML(l)}<span class="slots">${slotsHTML(l, ok, on)}</span>`
-      + `<span class="clue">${ok ? '✓ ' : ''}${esc(clue)}${ok ? '' : ` <span class="len">(${e.answer.length})</span>`}${ok ? '' : hintsHTML(l)}</span></div>`;
+      + `<span class="clue">${ok ? '✓ ' : ''}${esc(clue)}${ok ? '' : ` <span class="len">(${e.answer.length})</span>`}</span></div>`;
   }).join('');
   const left = st.order.filter((t) => !used.has(t));
   $('pile').innerHTML = left.length
@@ -94,6 +90,7 @@ function render(pop) {
     : (st.done ? '' : '<span class="empty">All tiles placed. Tap a letter in a row to move it.</span>');
   $('learnBtn').hidden = !st.done;
   for (const id of ['shuffle', 'clear']) $(id).hidden = st.done;
+  if (PLAYTEST) $('solveAll').hidden = st.done;
   $('clock').textContent = G.fmtTime(st.t);
   $('clock').classList.toggle('done', st.done);
 }
@@ -109,8 +106,7 @@ function after(result) {
   if (!result) return;
   if (result.type === 'solved') {
     const l = result.lang;
-    const note = p.entries[l].soundNote ? ` ${p.entries[l].soundNote}` : '';
-    $('msg').textContent = l === 'en' ? `The mystery word is ${p.keystone}!` : `${LANGS[l].name}: ${p.entries[l].display} ✓${note}`;
+    $('msg').textContent = l === 'en' ? `The mystery word is ${p.keystone}!` : `${LANGS[l].name}: ${p.entries[l].display} ✓`;
     track('row_solved', { lang: l, position: st.solved.length });
     if (result.done) {
       stopClock();
@@ -123,7 +119,9 @@ function after(result) {
     return;
   }
   if (result.type === 'wrong') {
-    $('msg').textContent = 'Not quite. Tap a letter to send it back.';
+    $('msg').textContent = result.kept.length
+      ? `Not quite. ${result.kept.length === 1 ? 'The letter in the right spot stayed.' : 'Letters in the right spot stayed.'}`
+      : 'Not quite. The letters went back to the pile.';
     persist(); render();
     const r = $('rows').querySelector(`[data-row="${result.lang}"]`);
     if (r) { r.classList.remove('shake'); void r.offsetWidth; r.classList.add('shake'); }
@@ -163,15 +161,20 @@ function bindEvents() {
     const b = ev.target.closest('button'); if (b && b.dataset.d !== p.date) { persist(); show(b.dataset.d); }
   });
   $('shuffle').onclick = () => { G.shuffle(st.order); persist(); render(); };
-  $('clear').onclick = () => { if (!st.solved.includes(st.act)) { st.rows[st.act] = []; persist(); render(); } };
+  $('clear').onclick = () => { if (G.clearRow(st, st.act)) { persist(); render(); } };
   $('learnBtn').onclick = () => openLearn(p, st);
+  if (PLAYTEST) {
+    $('restart').hidden = false;
+    $('solveAll').onclick = () => act(() => G.solveAll(p, st, tiles));
+    $('restart').onclick = () => { stopClock(); delete store[key()]; storage.save(store); show(p.date); };
+  }
   document.addEventListener('learn:closed', () => render());
   document.addEventListener('keydown', (ev) => {
     if (isLearnOpen()) { if (ev.key === 'Escape') closeLearn(); return; }
     if (ev.metaKey || ev.ctrlKey || ev.altKey || ev.target.closest?.('[data-row]') && (ev.key === 'Enter' || ev.key === ' ')) return;
     const k = ev.key;
     if (/^[a-zA-Z]$/.test(k)) { act(() => G.typeKey(p, st, tiles, k.toUpperCase())); ev.preventDefault(); }
-    else if (k === 'Backspace') { const l = st.act; if (st.rows[l].length && G.unplace(st, l, st.rows[l].length - 1)) { persist(); render(); } ev.preventDefault(); }
+    else if (k === 'Backspace') { if (G.clearRow(st, st.act, { last: true })) { persist(); render(); } ev.preventDefault(); }
     else if (k === 'ArrowDown' || k === 'ArrowUp') {
       const open = G.order(p).filter((l) => !st.solved.includes(l));
       if (open.length) { const i = open.indexOf(st.act); st.act = open[(i + (k === 'ArrowDown' ? 1 : -1) + open.length) % open.length]; render(); }

@@ -35,16 +35,22 @@ export function newState(p, rng) {
   const tiles = buildTiles(p);
   return {
     order: shuffle(tiles.map((_, i) => i), rng),
-    rows: Object.fromEntries(order(p).map((l) => [l, []])),
-    solved: [], revRows: [], rev: 0, hints: {}, t: 0, done: false, act: 'en'
+    // one slot per letter; null is an empty slot, a number is a tile from the pile
+    rows: Object.fromEntries(order(p).map((l) => [l, Array(answer(p, l).length).fill(null)])),
+    solved: [], hints: {}, t: 0, done: false, act: 'en'
   };
 }
 
 // A saved state is only reused if it still matches the puzzle's tiles.
 export function isValidState(p, st) {
   const ok = !!(st && Array.isArray(st.order) && st.order.length === buildTiles(p).length && st.rows);
-  if (ok) st.hints ||= {}; // states saved before hint steps existed
-  return ok;
+  if (!ok) return false;
+  st.hints ||= {}; // states saved before hints existed
+  for (const l of order(p)) { // states saved before rows had fixed slots: pad with empty slots
+    const n = answer(p, l).length, r = (st.rows[l] || []).slice(0, n);
+    st.rows[l] = [...r, ...Array(n - r.length).fill(null)].map((t) => (t === undefined ? null : t));
+  }
+  return true;
 }
 
 // The only hint at launch: tap a row's language to hear its word, any time.
@@ -61,41 +67,56 @@ export function hear(st, l) {
   return { type: 'hint', step: 'hear', lang: l, counted: counts };
 }
 
-export const hintCount = (st) => Object.values(st.hints || {}).reduce((a, b) => a + b, 0) + st.rev;
+export const hintCount = (st) => Object.values(st.hints || {}).reduce((a, b) => a + b, 0);
 
-export const placed = (st) => new Set(Object.values(st.rows).flat());
-export const rowWord = (st, tiles, l) => st.rows[l].map((t) => tiles[t]).join('');
+export const placed = (st) => new Set(Object.values(st.rows).flat().filter((t) => t !== null));
+export const rowWord = (st, tiles, l) => st.rows[l].map((t) => (t === null ? '' : tiles[t])).join('');
+export const nextSlot = (st, l) => st.rows[l].indexOf(null); // -1 when the row is full
+export const rowFull = (st, l) => nextSlot(st, l) === -1;
 
 function nextRow(p, st) {
   const n = order(p).find((l) => !st.solved.includes(l));
   if (n) st.act = n;
 }
 
+// A full row checks itself. If it is wrong, letters in the right spot stay put and
+// the rest go back to the pile.
 export function check(p, st, tiles, l) {
-  if (st.rows[l].length < answer(p, l).length) return null;
-  if (rowWord(st, tiles, l) === answer(p, l)) {
+  if (!rowFull(st, l)) return null;
+  const ans = answer(p, l);
+  if (rowWord(st, tiles, l) === ans) {
     st.solved.push(l);
     if (st.solved.length === order(p).length) st.done = true;
     else nextRow(p, st);
     return { type: 'solved', lang: l, done: st.done };
   }
-  return { type: 'wrong', lang: l };
+  const kept = [];
+  st.rows[l] = st.rows[l].map((t, j) => (tiles[t] === ans[j] ? (kept.push(j), t) : null));
+  return { type: 'wrong', lang: l, kept };
 }
 
 export function place(p, st, tiles, t) {
   if (st.done) return null;
-  const l = st.act;
-  if (st.solved.includes(l) || st.rows[l].length >= answer(p, l).length) return null;
+  const l = st.act, j = nextSlot(st, l);
+  if (st.solved.includes(l) || j === -1) return null;
   if (placed(st).has(t)) return null;
-  st.rows[l].push(t);
+  st.rows[l][j] = t;
   return check(p, st, tiles, l) || { type: 'placed' };
 }
 
 export function unplace(st, l, j) {
-  if (st.done || st.solved.includes(l)) return false;
-  st.rows[l].splice(j, 1);
+  if (st.done || st.solved.includes(l) || st.rows[l][j] === null) return false;
+  st.rows[l][j] = null;
   st.act = l;
   return true;
+}
+
+// Empty a row (or, with last, only its last filled slot).
+export function clearRow(st, l, { last = false } = {}) {
+  if (st.done || st.solved.includes(l)) return false;
+  if (!last) { st.rows[l] = st.rows[l].map(() => null); return true; }
+  const j = st.rows[l].findLastIndex((t) => t !== null);
+  return j >= 0 && unplace(st, l, j);
 }
 
 export function selectRow(st, l) {
@@ -110,37 +131,30 @@ export function typeKey(p, st, tiles, ch) {
   return t === undefined ? null : place(p, st, tiles, t);
 }
 
-// Not offered at launch (Hear it is the only hint); kept for a later hint option.
-// Fill the next correct letter of the active row, borrowing it from another open row if needed.
-export function reveal(p, st, tiles) {
+// Playtest helper: fill every open row with its answer and finish the puzzle.
+export function solveAll(p, st, tiles) {
   if (st.done) return null;
-  const l = st.act, ans = answer(p, l);
-  if (st.solved.includes(l)) return null;
-  let i = 0;
-  while (i < st.rows[l].length && tiles[st.rows[l][i]] === ans[i]) i++;
-  st.rows[l] = st.rows[l].slice(0, i);
-  const used = placed(st);
-  let t = st.order.find((x) => !used.has(x) && tiles[x] === ans[i]);
-  if (t === undefined) {
-    for (const o of order(p)) {
-      if (o === l || st.solved.includes(o)) continue;
-      const j = st.rows[o].findIndex((x) => tiles[x] === ans[i]);
-      if (j >= 0) { t = st.rows[o][j]; st.rows[o].splice(j, 1); break; }
-    }
+  const open = order(p).filter((l) => !st.solved.includes(l));
+  for (const l of open) st.rows[l] = st.rows[l].map(() => null);
+  for (const l of open) {
+    const used = placed(st);
+    st.rows[l] = [...answer(p, l)].map((ch) => {
+      const t = st.order.find((x) => !used.has(x) && tiles[x] === ch);
+      used.add(t);
+      return t;
+    });
+    st.solved.push(l);
   }
-  if (t === undefined) return null;
-  st.rev++;
-  if (!st.revRows.includes(l)) st.revRows.push(l);
-  st.rows[l].push(t);
-  return check(p, st, tiles, l) || { type: 'placed' };
+  st.done = true;
+  return { type: 'solved', lang: open.at(-1), done: true };
 }
 
 export const fmtTime = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
 
-// Spoiler-free share: squares in solve order, white only for a row that needed a revealed tile.
+// Spoiler-free share: squares in the order each language was solved.
 // Hearing a word counts as a hint but keeps the colour.
 export function shareText(p, st) {
-  const squares = st.solved.map((l) => (st.revRows.includes(l) ? '⬜' : LANGS[l].square)).join('');
+  const squares = st.solved.map((l) => LANGS[l].square).join('');
   const n = hintCount(st);
   const hints = n ? `${n} hint${n > 1 ? 's' : ''}` : 'no hints';
   const first = st.solved[0] ? LANGS[st.solved[0]].name : '';
@@ -151,5 +165,4 @@ export function clueFor(p, l) {
   return l === 'en' ? 'Solve the riddle above' : p.entries[l].clue;
 }
 
-// The sound as text, for players on mute or hard of hearing.
-export const soundText = (p, l) => p.entries[l].learn?.say || '';
+

@@ -13,6 +13,7 @@ npm run dev        # local dev server
 npm test           # game-rule and validator tests
 npm run validate   # check every puzzle file
 npm run build      # validates puzzles, then builds the site into dist/
+npm run build:playtest  # same, plus "Solve puzzle" and "Start this puzzle over" buttons for testers
 ```
 
 ## Layout
@@ -52,13 +53,13 @@ Each day is one JSON file per region. Answers are plain capitals (what goes on t
 }
 ```
 
-### Hints
+### Rows and hints
 
-Hear it is the only hint: tapping a row's language plays that word and shows its sound as text (from `learn.say`). It counts as a hint once per row, before the row is solved, and keeps the row's colour in the share. The English row is the mystery word, so it stays silent; `HEAR_MYSTERY` in `src/game/engine.js` changes that. A letter-reveal rule (`reveal`) stays in the engine for a later hint option but isn't offered in the game.
+A full row checks itself. If it's wrong, letters in the right spot stay and the rest go back to the pile.
 
-`soundNote` marks the one word per puzzle that doesn't sound like it's spelled (eau: "oh"); the note shows when that row is solved. `audio` points to a recorded native-speaker file under `public/`; without one the device's own voice reads the word.
+Hear it is the only hint: tapping a row's language plays that word. Written pronunciation appears only on the "you learned" card, never during the puzzle. Hearing counts as a hint once per row, before the row is solved, and keeps the row's colour in the share. The English row is the mystery word, so it stays silent; `HEAR_MYSTERY` in `src/game/engine.js` changes that.
 
-The validator checks: entries match the region's languages in order, `display` matches `answer` once accents are stripped, every foreign row has a clue and a full learn card, no clue just says "the Spanish word for…", the pile is 18 to 30 tiles, at most one `soundNote` and never on English, the file is listed in `index.json`, and no keystone repeats within 60 days.
+`soundNote` marks the one word per puzzle that doesn't sound like it's spelled (eau: "oh"); the note shows on the learn card. `audio` points to a recorded native-speaker file under `public/`; without one the device's own voice reads the word.
 
 ## Adding a language or region
 

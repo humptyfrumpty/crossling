@@ -33,26 +33,41 @@ test('solving all five rows finishes the puzzle', () => {
   assert.equal(E.placed(st).size, tiles.length);
 });
 
-test('a wrong full row stays put and is reported', () => {
+test('a wrong row keeps letters in the right spot and returns the rest', () => {
   const tiles = E.buildTiles(heart), st = E.newState(heart, seeded());
   E.selectRow(st, 'de'); // HERZ
   let r;
-  for (const ch of 'HERA') r = E.typeKey(heart, st, tiles, ch);
+  for (const ch of 'HREZ') r = E.typeKey(heart, st, tiles, ch);
   assert.equal(r.type, 'wrong');
-  assert.equal(st.rows.de.length, 4);
-  assert.ok(!st.solved.includes('de'));
+  assert.deepEqual(r.kept, [0, 3]);
+  assert.deepEqual(st.rows.de.map((t) => (t === null ? '_' : tiles[t])).join(''), 'H__Z');
+  assert.equal(E.placed(st).size, 2);
+  assert.equal(E.nextSlot(st, 'de'), 1);
+  E.typeKey(heart, st, tiles, 'E');
+  r = E.typeKey(heart, st, tiles, 'R');
+  assert.equal(r.type, 'solved');
 });
 
-test('reveal fills the next correct letter and marks the row', () => {
+test('unplacing leaves a gap that the next tile fills', () => {
   const tiles = E.buildTiles(heart), st = E.newState(heart, seeded());
-  E.selectRow(st, 'es');
-  E.typeKey(heart, st, tiles, 'C');
-  E.typeKey(heart, st, tiles, 'X'); // no X tile: ignored
-  E.typeKey(heart, st, tiles, 'A'); // wrong second letter
-  E.reveal(heart, st, tiles);
-  assert.equal(E.rowWord(st, tiles, 'es'), 'CO');
-  assert.equal(st.rev, 1);
-  assert.deepEqual(st.revRows, ['es']);
+  E.selectRow(st, 'fr');
+  for (const ch of 'COE') E.typeKey(heart, st, tiles, ch);
+  E.unplace(st, 'fr', 1);
+  assert.equal(E.nextSlot(st, 'fr'), 1);
+  E.typeKey(heart, st, tiles, 'O');
+  assert.equal(E.rowWord(st, tiles, 'fr'), 'COE');
+  E.clearRow(st, 'fr', { last: true });
+  assert.equal(E.rowWord(st, tiles, 'fr'), 'CO');
+  E.clearRow(st, 'fr');
+  assert.equal(E.placed(st).size, 0);
+});
+
+test('states saved before fixed slots still load', () => {
+  const tiles = E.buildTiles(heart), st = E.newState(heart, seeded());
+  st.rows.de = [st.order.find((t) => tiles[t] === 'H')]; // old format: a short list
+  assert.ok(E.isValidState(heart, st));
+  assert.equal(st.rows.de.length, 4);
+  assert.equal(E.nextSlot(st, 'de'), 1);
 });
 
 test('share text hides the word and lists solve order', () => {
@@ -69,7 +84,6 @@ test('tapping a language to hear it is the only hint, counted once per row', () 
   assert.equal(E.hear(st, 'fr').counted, true);
   assert.equal(E.hear(st, 'fr').counted, false); // replaying is free
   assert.equal(E.heard(st, 'fr'), true);
-  assert.equal(E.soundText(water, 'fr'), 'oh');
   assert.equal(E.hintCount(st), 1);
 });
 
@@ -113,4 +127,14 @@ test('validator accepts the sample days and catches mistakes', () => {
   assert.match(msgs, /es: display/);
   assert.match(msgs, /fr: clue must not/);
   assert.match(msgs, /only one tricky-sounding word/);
+});
+
+test('solveAll finishes a half-done puzzle using every tile once', () => {
+  const tiles = E.buildTiles(heart), st = E.newState(heart, seeded());
+  solveRow(heart, st, tiles, 'de');
+  E.selectRow(st, 'fr'); E.typeKey(heart, st, tiles, 'C');
+  E.solveAll(heart, st, tiles);
+  assert.equal(st.done, true);
+  assert.equal(E.placed(st).size, tiles.length);
+  for (const l of E.order(heart)) assert.equal(E.rowWord(st, tiles, l), E.answer(heart, l));
 });
