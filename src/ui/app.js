@@ -4,41 +4,53 @@ import { loadPuzzle, pickToday, localDate } from '../services/puzzles.js';
 import * as storage from '../services/storage.js';
 import { track } from '../services/analytics.js';
 import { sayWord } from '../services/audio.js';
-import { openLearn, closeLearn, isLearnOpen } from './learn.js';
-import { esc, tagHTML, hearTagHTML } from './html.js';
+import { openLearn } from './learn.js';
+import { openHow } from './how.js';
+import { closeSheet, isSheetOpen } from './sheet.js';
+import { esc, langVars, passportHTML, speaker } from './html.js';
 
 const $ = (id) => document.getElementById(id);
 const DAYS_SHOWN = 3;
+const FLOOD_MS = 850; // how long a solved word shows in its box before it shrinks
+const MSG_MS = 3500;
 // Playtest builds only (npm run build:playtest): buttons to solve a puzzle at once and to replay it.
 const PLAYTEST = import.meta.env.VITE_PLAYTEST === '1';
 // Today's English word is shown from the start; players solve the other languages.
 const MODE = { given: ['en'] };
 
 let store, region, dates, p, tiles, st, timer = null;
+let flood = null; // { lang, id }: a word just solved, still in its box
+let msgTimer = null;
 
 export async function startApp(opts) {
   ({ region, dates } = opts);
   store = storage.load();
   bindEvents();
-  const today = pickToday(dates);
-  const last = store.last && dates.includes(store.last) ? store.last : today;
-  await show(last);
+  await show(store.last && dates.includes(store.last) ? store.last : pickToday(dates));
+  if (!store.seenHow) help();
 }
 
 const key = () => `${p.date}:${region}`;
 const persist = () => { store[key()] = st; store.last = p.date; storage.save(store); };
 
 async function show(date) {
-  stopClock();
+  stopClock(); endFlood(); say('');
   p = await loadPuzzle(date, region);
   tiles = G.buildTiles(p);
-  st = G.isValidState(p, store[key()], MODE) ? store[key()] : (store[key()] = G.newState(p, undefined, MODE));
+  st = G.isValidState(p, store[key()], MODE) ? store[key()] : G.newState(p, undefined, MODE);
   persist();
-  $('msg').textContent = '';
   renderDays();
+  $('word').textContent = p.keystone;
+  $('word').parentElement.classList.toggle('long', p.keystone.length > 7);
   if (!st.done && st.t > 0) startClock();
   render();
   track('puzzle_started', { date: p.date, region });
+}
+
+function say(text) {
+  clearTimeout(msgTimer);
+  $('msg').textContent = text;
+  if (text) msgTimer = setTimeout(() => { $('msg').textContent = ''; }, MSG_MS);
 }
 
 function renderDays() {
@@ -46,53 +58,53 @@ function renderDays() {
   const shown = dates.filter((d) => d <= today || d === pickToday(dates)).slice(-DAYS_SHOWN);
   $('days').innerHTML = shown.map((d) => {
     const done = store[`${d}:${region}`]?.done;
-    const dt = new Date(d + 'T12:00:00');
-    const label = d === today ? 'Today' : `${dt.toLocaleDateString('en-US', { weekday: 'short' })} ${dt.getDate()}`;
-    return `<button data-d="${d}" aria-pressed="${d === p.date}" class="${done ? 'done' : ''}">${label}</button>`;
+    const label = new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    return `<option value="${d}"${d === p.date ? ' selected' : ''}>${label}${done ? ' ✓' : ''}</option>`;
   }).join('');
 }
 
-function wordHTML() {
-  const when = new Date(p.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-  return `<small>Puzzle ${p.number} · ${when}</small><span class="lead">Today’s word</span><span class="word">${esc(p.keystone)}</span>`;
+// A solved word shows its real spelling (CORAZÓN, CŒUR) in its language's colour.
+function solvedWordHTML(l) {
+  const chars = [...p.entries[l].display.toUpperCase()];
+  return `<span class="word${chars.length > 6 ? ' many' : ''}" style="--n:${chars.length}" lang="${l}" aria-label="${esc(p.entries[l].display)}">`
+    + chars.map((ch, i) => `<span class="stamp lang" style="--i:${i}" aria-hidden="true"><i>${esc(ch)}</i></span>`).join('') + '</span>';
 }
 
-function slotsHTML(l, solved, on) {
-  const e = p.entries[l];
-  const mark = LANGS[l].mark ? ` mk-${LANGS[l].mark}` : '';
-  if (solved) {
-    // Accent restore: a solved row shows the real spelling (CORAZÓN, CŒUR).
-    return [...e.display.toUpperCase()].map((ch) =>
-      `<span class="slot f${mark}" style="background:${LANGS[l].col}">${esc(ch)}</span>`).join('');
-  }
-  return [...e.answer].map((_, j) => {
-    const t = st.rows[l][j], f = t !== null;
-    return `<span class="slot${f ? ' f' : ''}${on && j === G.nextSlot(st, l) ? ' next' : ''}" data-l="${l}" data-j="${j}">${f ? tiles[t] : ''}</span>`;
-  }).join('');
+function openWordHTML(l, landed) {
+  const row = st.rows[l], next = G.nextSlot(st, l);
+  return `<span class="word${row.length > 6 ? ' many' : ''}" style="--n:${row.length}">` + row.map((t, j) => (t === null
+    ? `<span class="slot${j === next ? ' next' : ''}"></span>`
+    : `<button class="stamp placed${t === landed ? ' land' : ''}" data-j="${j}" aria-label="${tiles[t]}, letter ${j + 1}. Send back."><i>${tiles[t]}</i></button>`)).join('') + '</span>';
 }
 
-function render(pop) {
-  const used = G.placed(st);
-  const word = wordHTML();
-  if ($('word').innerHTML !== word) $('word').innerHTML = word;
-  // The English word sits at the top, so its row isn't repeated.
-  $('rows').innerHTML = G.order(p).filter((l) => !(st.given || []).includes(l)).map((l) => {
-    const e = p.entries[l], ok = st.solved.includes(l), on = st.act === l && !st.done;
-    // A solved row's tiles already spell the word (with accents), so no clue line under it.
-    const cls = `row${on ? ' on' : ''}${ok ? ' solved' : ''}${ok && LANGS[l].dark ? ' dk' : ''}${pop === l ? ' pop' : ''}`;
-    return `<div class="${cls}" data-row="${l}" role="button" tabindex="0" aria-label="${LANGS[l].name} row, ${e.answer.length} letters${ok ? ', solved' : ''}">`
-      + `${G.canHear(l) ? hearTagHTML(l) : tagHTML(l)}<span class="slots">${slotsHTML(l, ok, on)}</span>`
-      + (ok ? '' : `<span class="clue">${esc(G.clueFor(p, l))} <span class="len">(${e.answer.length})</span></span>`) + '</div>';
-  }).join('');
-  const left = st.order.filter((t) => !used.has(t));
-  $('pile').innerHTML = left.length
-    ? left.map((t) => `<button data-t="${t}" aria-label="Letter ${tiles[t]}">${tiles[t]}</button>`).join('')
-    : (st.done ? '' : '<span class="empty">All tiles placed. Tap a letter in a row to move it.</span>');
+const miniHTML = (l, isNew) => `<div class="mini${isNew ? ' new' : ''}" style="${langVars(l)}"><span>${LANGS[l].name}</span>${solvedWordHTML(l)}</div>`;
+
+const boxHTML = (l, { solved, isNew, landed }) => `<section class="box${isNew ? ' new' : ''}${solved ? ' flood' : ''}" style="${langVars(l)}" aria-label="${LANGS[l].name}, ${st.rows[l].length} letters"><div>
+  <div class="hd"><h2>${LANGS[l].name}</h2><button class="btn" id="hear">${speaker}Hear it</button></div>
+  ${solved ? solvedWordHTML(l) : openWordHTML(l, landed)}<p class="clue">${esc(G.clueFor(p, l))}</p></div></section>`;
+
+// fresh: the word that just shrank, if any; arrive: animate the box in; landed: the tile just placed.
+function render({ fresh = null, arrive = false, landed = null } = {}) {
+  const given = st.given || [], cur = flood?.lang ?? (st.done ? null : st.act);
+  $('stage').innerHTML = st.solved.filter((l) => !given.includes(l) && l !== cur).map((l) => miniHTML(l, l === fresh)).join('')
+    + (cur ? boxHTML(cur, { solved: !!flood, isNew: arrive, landed }) : passportHTML(p, G.order(p).filter(G.canHear), fresh ? 'thud' : ''));
+  renderPile();
   $('learnBtn').hidden = !st.done;
-  for (const id of ['shuffle', 'clear']) $(id).hidden = st.done;
-  if (PLAYTEST) $('solveAll').hidden = st.done;
+  for (const id of ['shuffle', 'clear', 'skip']) $(id).hidden = st.done;
+  $('skip').hidden ||= !G.canSkip(st);
+  document.querySelector('.hint').hidden = st.done;
   $('clock').textContent = G.fmtTime(st.t);
-  $('clock').classList.toggle('done', st.done);
+}
+
+function renderPile() {
+  const inSolved = new Set(st.solved.flatMap((l) => st.rows[l]));
+  const inOpen = G.placed(st);
+  const left = st.order.filter((t) => !inSolved.has(t));
+  const n = left.length;
+  $('pile').hidden = !n;
+  $('pile').style.setProperty('--cols', n > 21 ? 8 : n > 12 ? 7 : n > 10 ? 6 : n > 7 ? 5 : n || 1);
+  $('pile').innerHTML = left.map((t, i) => (inOpen.has(t) ? '<span class="gone"></span>'
+    : `<button class="stamp" data-t="${t}" style="--r:${[-3, 2, -1.5, 3, -2, 1.5, -2.5][i % 7]}deg" aria-label="Letter ${tiles[t]}"><i>${tiles[t]}</i></button>`)).join('');
 }
 
 function startClock() {
@@ -101,83 +113,95 @@ function startClock() {
 }
 function stopClock() { clearInterval(timer); timer = null; }
 
+// A solved word stays in its box for a moment, in colour, then shrinks to a row.
+function startFlood(lang) {
+  flood = { lang, id: setTimeout(finishFlood, FLOOD_MS) };
+  render();
+}
+function endFlood() { if (flood) clearTimeout(flood.id); flood = null; }
+function finishFlood() {
+  const lang = flood.lang;
+  endFlood();
+  render({ fresh: lang, arrive: true });
+  if (st.done) setTimeout(() => { if (st.done && !isSheetOpen()) openLearn(p, st); }, 900);
+}
+
 // Apply the result of a game action to the screen.
-function after(result) {
+function after(result, landed) {
   if (!result) return;
+  say('');
   if (result.type === 'solved') {
-    const l = result.lang;
-    $('msg').textContent = ''; // the row's colour and the tiles say it; English also shows at the top
-    track('row_solved', { lang: l, position: st.solved.length });
+    track('row_solved', { lang: result.lang, position: st.solved.length });
     if (result.done) {
       stopClock();
       track('puzzle_completed', { date: p.date, region, seconds: st.t, hints: G.hintCount(st) });
-      persist(); renderDays(); render(l);
-      setTimeout(() => openLearn(p, st), 800);
-      return;
     }
-    persist(); render(l);
+    persist(); renderDays(); startFlood(result.lang);
     return;
   }
   if (result.type === 'wrong') {
-    $('msg').textContent = result.kept.length
-      ? `Not quite. ${result.kept.length === 1 ? 'The letter in the right spot stayed.' : 'Letters in the right spot stayed.'}`
-      : 'Not quite. The letters went back to the pile.';
     persist(); render();
-    const r = $('rows').querySelector(`[data-row="${result.lang}"]`);
-    if (r) { r.classList.remove('shake'); void r.offsetWidth; r.classList.add('shake'); }
+    say(!result.kept.length ? 'Not quite. The letters went back to the pile.'
+      : `Not quite. ${result.kept.length === 1 ? 'The letter in the right spot stayed.' : 'Letters in the right spot stayed.'}`);
+    document.querySelector('.box .word').classList.add('shake');
     return;
   }
-  $('msg').textContent = '';
-  persist(); render();
+  if (result.type === 'skipped') {
+    track('row_skipped', { lang: result.lang });
+    persist(); render({ arrive: true });
+    say(`${LANGS[result.lang].name} will be back at the end.`);
+    return;
+  }
+  persist(); render({ landed });
 }
 
-function act(fn) { if (st.done) return; startClock(); after(fn()); }
+function act(fn, landed) {
+  if (st.done) return;
+  if (flood) finishFlood(); // already on to the next word
+  startClock(); after(fn(), landed);
+}
+
+function help() {
+  const extra = PLAYTEST ? `<div class="testing"><p>For testing</p>${st.done ? '' : '<button class="btn" id="solveAll">Solve puzzle</button>'}<button class="btn" id="restart">Start this puzzle over</button></div>` : '';
+  const el = openHow({ extra, closed: () => { store.seenHow = true; storage.save(store); } });
+  if (!PLAYTEST) return;
+  const solve = el.querySelector('#solveAll');
+  if (solve) solve.onclick = () => { closeSheet(); act(() => G.solveAll(p, st, tiles)); };
+  el.querySelector('#restart').onclick = () => { closeSheet(); stopClock(); delete store[key()]; storage.save(store); show(p.date); };
+}
 
 function bindEvents() {
-  $('rows').addEventListener('click', (ev) => {
-    const h = ev.target.closest('[data-hear]');
-    if (h) {
-      const l = h.dataset.hear, r = G.hear(st, l);
+  $('stage').addEventListener('click', (ev) => {
+    if (ev.target.closest('#hear')) {
+      const l = flood?.lang ?? st.act, r = G.hear(st, l);
       if (!r) return;
       sayWord(p.entries[l], l);
-      if (r.counted) track('hint_used', { lang: l, step: 'hear' });
-      G.selectRow(st, l); persist(); render();
+      if (r.counted) { track('hint_used', { lang: l, step: 'hear' }); persist(); }
       return;
     }
-    const r = ev.target.closest('[data-row]'); if (!r) return;
-    const l = r.dataset.row, s = ev.target.closest('.slot.f');
-    if (s && s.dataset.j !== undefined && G.unplace(st, l, +s.dataset.j)) { $('msg').textContent = ''; persist(); render(); return; }
-    if (G.selectRow(st, l)) { persist(); render(); }
-  });
-  $('rows').addEventListener('keydown', (ev) => {
-    if (ev.key !== 'Enter' && ev.key !== ' ') return;
-    const r = ev.target.closest('[data-row]');
-    if (r && G.selectRow(st, r.dataset.row)) { ev.preventDefault(); render(); }
+    const b = ev.target.closest('[data-j]');
+    if (b && !flood && G.unplace(st, st.act, +b.dataset.j)) { say(''); persist(); render(); }
   });
   $('pile').addEventListener('click', (ev) => {
-    const b = ev.target.closest('button'); if (b) act(() => G.place(p, st, tiles, +b.dataset.t));
+    const b = ev.target.closest('[data-t]'); if (!b) return;
+    const i = [...$('pile').children].indexOf(b), byKeyboard = ev.detail === 0;
+    act(() => G.place(p, st, tiles, +b.dataset.t), +b.dataset.t);
+    // The tapped letter is gone, so keyboard players continue from the next one.
+    if (byKeyboard) [...$('pile').children].slice(i).concat([...$('pile').children]).find((x) => x.dataset.t)?.focus();
   });
-  $('days').addEventListener('click', (ev) => {
-    const b = ev.target.closest('button'); if (b && b.dataset.d !== p.date) { persist(); show(b.dataset.d); }
-  });
-  $('shuffle').onclick = () => { G.shuffle(st.order); persist(); render(); };
-  $('clear').onclick = () => { if (G.clearRow(st, st.act)) { persist(); render(); } };
+  $('days').addEventListener('change', () => { if (st) persist(); show($('days').value); });
+  $('how').onclick = help;
+  $('shuffle').onclick = () => { G.shuffle(st.order); persist(); renderPile(); };
+  $('clear').onclick = () => { if (!flood && G.clearRow(st, st.act)) { say(''); persist(); render(); } };
+  $('skip').onclick = () => act(() => G.skip(p, st, tiles));
   $('learnBtn').onclick = () => openLearn(p, st);
-  if (PLAYTEST) {
-    $('restart').hidden = false;
-    $('solveAll').onclick = () => act(() => G.solveAll(p, st, tiles));
-    $('restart').onclick = () => { stopClock(); delete store[key()]; storage.save(store); show(p.date); };
-  }
-  document.addEventListener('learn:closed', () => render());
   document.addEventListener('keydown', (ev) => {
-    if (isLearnOpen()) { if (ev.key === 'Escape') closeLearn(); return; }
-    if (ev.metaKey || ev.ctrlKey || ev.altKey || ev.target.closest?.('[data-row]') && (ev.key === 'Enter' || ev.key === ' ')) return;
-    const k = ev.key;
-    if (/^[a-zA-Z]$/.test(k)) { act(() => G.typeKey(p, st, tiles, k.toUpperCase())); ev.preventDefault(); }
-    else if (k === 'Backspace') { if (G.clearRow(st, st.act, { last: true })) { persist(); render(); } ev.preventDefault(); }
-    else if (k === 'ArrowDown' || k === 'ArrowUp') {
-      const open = G.order(p).filter((l) => !st.solved.includes(l));
-      if (open.length) { const i = open.indexOf(st.act); st.act = open[(i + (k === 'ArrowDown' ? 1 : -1) + open.length) % open.length]; render(); }
+    if (!st || isSheetOpen() || ev.metaKey || ev.ctrlKey || ev.altKey || ev.target === $('days')) return;
+    if (/^[a-zA-Z]$/.test(ev.key)) {
+      act(() => G.typeKey(p, st, tiles, ev.key.toUpperCase()));
+      ev.preventDefault();
+    } else if (ev.key === 'Backspace') {
+      if (!flood && G.clearRow(st, st.act, { last: true })) { say(''); persist(); render(); }
       ev.preventDefault();
     }
   });

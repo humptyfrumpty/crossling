@@ -1,23 +1,21 @@
-/* Design tokens from the creative brief: indigo night, paper tiles, one colour per language. */
+/* Design tokens: a night sky, paper boxes with airmail borders, postage-stamp letters.
+   Language colours live in src/game/languages.js. */
 :root {
   color-scheme: dark;
-  --bg: #151a42;
-  --bg2: #1f2660;
-  --ink: #f6f4ff;
-  --mute: #b6bbe6;
-  --quiet: #7d83c0;
-  --tile: #fffdf7;
-  --tink: #141633;
-  --coral: #ff5a4e; /* primary button only */
-  --lemon: #fff4b8;
-  --line: #3b4490;
+  --ink: #14133d;
+  --paper: #fffaf0;
+  --white: #fff;
+  --soft: #4a4c7c;      /* quieter text on paper */
+  --violet: #7c3aed;
+  --coral: #ff7a59;
+  --moon: #ffe9a8;
+  --tray: #0f1240;
+  --edge: 0 0 0 5px #fff, 0 8px 0 5px #0a0c3899; /* die-cut sticker edge */
 
-  --en: #8b5cf6;
-  --es: #ef4b2f;
-  --fr: #2f63f5;
-  --de: #f5bd1f;
-  --it: #14a35a;
+  --font-word: "Lilita One", "Arial Black", sans-serif;
+  --font-ui: Outfit, system-ui, sans-serif;
 
-  --font-word: Fraunces, Georgia, serif;
-  --font-ui: Figtree, system-ui, sans-serif;
+  /* The vertical unit. Everything that takes up height is a multiple of it, so the
+     whole puzzle fits the screen without scrolling. */
+  --v: clamp(5.4px, 1svh, 8.6px);
 }

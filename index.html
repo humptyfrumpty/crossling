@@ -3,37 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14185a">
 <title>Crossling: one word, five languages</title>
-<meta name="claude:search" content="A playable daily word mixup where every letter of one word in five languages, English, Spanish, French, German and Italian, sits in one shared pile. Players sort the tiles into a row per language, tap a language to hear its word, and finish with a learn card and a spoiler-free share. Similar to a daily anagram or word scramble game, with three sample days.">
+<meta name="claude:search" content="A playable daily word mixup on a moonlit night sky. Players spell one English word in Spanish, French, German and Italian, one language at a time, from a shared pile of white postage-stamp letters. They can hear each word or skip it for later, and finish with a passport stamp, a spoiler-free share and cards on what they learned. Similar to a daily anagram or word scramble game, with three sample days.">
 <meta name="description" content="A daily word mixup: sort one shared pile of letters into the same word in five languages.">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-<header class="top">
-  <h1 class="brand">
-    <svg viewBox="0 0 30 30" aria-hidden="true"><rect x="10" y="1" width="9" height="9" rx="2.5" fill="#2f63f5"/><rect x="1" y="10.5" width="9" height="9" rx="2.5" fill="#ef4b2f"/><rect x="10.5" y="10.5" width="9" height="9" rx="2.5" fill="#8b5cf6"/><rect x="20" y="10.5" width="9" height="9" rx="2.5" fill="#14a35a"/><rect x="10" y="20" width="9" height="9" rx="2.5" fill="#f5bd1f"/></svg>
-    Crossling
-  </h1>
-  <nav class="days" id="days" aria-label="Puzzle day"></nav>
-</header>
+<div class="sky" aria-hidden="true">
+  <svg viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M0 60C60 -10 120 10 180 70S320 -20 400 50V300H0z" fill="#3b3a9c"/><path d="M0 120C80 50 160 130 240 100S360 60 400 120V300H0z" fill="#262a78"/><path d="M0 210C120 150 240 230 400 170V300H0z" fill="#171a52"/></svg>
+</div>
 <main id="app">
-  <div class="meta"><p class="today" id="word"></p><span class="clock" id="clock">0:00</span></div>
-  <div class="rows" id="rows"></div>
-  <p class="msg" id="msg" aria-live="polite"></p>
-  <div class="pile" id="pile" aria-label="Letter tiles"></div>
-  <div class="tools">
-    <button class="btn" id="shuffle">Shuffle</button>
-    <button class="btn" id="clear">Clear row</button>
-    <button class="btn main" id="learnBtn" hidden>See what you learned</button>
-    <button class="btn" id="solveAll" hidden>Solve puzzle</button>
-    <button class="btn" id="restart" hidden>Start this puzzle over</button>
+  <header class="top">
+    <select id="days" aria-label="Choose a day"></select>
+    <span class="clock" id="clock">0:00</span>
+    <button class="btn round" id="how" aria-label="How to play">?</button>
+  </header>
+  <div class="hero">
+    <span class="moon" aria-hidden="true"></span>
+    <svg class="plane" viewBox="0 0 118 118" aria-hidden="true"><circle cx="59" cy="62" r="54" fill="#0a0c38" opacity=".35"/><circle cx="59" cy="57" r="55" fill="#fff"/><circle cx="59" cy="57" r="48" fill="#ff7a59" stroke="#14133d" stroke-width="3"/><path d="M20 72c22 8 52 6 78-14" fill="none" stroke="#14133d" stroke-width="2.5" stroke-dasharray="5 5"/><path d="M30 60l12-3 8 6 14-4-14-22 9-2 22 18 13-4c6-2 10 0 10 3s-3 5-8 7L48 76c-5 1-8 0-10-3z" fill="#fff" stroke="#14133d" stroke-width="3" stroke-linejoin="round"/></svg>
+    <h1 class="today"><span>Today’s word</span> <b id="word"></b></h1>
   </div>
-  <p class="how">Today’s English word is at the top. Every letter of its Spanish, French, German and Italian versions is in the pile. <b>Pick a row, then tap tiles</b> to spell that language’s word. A full row checks itself: right, and it takes on its language’s colour; not quite, and letters in the right spot stay while the rest go back. Tap a letter in a row to send it back. Stuck? <b>Tap a language</b> to hear its word.</p>
+  <div class="stage" id="stage"></div>
+  <div class="dock">
+    <p class="msg" id="msg" aria-live="polite"></p>
+    <div class="pile" id="pile" role="group" aria-label="Letters"></div>
+    <div class="tools">
+      <button class="btn" id="shuffle">Shuffle</button>
+      <button class="btn" id="clear">Clear word</button>
+      <button class="btn" id="skip">Skip</button>
+      <button class="btn main" id="learnBtn" hidden>See what you learned</button>
+    </div>
+    <p class="hint">Click the letters, or just type.</p>
+  </div>
 </main>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="lw"><div class="card" id="card"></div></div>
+<dialog id="sheet" aria-labelledby="sheet-title"></dialog>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>

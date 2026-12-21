@@ -1,6 +1,6 @@
 # Crossling
 
-A daily multilingual word mixup: one keystone word, five languages, one shared pile of letters. Today's English word is shown at the top, and players sort the tiles into its Spanish, French, German and Italian versions, one row per language.
+A daily multilingual word mixup: one keystone word, five languages, one shared pile of letters. Today's English word is shown at the top, and players spell its Spanish, French, German and Italian versions, one language at a time.
 
 - Creative direction: the Crossling creative direction brief
 - Build plan: the Crossling production roadmap
@@ -13,7 +13,7 @@ npm run dev        # local dev server
 npm test           # game-rule and validator tests
 npm run validate   # check every puzzle file
 npm run build      # validates puzzles, then builds the site into dist/
-npm run build:playtest  # same, plus "Solve puzzle" and "Start this puzzle over" buttons for testers
+npm run build:playtest  # same, plus "Solve puzzle" and "Start this puzzle over" buttons in How to play, for testers
 ```
 
 ## Layout
@@ -22,9 +22,9 @@ npm run build:playtest  # same, plus "Solve puzzle" and "Start this puzzle over"
 index.html              page shell
 src/
   game/                 rules only, no DOM: pile, rows, checking, reveal, share text
-    languages.js        languages (colour, colour-blind mark, speech locale) and regions
+    languages.js        languages (colours, speech locale) and regions
     engine.js
-  ui/                   rows, pile, learn card
+  ui/                   app (boxes, pile), how to play, learn card, the pop-up sheet
   services/             one file per outside concern: puzzles, storage, analytics
   styles/               tokens.css (colours, fonts), app.css
 public/puzzles/
@@ -33,6 +33,10 @@ public/puzzles/
 tools/validate-puzzle.js
 test/
 ```
+
+## Fitting every screen
+
+Sizes in `app.css` are multiples of `--v`, a unit tied to the screen's height, so the whole puzzle fits without scrolling. There are layouts for phones, short phones, phones held sideways, tablets and computers. After a layout change, check the first screen (most letters) and the last (three solved words) at 320×568, 390×664, 844×390 and 1280×650.
 
 ## Puzzle files
 
@@ -53,14 +57,16 @@ Each day is one JSON file per region. Answers are plain capitals (what goes on t
 }
 ```
 
-### Rows and hints
+### Playing, skipping and hints
 
-A full row checks itself. If it's wrong, letters in the right spot stay and the rest go back to the pile.
+One language is on screen at a time. A solved word shrinks to a slim row and the next language appears. Skip sends the current language to the end; its letters go back to the pile, except any already shown to be right.
 
-Hear it is the only hint: tapping a row's language plays that word. Written pronunciation appears only on the "you learned" card, never during the puzzle. Hearing counts as a hint once per row, before the row is solved, and keeps the row's colour in the share. English is the word shown at the top, so it has no row and nothing to hear.
+A full word checks itself. If it's wrong, letters in the right spot stay and the rest go back to the pile.
+
+Hear it is the only hint: tapping Hear it plays the current word. Written pronunciation appears only on the "you learned" card, never during the puzzle. Hearing counts as a hint once per language, before it is solved, and keeps the language's colour in the share. English is the word shown at the top, so it has no row and nothing to hear.
 
 `soundNote` marks the one word per puzzle that doesn't sound like it's spelled (eau: "oh"); the note shows on the learn card. `audio` points to a recorded native-speaker file under `public/`; without one the device's own voice reads the word.
 
 ## Adding a language or region
 
-Add the language to `LANGS` in `src/game/languages.js` (colour, colour-blind mark, speech locale, share square) and its region to `REGIONS`. Puzzles for that region then go in `public/puzzles/YYYY-MM-DD/<region>.json`.
+Add the language to `LANGS` in `src/game/languages.js` (its colours, speech locale, share square) and its region to `REGIONS`. Puzzles for that region then go in `public/puzzles/YYYY-MM-DD/<region>.json`.

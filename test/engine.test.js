@@ -150,3 +150,49 @@ test('English-shown mode: English starts solved and its letters are out of the p
   assert.ok(E.isValidState(heart, st, mode));
   assert.ok(!E.isValidState(heart, st)); // a save from the other mode starts fresh
 });
+
+const shown = () => {
+  const tiles = E.buildTiles(heart);
+  return { tiles, st: E.newState(heart, seeded(), { given: ['en'] }) };
+};
+
+test('solving moves on to the next language in order', () => {
+  const { tiles, st } = shown();
+  assert.equal(st.act, 'es');
+  for (const ch of 'CORAZON') E.typeKey(heart, st, tiles, ch);
+  assert.equal(st.act, 'fr');
+  assert.deepEqual(st.queue, ['fr', 'de', 'it']);
+});
+
+test('a skipped language gives its letters back and returns at the end', () => {
+  const { tiles, st } = shown();
+  for (const ch of 'COR') E.typeKey(heart, st, tiles, ch);
+  assert.deepEqual(E.skip(heart, st, tiles), { type: 'skipped', lang: 'es', next: 'fr' });
+  assert.equal(E.rowWord(st, tiles, 'es'), '');
+  for (const w of ['COEUR', 'HERZ', 'CUORE']) for (const ch of w) E.typeKey(heart, st, tiles, ch);
+  assert.equal(st.act, 'es');
+  assert.equal(E.canSkip(st), false); // nothing left to skip to
+  assert.equal(E.skip(heart, st, tiles), null);
+  for (const ch of 'CORAZON') E.typeKey(heart, st, tiles, ch);
+  assert.equal(st.done, true);
+});
+
+test('skipping keeps only letters already shown to be right', () => {
+  const { tiles, st } = shown();
+  E.skip(heart, st, tiles); E.skip(heart, st, tiles); // now German: HERZ
+  for (const ch of 'HREZ') E.typeKey(heart, st, tiles, ch); // H and Z stay
+  E.typeKey(heart, st, tiles, 'E');
+  E.skip(heart, st, tiles);
+  assert.deepEqual(st.rows.de.map((t) => (t === null ? '_' : tiles[t])).join(''), 'H__Z');
+});
+
+test('states saved when every row was on screen keep only the open row', () => {
+  const { tiles, st } = shown();
+  E.selectRow(st, 'fr'); E.typeKey(heart, st, tiles, 'C');
+  E.selectRow(st, 'de'); E.typeKey(heart, st, tiles, 'H');
+  delete st.queue; delete st.kept;
+  assert.ok(E.isValidState(heart, st, { given: ['en'] }));
+  assert.deepEqual(st.queue, ['de', 'es', 'fr', 'it']);
+  assert.equal(E.rowWord(st, tiles, 'fr'), '');
+  assert.equal(E.rowWord(st, tiles, 'de'), 'H');
+});

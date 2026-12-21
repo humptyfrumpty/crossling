@@ -39,7 +39,7 @@ export function newState(p, rng, { given = [] } = {}) {
     order: shuffle(tiles.map((_, i) => i), rng),
     // one slot per letter; null is an empty slot, a number is a tile from the pile
     rows: Object.fromEntries(order(p).map((l) => [l, Array(answer(p, l).length).fill(null)])),
-    solved: [], given: [], hints: {}, t: 0, done: false, act: 'en'
+    solved: [], given: [], hints: {}, kept: {}, t: 0, done: false, act: 'en'
   };
   let start = 0;
   for (const l of order(p)) {
@@ -51,7 +51,9 @@ export function newState(p, rng, { given = [] } = {}) {
     }
     start += n;
   }
-  st.act = order(p).find((l) => !st.solved.includes(l));
+  // Languages still to solve, in the order they appear. Skipping sends one to the end.
+  st.queue = order(p).filter((l) => !st.solved.includes(l));
+  st.act = st.queue[0];
   return st;
 }
 
@@ -61,9 +63,15 @@ export function isValidState(p, st, { given = [] } = {}) {
     && (st.given || []).join() === given.join());
   if (!ok) return false;
   st.hints ||= {}; // states saved before hints existed
+  st.kept ||= {};
   for (const l of order(p)) { // states saved before rows had fixed slots: pad with empty slots
     const n = answer(p, l).length, r = (st.rows[l] || []).slice(0, n);
     st.rows[l] = [...r, ...Array(n - r.length).fill(null)].map((t) => (t === undefined ? null : t));
+  }
+  if (!Array.isArray(st.queue)) { // states saved when every row was on screen: keep only the open row's letters
+    const open = order(p).filter((l) => !st.solved.includes(l));
+    st.queue = open.includes(st.act) ? [st.act, ...open.filter((l) => l !== st.act)] : open;
+    for (const l of st.queue.slice(1)) st.rows[l] = st.rows[l].map(() => null);
   }
   return true;
 }
@@ -88,9 +96,22 @@ export const rowWord = (st, tiles, l) => st.rows[l].map((t) => (t === null ? '' 
 export const nextSlot = (st, l) => st.rows[l].indexOf(null); // -1 when the row is full
 export const rowFull = (st, l) => nextSlot(st, l) === -1;
 
-function nextRow(p, st) {
-  const n = order(p).find((l) => !st.solved.includes(l));
-  if (n) st.act = n;
+function nextRow(st) {
+  st.queue = st.queue.filter((l) => !st.solved.includes(l));
+  if (st.queue.length) st.act = st.queue[0];
+}
+
+// Only one language is on screen, so letters left in a skipped word would be out of reach.
+// They go back to the pile, except the ones a check already showed to be right.
+export const canSkip = (st) => !st.done && st.queue.length > 1;
+
+export function skip(p, st, tiles) {
+  if (!canSkip(st)) return null;
+  const l = st.act, ans = answer(p, l), kept = st.kept[l] || [];
+  st.rows[l] = st.rows[l].map((t, j) => (t !== null && kept.includes(j) && tiles[t] === ans[j] ? t : null));
+  st.queue = [...st.queue.filter((x) => x !== l), l];
+  st.act = st.queue[0];
+  return { type: 'skipped', lang: l, next: st.act };
 }
 
 // A full row checks itself. If it is wrong, letters in the right spot stay put and
@@ -101,11 +122,12 @@ export function check(p, st, tiles, l) {
   if (rowWord(st, tiles, l) === ans) {
     st.solved.push(l);
     if (st.solved.length === order(p).length) st.done = true;
-    else nextRow(p, st);
+    nextRow(st);
     return { type: 'solved', lang: l, done: st.done };
   }
   const kept = [];
   st.rows[l] = st.rows[l].map((t, j) => (tiles[t] === ans[j] ? (kept.push(j), t) : null));
+  st.kept[l] = kept;
   return { type: 'wrong', lang: l, kept };
 }
 
@@ -133,8 +155,10 @@ export function clearRow(st, l, { last = false } = {}) {
   return j >= 0 && unplace(st, l, j);
 }
 
+// Bring a language to the front. The game itself moves on by solving or skipping.
 export function selectRow(st, l) {
   if (st.done || st.solved.includes(l)) return false;
+  st.queue = [l, ...st.queue.filter((x) => x !== l)];
   st.act = l;
   return true;
 }
@@ -160,6 +184,7 @@ export function solveAll(p, st, tiles) {
     st.solved.push(l);
   }
   st.done = true;
+  st.queue = [];
   return { type: 'solved', lang: open.at(-1), done: true };
 }
 
