@@ -9,6 +9,8 @@ import { esc, tagHTML, hearTagHTML } from './html.js';
 
 const $ = (id) => document.getElementById(id);
 const DAYS_SHOWN = 3;
+// Playtest builds only (npm run build:playtest): a button to replay a puzzle from scratch.
+const PLAYTEST = import.meta.env.VITE_PLAYTEST === '1';
 
 let store, region, dates, p, tiles, st, timer = null;
 
@@ -160,6 +162,10 @@ function bindEvents() {
   $('shuffle').onclick = () => { G.shuffle(st.order); persist(); render(); };
   $('clear').onclick = () => { if (G.clearRow(st, st.act)) { persist(); render(); } };
   $('learnBtn').onclick = () => openLearn(p, st);
+  if (PLAYTEST) {
+    $('restart').hidden = false;
+    $('restart').onclick = () => { stopClock(); delete store[key()]; storage.save(store); show(p.date); };
+  }
   document.addEventListener('learn:closed', () => render());
   document.addEventListener('keydown', (ev) => {
     if (isLearnOpen()) { if (ev.key === 'Escape') closeLearn(); return; }
