@@ -63,10 +63,40 @@ test('share text hides the word and lists solve order', () => {
   assert.ok(!/heart/i.test(s));
 });
 
-test('low-cognate clues get a first-letter hint', () => {
-  const water = load('2026-12-06');
-  assert.match(E.clueFor(water, 'fr'), /Starts with E$/);
-  assert.doesNotMatch(E.clueFor(water, 'es'), /Starts with/);
+test('hints go hear it, then first letter, then reveal', () => {
+  const water = load('2026-12-06'), tiles = E.buildTiles(water), st = E.newState(water, seeded());
+  E.selectRow(st, 'fr');
+  assert.equal(E.nextHint(st, 'fr'), 'hear');
+  assert.deepEqual(E.useHint(water, st, tiles), { type: 'hint', step: 'hear', lang: 'fr' });
+  assert.deepEqual(E.hintLines(water, st, 'fr'), [{ step: 'hear', text: 'oh' }]);
+  assert.equal(E.useHint(water, st, tiles).step, 'first');
+  assert.equal(E.hintLines(water, st, 'fr')[1].text, 'Starts with E');
+  assert.equal(E.nextHint(st, 'fr'), 'reveal');
+  E.useHint(water, st, tiles);
+  E.useHint(water, st, tiles);
+  assert.equal(E.rowWord(st, tiles, 'fr'), 'EA');
+  assert.equal(E.hintCount(st), 4);
+  assert.equal(E.nextHint(st, 'fr'), 'reveal');
+});
+
+test('the mystery English row never offers Hear it', () => {
+  const st = E.newState(heart, seeded());
+  assert.equal(E.nextHint(st, 'en'), 'first');
+  assert.equal(E.clueFor(heart, 'en'), 'Solve the riddle above');
+});
+
+test('hearing a word keeps its colour in the share', () => {
+  const tiles = E.buildTiles(heart), st = E.newState(heart, seeded());
+  E.selectRow(st, 'de'); E.useHint(heart, st, tiles);
+  for (const l of ['de', 'en', 'es', 'fr', 'it']) solveRow(heart, st, tiles, l);
+  assert.match(E.shareText(heart, st), /^Crossling #3 · European\n🟨🟪🟥🟦🟩\n.*· 1 hint$/);
+});
+
+test('states saved before hints existed still load', () => {
+  const st = E.newState(heart, seeded());
+  delete st.hints;
+  assert.ok(E.isValidState(heart, st));
+  assert.deepEqual(st.hints, {});
 });
 
 test('validator accepts the sample days and catches mistakes', () => {
@@ -75,7 +105,10 @@ test('validator accepts the sample days and catches mistakes', () => {
   bad.entries.es.display = 'corazon';
   bad.entries.es.answer = 'CORAZN';
   bad.entries.fr.clue = 'The French word for heart';
+  bad.entries.de.soundNote = 'Z says ts.';
+  bad.entries.it.soundNote = 'Two vowels together.';
   const msgs = validatePuzzle(bad).join('\n');
   assert.match(msgs, /es: display/);
   assert.match(msgs, /fr: clue must not/);
+  assert.match(msgs, /only one tricky-sounding word/);
 });

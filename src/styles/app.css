@@ -33,6 +33,10 @@ main { max-width: 640px; margin: 0 auto; padding: 14px max(16px, 4vw) 28px; disp
 .row .tag { justify-self: start; }
 .row .clue { grid-column: 1 / -1; font-size: 14px; color: var(--mute); line-height: 1.3; }
 .row .len { opacity: .7; }
+.hints { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.hints .hl { font: 800 13px/1 var(--font-ui); color: var(--lemon); background: #ffffff14; border: 0; border-radius: 999px; padding: 5px 9px; }
+button.hl { cursor: pointer; }
+.stamp .note { font-weight: 800; }
 .row.solved .clue { color: var(--ink); font: 600 16px var(--font-word); }
 .slots { display: flex; gap: 4px; flex-wrap: nowrap; }
 .slot { position: relative; flex: 1; max-width: 44px; aspect-ratio: 1; border-radius: 7px; background: #ffffff1a; border: 2px dashed #ffffff33; display: grid; place-items: center; font: 800 clamp(15px, 4.4vw, 22px)/1 var(--font-ui); color: var(--tink); padding: 0; }

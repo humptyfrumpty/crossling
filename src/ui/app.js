@@ -3,11 +3,13 @@ import * as G from '../game/engine.js';
 import { loadPuzzle, pickToday, localDate } from '../services/puzzles.js';
 import * as storage from '../services/storage.js';
 import { track } from '../services/analytics.js';
+import { sayWord } from '../services/audio.js';
 import { openLearn, closeLearn, isLearnOpen } from './learn.js';
 import { esc, tagHTML } from './html.js';
 
 const $ = (id) => document.getElementById(id);
 const DAYS_SHOWN = 3;
+const HINT_LABEL = { hear: '🔊 Hear it', first: 'First letter', reveal: 'Reveal letter' };
 
 let store, region, dates, p, tiles, st, timer = null;
 
@@ -69,6 +71,15 @@ function slotsHTML(l, solved, on) {
   }).join('');
 }
 
+// Hints taken on a row: the sound as text (tap to hear again), then the first letter.
+function hintsHTML(l) {
+  const lines = G.hintLines(p, st, l);
+  if (!lines.length) return '';
+  return `<span class="hints">${lines.map((h) => h.step === 'hear'
+    ? `<button class="hl" data-replay="${l}" aria-label="Hear it again">🔊 ${esc(h.text)}</button>`
+    : `<span class="hl">${esc(h.text)}</span>`).join('')}</span>`;
+}
+
 function render(pop) {
   const used = G.placed(st);
   const riddle = riddleHTML();
@@ -79,14 +90,15 @@ function render(pop) {
     const cls = `row${on ? ' on' : ''}${ok ? ' solved' : ''}${ok && LANGS[l].dark ? ' dk' : ''}${pop === l ? ' pop' : ''}`;
     return `<div class="${cls}" data-row="${l}" role="button" tabindex="0" aria-label="${LANGS[l].name} row, ${e.answer.length} letters${ok ? ', solved' : ''}">`
       + `${tagHTML(l)}<span class="slots">${slotsHTML(l, ok, on)}</span>`
-      + `<span class="clue">${ok ? '✓ ' : ''}${esc(clue)}${ok ? '' : ` <span class="len">(${e.answer.length})</span>`}</span></div>`;
+      + `<span class="clue">${ok ? '✓ ' : ''}${esc(clue)}${ok ? '' : ` <span class="len">(${e.answer.length})</span>`}${ok ? '' : hintsHTML(l)}</span></div>`;
   }).join('');
   const left = st.order.filter((t) => !used.has(t));
   $('pile').innerHTML = left.length
     ? left.map((t) => `<button data-t="${t}" aria-label="Letter ${tiles[t]}">${tiles[t]}</button>`).join('')
     : (st.done ? '' : '<span class="empty">All tiles placed. Tap a letter in a row to move it.</span>');
   $('learnBtn').hidden = !st.done;
-  for (const id of ['shuffle', 'clear', 'reveal']) $(id).hidden = st.done;
+  for (const id of ['shuffle', 'clear', 'hint']) $(id).hidden = st.done;
+  if (!st.done) $('hint').textContent = HINT_LABEL[G.nextHint(st, st.act)];
   $('clock').textContent = G.fmtTime(st.t);
   $('clock').classList.toggle('done', st.done);
 }
@@ -102,7 +114,8 @@ function after(result) {
   if (!result) return;
   if (result.type === 'solved') {
     const l = result.lang;
-    $('msg').textContent = l === 'en' ? `The mystery word is ${p.keystone}!` : `${LANGS[l].name}: ${p.entries[l].display} ✓`;
+    const note = p.entries[l].soundNote ? ` ${p.entries[l].soundNote}` : '';
+    $('msg').textContent = l === 'en' ? `The mystery word is ${p.keystone}!` : `${LANGS[l].name}: ${p.entries[l].display} ✓${note}`;
     track('row_solved', { lang: l, position: st.solved.length });
     if (result.done) {
       stopClock();
@@ -121,6 +134,10 @@ function after(result) {
     if (r) { r.classList.remove('shake'); void r.offsetWidth; r.classList.add('shake'); }
     return;
   }
+  if (result.type === 'hint') {
+    track('hint_used', { lang: result.lang, step: result.step });
+    if (result.step === 'hear') sayWord(p.entries[result.lang], result.lang);
+  }
   $('msg').textContent = '';
   persist(); render();
 }
@@ -129,6 +146,8 @@ function act(fn) { if (st.done) return; startClock(); after(fn()); }
 
 function bindEvents() {
   $('rows').addEventListener('click', (ev) => {
+    const replay = ev.target.closest('[data-replay]');
+    if (replay) { sayWord(p.entries[replay.dataset.replay], replay.dataset.replay); return; }
     const r = ev.target.closest('[data-row]'); if (!r) return;
     const l = r.dataset.row, s = ev.target.closest('.slot.f');
     if (s && s.dataset.j !== undefined && G.unplace(st, l, +s.dataset.j)) { $('msg').textContent = ''; persist(); render(); return; }
@@ -147,7 +166,10 @@ function bindEvents() {
   });
   $('shuffle').onclick = () => { G.shuffle(st.order); persist(); render(); };
   $('clear').onclick = () => { if (!st.solved.includes(st.act)) { st.rows[st.act] = []; persist(); render(); } };
-  $('reveal').onclick = () => act(() => { const r = G.reveal(p, st, tiles); if (r) track('reveal_used', { lang: st.act }); return r; });
+  $('hint').onclick = () => act(() => {
+    if (G.nextHint(st, st.act) === 'reveal') track('hint_used', { lang: st.act, step: 'reveal' });
+    return G.useHint(p, st, tiles);
+  });
   $('learnBtn').onclick = () => openLearn(p, st);
   document.addEventListener('learn:closed', () => render());
   document.addEventListener('keydown', (ev) => {

@@ -45,9 +45,14 @@ export function validatePuzzle(p, file, { date, region } = {}) {
     }
     if (!text(x.clue)) e(`${l}: clue is missing`);
     else if (LAZY_CLUE.test(x.clue)) e(`${l}: clue must not just say "the … word for X"`);
-    if (x.lowCognate !== undefined && typeof x.lowCognate !== 'boolean') e(`${l}: lowCognate must be true or false`);
+    if (x.soundNote !== undefined && !text(x.soundNote)) e(`${l}: soundNote must be a sentence`);
+    if (x.audio !== undefined && !/^audio\/[\w./-]+\.(mp3|m4a|ogg|wav)$/.test(x.audio)) e(`${l}: audio must be a path like audio/2026-12-06/fr.mp3`);
     for (const f of LEARN_FIELDS) if (!text(x.learn?.[f])) e(`${l}: learn.${f} is missing`);
   }
+
+  const twists = want.filter((l) => p.entries?.[l]?.soundNote);
+  if (twists.length > 1) e(`only one tricky-sounding word per puzzle; soundNote is on ${twists.join(', ')}`);
+  if (p.entries?.en?.soundNote) e('en: the mystery word cannot have a soundNote');
 
   if (!out.length) {
     const n = buildTiles(p).length;

@@ -44,16 +44,21 @@ Each day is one JSON file per region. Answers are plain capitals (what goes on t
   "entries": {
     "en": { "answer": "HEART", "display": "heart" },
     "es": { "answer": "CORAZON", "display": "corazón", "clue": "…",
-            "lowCognate": false,
+            "soundNote": "optional: one tricky-sounding word per puzzle",
+            "audio": "optional: audio/2026-12-08/es.mp3",
             "learn": { "art": "…", "say": "…", "ipa": "…", "tip": "…", "ex": "…", "tr": "…" } }
   },
   "roots": "Why the words look alike, in one paragraph."
 }
 ```
 
-Set `"lowCognate": true` on a word an English speaker can't guess from its shape; the game adds a first-letter hint to its clue.
+### Hints
 
-The validator checks: entries match the region's languages in order, `display` matches `answer` once accents are stripped, every foreign row has a clue and a full learn card, no clue just says "the Spanish word for…", the pile is 18 to 30 tiles, the file is listed in `index.json`, and no keystone repeats within 60 days.
+Each row's hint button steps through **Hear it** (plays the word and shows its sound as text, from `learn.say`), then **First letter**, then **Reveal letter**, one tile at a time. The English row is the mystery, so it starts at the first letter. The steps live in `HINT_STEPS` in `src/game/engine.js`.
+
+`soundNote` marks the one word per puzzle that doesn't sound like it's spelled (eau: "oh"); the note shows when that row is solved. `audio` points to a recorded native-speaker file under `public/`; without one the device's own voice reads the word.
+
+The validator checks: entries match the region's languages in order, `display` matches `answer` once accents are stripped, every foreign row has a clue and a full learn card, no clue just says "the Spanish word for…", the pile is 18 to 30 tiles, at most one `soundNote` and never on English, the file is listed in `index.json`, and no keystone repeats within 60 days.
 
 ## Adding a language or region
 
