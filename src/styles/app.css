@@ -20,6 +20,8 @@ main { max-width: 640px; margin: 0 auto; padding: 14px max(16px, 4vw) 28px; disp
 .riddle { margin: 0; font: 600 clamp(18px, 4vw, 22px)/1.25 var(--font-word); text-wrap: balance; }
 .riddle small { display: block; font: 600 13px var(--font-ui); color: var(--mute); margin-bottom: 2px; }
 .riddle .word { display: block; font-weight: 800; font-size: clamp(24px, 6vw, 30px); color: var(--en); animation: pop .5s backwards; }
+.riddle .lead { display: block; font: 600 14px var(--font-ui); color: var(--mute); }
+.riddle .word.shown { animation: none; font-size: clamp(30px, 8vw, 40px); }
 .riddle small.was { margin: 2px 0 0; font-weight: 400; }
 /* Quiet timer: a stat, not a countdown, until the puzzle is solved. */
 .clock { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 13px; color: var(--quiet); opacity: .6; white-space: nowrap; transition: opacity .3s; }
