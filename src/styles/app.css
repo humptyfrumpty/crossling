@@ -109,8 +109,8 @@ main { position: relative; min-height: 100svh; max-width: 480px; margin: 0 auto;
 @keyframes thud { from { transform: scale(1.5) rotate(-2deg); opacity: 0; } }
 
 /* Passport stamp */
-.passport { display: block; width: min(100%, calc(var(--v) * 34)); margin: 0 auto; rotate: -7deg; color: var(--stamp); }
-.stage .passport { margin-top: calc(var(--v) * 2.6); background: #f6e7c2e6; clip-path: polygon(7.9% 1.6%, 92.1% 1.6%, 99% 12.4%, 99% 87.6%, 92.1% 98.4%, 7.9% 98.4%, 1% 87.6%, 1% 12.4%); } /* paper only inside the frame */
+.passport { display: block; width: min(100%, calc(var(--v) * 34)); margin: 0 auto; rotate: -7deg; color: var(--stamp); clip-path: polygon(7.9% 1.6%, 92.1% 1.6%, 99% 12.4%, 99% 87.6%, 92.1% 98.4%, 7.9% 98.4%, 1% 87.6%, 1% 12.4%); } /* paper only inside the frame */
+.stage .passport { margin-top: calc(var(--v) * 2.6); background: #f6e7c2e6; }
 
 /* Sheets: how to play, and what you learned */
 dialog { border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 860px; max-height: 94svh; overflow: auto; overscroll-behavior: contain; background: var(--paper); color: var(--ink); color-scheme: light; border-radius: 26px 26px 0 0; }
@@ -124,6 +124,12 @@ dialog[open] { animation: arrive .3s ease-out; }
 .steps b { display: block; }
 .testing { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border-top: 2px dashed #14133d40; padding-top: 16px; }
 .testing p { width: 100%; font-weight: 700; }
+/* What you learned sits on a crowd of people chatting, with plain paper behind anything to read. */
+.learn { background: url(../assets/crowd.svg) 50% 0; }
+.learn .passport { background: var(--paper); }
+.learn > h2, .learn .roots, .finish > div, .finish pre { background: var(--paper); border-radius: 18px; padding: 6px 14px 9px; }
+.learn > h2 { align-self: start; padding-inline: 10px; } /* one line even on the smallest phones */
+.finish > div { margin-block: -2px; }
 .finish { display: grid; gap: 16px; justify-items: center; text-align: center; }
 .finish .passport { width: min(78vw, 290px); margin-block: 14px 6px; }
 .finish #copy { width: 100%; max-width: 320px; margin-bottom: 8px; }

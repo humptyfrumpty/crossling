@@ -15,7 +15,7 @@ function cardHTML(p, l) {
 
 export function openLearn(p, st, closed) {
   const langs = order(p).filter(canHear);
-  const el = openSheet(`<div class="sheet">
+  const el = openSheet(`<div class="sheet learn">
     <div class="finish">${passportHTML(p, langs, 'thud')}
       <div><h2 id="sheet-title" tabindex="-1">You solved it!</h2><p class="sub">${esc(resultLine(st))}</p></div>
       <button class="btn main" id="copy">Share my result</button><pre id="sharetxt" hidden></pre></div>
