@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-04",
+  "region": "europe",
+  "number": 17,
+  "keystone": "Coffee",
+  "entries": {
+    "en": {
+      "answer": "COFFEE",
+      "display": "coffee"
+    },
+    "es": {
+      "answer": "CAFE",
+      "display": "café",
+      "clue": "You’d order it in a place with the same name",
+      "learn": {
+        "art": "el café · masculine",
+        "say": "kah-FEH",
+        "ipa": "kaˈfe",
+        "tip": "“Un café con leche” comes with plenty of milk.",
+        "ex": "Un café, por favor.",
+        "tr": "A coffee, please."
+      }
+    },
+    "fr": {
+      "answer": "CAFE",
+      "display": "café",
+      "clue": "“___ au lait”",
+      "learn": {
+        "art": "le café · masculine",
+        "say": "kah-FAY",
+        "ipa": "ka.fe",
+        "tip": "Order “un café” in France and you’ll get an espresso.",
+        "ex": "Je prends un café.",
+        "tr": "I’ll have a coffee."
+      }
+    },
+    "de": {
+      "answer": "KAFFEE",
+      "display": "Kaffee",
+      "clue": "Starts with K, with a double F and a double E",
+      "learn": {
+        "art": "der Kaffee · masculine",
+        "say": "KAH-fay",
+        "ipa": "ˈkafe",
+        "tip": "“Kaffee und Kuchen” is coffee and cake in the afternoon.",
+        "ex": "Möchtest du einen Kaffee?",
+        "tr": "Would you like a coffee?"
+      }
+    },
+    "it": {
+      "answer": "CAFFE",
+      "display": "caffè",
+      "clue": "Like the Spanish word, with a second F",
+      "learn": {
+        "art": "il caffè · masculine",
+        "say": "kahf-FEH",
+        "ipa": "kafˈfɛ",
+        "tip": "The accent leans the other way: è, not é.",
+        "ex": "Andiamo a prendere un caffè?",
+        "tr": "Shall we go for a coffee?"
+      }
+    }
+  },
+  "roots": "One drink, one word. Arabic qahwa became Turkish kahve, and traders carried both the beans and the name to Venice. From there coffee spread across Europe, and each language adjusted the spelling a little."
+}

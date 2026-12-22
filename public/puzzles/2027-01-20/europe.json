@@ -1,0 +1,66 @@
+{
+  "date": "2027-01-20",
+  "region": "europe",
+  "number": 33,
+  "keystone": "Name",
+  "entries": {
+    "en": {
+      "answer": "NAME",
+      "display": "name"
+    },
+    "es": {
+      "answer": "NOMBRE",
+      "display": "nombre",
+      "clue": "Starts like “nominate”, ends like “timbre”",
+      "learn": {
+        "art": "el nombre · masculine",
+        "say": "NOHM-breh",
+        "ipa": "ˈnom.bɾe",
+        "tip": "“Nombre” is a first name. A last name is “apellido”.",
+        "ex": "¿Cuál es tu nombre?",
+        "tr": "What’s your name?"
+      }
+    },
+    "fr": {
+      "answer": "NOM",
+      "display": "nom",
+      "clue": "“___ de plume”",
+      "soundNote": "The M isn’t said. It turns the O nasal.",
+      "learn": {
+        "art": "le nom · masculine",
+        "say": "nohn, through the nose",
+        "ipa": "nɔ̃",
+        "tip": "“Nom” on a form means last name. “Prénom” is your first name.",
+        "ex": "Quel est votre nom ?",
+        "tr": "What’s your name?"
+      }
+    },
+    "de": {
+      "answer": "NAME",
+      "display": "Name",
+      "clue": "Same four letters as English, said in two beats",
+      "learn": {
+        "art": "der Name · masculine",
+        "say": "NAH-muh",
+        "ipa": "ˈnaːmə",
+        "tip": "To introduce yourself, say “Ich heiße…”: I’m called…",
+        "ex": "Mein Name ist Anna.",
+        "tr": "My name is Anna."
+      }
+    },
+    "it": {
+      "answer": "NOME",
+      "display": "nome",
+      "clue": "Like the English word, with an O for the A",
+      "learn": {
+        "art": "il nome · masculine",
+        "say": "NOH-meh",
+        "ipa": "ˈno.me",
+        "tip": "“Mi chiamo…”, I call myself, is the usual way to say who you are.",
+        "ex": "Qual è il tuo nome?",
+        "tr": "What’s your name?"
+      }
+    }
+  },
+  "roots": "All five come from one ancient word that has hardly changed in thousands of years. Nombre, nom and nome come from Latin nomen, and Name and name are Germanic. Spanish slipped in a B because “nomre” was hard to say."
+}

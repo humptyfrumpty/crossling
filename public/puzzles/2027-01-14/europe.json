@@ -1,0 +1,66 @@
+{
+  "date": "2027-01-14",
+  "region": "europe",
+  "number": 27,
+  "keystone": "Bridge",
+  "entries": {
+    "en": {
+      "answer": "BRIDGE",
+      "display": "bridge"
+    },
+    "es": {
+      "answer": "PUENTE",
+      "display": "puente",
+      "clue": "Like “Ponte”, but with UE inside",
+      "learn": {
+        "art": "el puente · masculine",
+        "say": "PWEN-teh",
+        "ipa": "ˈpwen.te",
+        "tip": "It’s also a day off that turns a holiday into a long weekend.",
+        "ex": "Cruzamos el puente a pie.",
+        "tr": "We cross the bridge on foot."
+      }
+    },
+    "fr": {
+      "answer": "PONT",
+      "display": "pont",
+      "clue": "You dance on one in the song “Sur le ___ d’Avignon”",
+      "soundNote": "The T at the end stays silent.",
+      "learn": {
+        "art": "le pont · masculine",
+        "say": "pohn, through the nose",
+        "ipa": "pɔ̃",
+        "tip": "“Faire le pont” means to take a long weekend.",
+        "ex": "Le pont est très vieux.",
+        "tr": "The bridge is very old."
+      }
+    },
+    "de": {
+      "answer": "BRUCKE",
+      "display": "Brücke",
+      "clue": "Starts like the English word, then a U and a CK",
+      "learn": {
+        "art": "die Brücke · feminine",
+        "say": "BREW-kuh",
+        "ipa": "ˈbʁʏkə",
+        "tip": "Innsbruck means “bridge over the Inn”.",
+        "ex": "Die Brücke ist gesperrt.",
+        "tr": "The bridge is closed."
+      }
+    },
+    "it": {
+      "answer": "PONTE",
+      "display": "ponte",
+      "clue": "Florence’s “___ Vecchio”",
+      "learn": {
+        "art": "il ponte · masculine",
+        "say": "POHN-teh",
+        "ipa": "ˈpon.te",
+        "tip": "“Ponte Vecchio” simply means old bridge.",
+        "ex": "Il ponte è bellissimo di notte.",
+        "tr": "The bridge is beautiful at night."
+      }
+    }
+  },
+  "roots": "Puente, pont and ponte come from Latin pons, which also gave us “pontoon”. Bridge and Brücke are Germanic siblings. In Spain, France and Italy, a “bridge” is also the extra day off that joins a holiday to the weekend."
+}

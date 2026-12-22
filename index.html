@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e6cf9f">
 <title>%NAME%: one word, five languages</title>
-<meta name="claude:search" content="A playable daily word mixup on a vintage paper map. Players spell one English word in Spanish, French, German and Italian, one language at a time, from a shared pile of white postage-stamp letters. They can hear each word or skip it for later, and finish with a passport stamp, a spoiler-free share and cards on what they learned. Similar to a daily anagram or word scramble game, with three sample days.">
+<meta name="claude:search" content="A playable daily word mixup on a vintage paper map. Players spell one English word in Spanish, French, German and Italian, one language at a time, from a shared pile of white postage-stamp letters. They can hear each word or skip it for later, and finish with a passport stamp, a spoiler-free share and cards on what they learned. Similar to a daily anagram or word scramble game. One new word each day.">
 <meta name="description" content="A daily word mixup: sort one shared pile of letters into the same word in five languages.">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +16,8 @@
 <div class="map" aria-hidden="true"></div>
 <main id="app">
   <header class="top">
-    <select id="days" aria-label="Choose a day"></select>
+    <span class="date" id="date"></span>
+    <select id="days" aria-label="Choose a day" hidden></select>
     <span class="clock" id="clock">0:00</span>
     <button class="btn round" id="sound" aria-label="Sound effects" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.5V5.5l10-2v12"/><circle cx="6.5" cy="17.5" r="2.5" fill="currentColor"/><circle cx="16.5" cy="15.5" r="2.5" fill="currentColor"/><path class="off" d="M3 3l18 18"/></svg></button>
     <button class="btn round" id="how" aria-label="How to play">?</button>

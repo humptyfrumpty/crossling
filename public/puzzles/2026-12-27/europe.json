@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-27",
+  "region": "europe",
+  "number": 9,
+  "keystone": "Moon",
+  "entries": {
+    "en": {
+      "answer": "MOON",
+      "display": "moon"
+    },
+    "es": {
+      "answer": "LUNA",
+      "display": "luna",
+      "clue": "Half of a “___ de miel”, a honeymoon",
+      "learn": {
+        "art": "la luna · feminine",
+        "say": "LOO-nah",
+        "ipa": "ˈlu.na",
+        "tip": "“Estar en la luna” means to be daydreaming.",
+        "ex": "Hay luna llena esta noche.",
+        "tr": "There’s a full moon tonight."
+      }
+    },
+    "fr": {
+      "answer": "LUNE",
+      "display": "lune",
+      "clue": "Debussy’s “Clair de ___”",
+      "learn": {
+        "art": "la lune · feminine",
+        "say": "lewn",
+        "ipa": "lyn",
+        "tip": "For the French U, say “ee” with your lips rounded.",
+        "ex": "La lune est pleine.",
+        "tr": "The moon is full."
+      }
+    },
+    "de": {
+      "answer": "MOND",
+      "display": "Mond",
+      "clue": "Like the English word, with one O and a D",
+      "learn": {
+        "art": "der Mond · masculine",
+        "say": "mohnt",
+        "ipa": "moːnt",
+        "tip": "A D at the end of a German word sounds like T.",
+        "ex": "Der Mond scheint hell.",
+        "tr": "The moon is shining brightly."
+      }
+    },
+    "it": {
+      "answer": "LUNA",
+      "display": "luna",
+      "clue": "The very same letters as the Spanish word",
+      "learn": {
+        "art": "la luna · feminine",
+        "say": "LOO-nah",
+        "ipa": "ˈlu.na",
+        "tip": "“Avere la luna storta” means to be in a bad mood.",
+        "ex": "Guarda che luna!",
+        "tr": "Look at that moon!"
+      }
+    }
+  },
+  "roots": "Luna and lune come from Latin luna, which grew from a root meaning “light”. Moon and Mond share a root with “month”, because the moon was the first calendar. In Spanish, French and Italian the moon is feminine. In German it’s masculine."
+}

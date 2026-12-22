@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-22",
+  "region": "europe",
+  "number": 4,
+  "keystone": "Snow",
+  "entries": {
+    "en": {
+      "answer": "SNOW",
+      "display": "snow"
+    },
+    "es": {
+      "answer": "NIEVE",
+      "display": "nieve",
+      "clue": "It gave the Sierra Nevada its name",
+      "learn": {
+        "art": "la nieve · feminine",
+        "say": "NYEH-beh",
+        "ipa": "ˈnje.βe",
+        "tip": "V and B sound the same in Spanish: a soft b.",
+        "ex": "Los niños juegan en la nieve.",
+        "tr": "The children are playing in the snow."
+      }
+    },
+    "fr": {
+      "answer": "NEIGE",
+      "display": "neige",
+      "clue": "Rhymes with “beige”, and is spelled like it too",
+      "learn": {
+        "art": "la neige · feminine",
+        "say": "nezh",
+        "ipa": "nɛʒ",
+        "tip": "“Il neige” means it’s snowing. Same word, now a verb.",
+        "ex": "J’adore la neige.",
+        "tr": "I love snow."
+      }
+    },
+    "de": {
+      "answer": "SCHNEE",
+      "display": "Schnee",
+      "clue": "Starts like “schnitzel”, ends with a double E",
+      "learn": {
+        "art": "der Schnee · masculine",
+        "say": "SHNAY",
+        "ipa": "ʃneː",
+        "tip": "Snow White is Schneewittchen in German.",
+        "ex": "Morgen gibt es Schnee.",
+        "tr": "There’ll be snow tomorrow."
+      }
+    },
+    "it": {
+      "answer": "NEVE",
+      "display": "neve",
+      "clue": "Like the Spanish word, without the I",
+      "learn": {
+        "art": "la neve · feminine",
+        "say": "NEH-veh",
+        "ipa": "ˈne.ve",
+        "tip": "“Bianco come la neve” means white as snow.",
+        "ex": "La neve è bellissima stamattina.",
+        "tr": "The snow is beautiful this morning."
+      }
+    }
+  },
+  "roots": "Nieve, neige and neve come from Latin nix. Snow and Schnee come from an old Germanic word. Go back far enough and both lines meet in one ancient root that began with “sn”, so all five are distant cousins."
+}

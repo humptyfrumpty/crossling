@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-30",
+  "region": "europe",
+  "number": 12,
+  "keystone": "Clock",
+  "entries": {
+    "en": {
+      "answer": "CLOCK",
+      "display": "clock"
+    },
+    "es": {
+      "answer": "RELOJ",
+      "display": "reloj",
+      "clue": "Ends in J, which is rare in Spanish",
+      "learn": {
+        "art": "el reloj · masculine",
+        "say": "rreh-LOHKH",
+        "ipa": "reˈlox",
+        "tip": "The same word covers a clock and a watch.",
+        "ex": "El reloj de la cocina va atrasado.",
+        "tr": "The kitchen clock is slow."
+      }
+    },
+    "fr": {
+      "answer": "HORLOGE",
+      "display": "horloge",
+      "clue": "Starts with a silent H and ends in -LOGE",
+      "soundNote": "You never hear the H.",
+      "learn": {
+        "art": "une horloge · feminine",
+        "say": "or-LOHZH",
+        "ipa": "ɔʁ.lɔʒ",
+        "tip": "A watch on your wrist is “une montre”.",
+        "ex": "L’horloge de la gare est en panne.",
+        "tr": "The station clock is broken."
+      }
+    },
+    "de": {
+      "answer": "UHR",
+      "display": "Uhr",
+      "clue": "Three letters. “Acht ___” means eight o’clock",
+      "learn": {
+        "art": "die Uhr · feminine",
+        "say": "OO-er",
+        "ipa": "uːɐ̯",
+        "tip": "It means clock, watch and “o’clock”.",
+        "ex": "Die Uhr ist stehen geblieben.",
+        "tr": "The clock has stopped."
+      }
+    },
+    "it": {
+      "answer": "OROLOGIO",
+      "display": "orologio",
+      "clue": "Half of its letters are O",
+      "learn": {
+        "art": "l’orologio · masculine",
+        "say": "oh-roh-LOH-jo",
+        "ipa": "oroˈlɔ.dʒo",
+        "tip": "The I is silent. It only makes the G soft.",
+        "ex": "L’orologio segna le tre.",
+        "tr": "The clock says three."
+      }
+    }
+  },
+  "roots": "Reloj, horloge and orologio are worn-down forms of one Greek word that meant “hour teller”. Uhr comes from Latin hora, “hour”. Clock is the odd one out: it comes from a word for “bell”, because early clocks rang the time."
+}

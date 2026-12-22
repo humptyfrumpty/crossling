@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-11",
+  "region": "europe",
+  "number": 24,
+  "keystone": "Train",
+  "entries": {
+    "en": {
+      "answer": "TRAIN",
+      "display": "train"
+    },
+    "es": {
+      "answer": "TREN",
+      "display": "tren",
+      "clue": "The English word gets shorter, with an E in the middle",
+      "learn": {
+        "art": "el tren · masculine",
+        "say": "trehn",
+        "ipa": "tɾen",
+        "tip": "“Perder el tren” means to miss the train, or your chance.",
+        "ex": "El tren sale a las ocho.",
+        "tr": "The train leaves at eight."
+      }
+    },
+    "fr": {
+      "answer": "TRAIN",
+      "display": "train",
+      "clue": "Same five letters as English",
+      "learn": {
+        "art": "le train · masculine",
+        "say": "tran, through the nose",
+        "ipa": "tʁɛ̃",
+        "tip": "“En train de” means in the middle of doing something.",
+        "ex": "Le train est à l’heure.",
+        "tr": "The train is on time."
+      }
+    },
+    "de": {
+      "answer": "ZUG",
+      "display": "Zug",
+      "clue": "Three letters, starting with Z",
+      "learn": {
+        "art": "der Zug · masculine",
+        "say": "tsook",
+        "ipa": "tsuːk",
+        "tip": "Swiss trains really do run to a town called Zug.",
+        "ex": "Der Zug hat Verspätung.",
+        "tr": "The train is delayed."
+      }
+    },
+    "it": {
+      "answer": "TRENO",
+      "display": "treno",
+      "clue": "Like the Spanish word, with an O on the end",
+      "learn": {
+        "art": "il treno · masculine",
+        "say": "TREH-no",
+        "ipa": "ˈtrɛ.no",
+        "tip": "“In treno” means by train.",
+        "ex": "Prendiamo il treno per Roma.",
+        "tr": "Let’s take the train to Rome."
+      }
+    }
+  },
+  "roots": "Train comes from Old French trahiner, “to pull along”. The railway made it famous, and Spanish and Italian borrowed it. German built its own word from ziehen, which also means “to pull”. Different words, same idea."
+}

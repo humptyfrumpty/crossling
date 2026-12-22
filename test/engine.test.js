@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as E from '../src/game/engine.js';
+import { pickToday, localDate } from '../src/game/days.js';
 import { NAME } from '../src/game/name.js';
 import { validatePuzzle } from '../tools/validate-puzzle.js';
 
@@ -196,4 +197,23 @@ test('states saved when every row was on screen keep only the open row', () => {
   assert.deepEqual(st.queue, ['de', 'es', 'fr', 'it']);
   assert.equal(E.rowWord(st, tiles, 'fr'), '');
   assert.equal(E.rowWord(st, tiles, 'de'), 'H');
+});
+
+test('one word a day: today opens, later days stay closed', () => {
+  const days = ['2026-12-22', '2026-12-23', '2026-12-24'];
+  assert.equal(pickToday(days, '2026-12-22'), '2026-12-22');
+  assert.equal(pickToday(days, '2026-12-23'), '2026-12-23');
+  assert.equal(pickToday(days, '2027-02-01'), '2026-12-24'); // out of puzzles: the last one stays
+  assert.equal(pickToday(days, '2026-12-01'), '2026-12-22');
+  assert.equal(localDate(new Date(2027, 0, 5, 23, 59)), '2027-01-05'); // the player's own clock
+});
+
+test('30 days in a row are written, with a pile that fits a phone', () => {
+  const dates = JSON.parse(fs.readFileSync(new URL('../public/puzzles/index.json', import.meta.url), 'utf8')).europe.filter((d) => d >= '2026-12-22');
+  assert.ok(dates.length >= 30);
+  dates.forEach((d, i) => {
+    if (i) assert.equal(Date.parse(d) - Date.parse(dates[i - 1]), 864e5, `gap before ${d}`);
+    const p = load(d), n = E.buildTiles(p).length - E.answer(p, 'en').length;
+    assert.ok(n >= 14 && n <= 26, `${d} has ${n} letters in the pile`);
+  });
 });

@@ -1,0 +1,66 @@
+{
+  "date": "2027-01-06",
+  "region": "europe",
+  "number": 19,
+  "keystone": "Bread",
+  "entries": {
+    "en": {
+      "answer": "BREAD",
+      "display": "bread"
+    },
+    "es": {
+      "answer": "PAN",
+      "display": "pan",
+      "clue": "Three letters, also found in an English kitchen",
+      "learn": {
+        "art": "el pan · masculine",
+        "say": "pahn",
+        "ipa": "pan",
+        "tip": "“Ser pan comido” means to be a piece of cake.",
+        "ex": "Compro pan todos los días.",
+        "tr": "I buy bread every day."
+      }
+    },
+    "fr": {
+      "answer": "PAIN",
+      "display": "pain",
+      "clue": "Looks like it hurts, but it’s a baker’s pride",
+      "soundNote": "AIN is one nasal sound. The N isn’t fully said.",
+      "learn": {
+        "art": "le pain · masculine",
+        "say": "pan, through the nose",
+        "ipa": "pɛ̃",
+        "tip": "“Pain au chocolat” is a pastry with chocolate inside.",
+        "ex": "Je voudrais un pain, s’il vous plaît.",
+        "tr": "I’d like a loaf of bread, please."
+      }
+    },
+    "de": {
+      "answer": "BROT",
+      "display": "Brot",
+      "clue": "Swap the EAD for an O and a T",
+      "learn": {
+        "art": "das Brot · neuter",
+        "say": "broht",
+        "ipa": "bʁoːt",
+        "tip": "Germans call a simple evening meal “Abendbrot”, evening bread.",
+        "ex": "Das Brot ist noch warm.",
+        "tr": "The bread is still warm."
+      }
+    },
+    "it": {
+      "answer": "PANE",
+      "display": "pane",
+      "clue": "Spelled like a sheet of window glass",
+      "learn": {
+        "art": "il pane · masculine",
+        "say": "PAH-neh",
+        "ipa": "ˈpa.ne",
+        "tip": "“Buono come il pane” describes a kind person: as good as bread.",
+        "ex": "Vorrei del pane, per favore.",
+        "tr": "I’d like some bread, please."
+      }
+    }
+  },
+  "roots": "Pan, pain and pane come from Latin panis. So does “companion”: someone you share bread with. Brot and bread are Germanic, and may be related to “brew”, since yeast makes both rise and bubble."
+}

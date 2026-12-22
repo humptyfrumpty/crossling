@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-19",
+  "region": "europe",
+  "number": 32,
+  "keystone": "House",
+  "entries": {
+    "en": {
+      "answer": "HOUSE",
+      "display": "house"
+    },
+    "es": {
+      "answer": "CASA",
+      "display": "casa",
+      "clue": "“Mi ___ es tu ___”",
+      "learn": {
+        "art": "la casa · feminine",
+        "say": "KAH-sah",
+        "ipa": "ˈka.sa",
+        "tip": "“En casa” means at home.",
+        "ex": "Estoy en casa.",
+        "tr": "I’m at home."
+      }
+    },
+    "fr": {
+      "answer": "MAISON",
+      "display": "maison",
+      "clue": "A fashion label may call itself a “___”",
+      "learn": {
+        "art": "la maison · feminine",
+        "say": "meh-ZOHN, end through the nose",
+        "ipa": "mɛ.zɔ̃",
+        "tip": "On a menu, “fait maison” means homemade.",
+        "ex": "La maison est grande.",
+        "tr": "The house is big."
+      }
+    },
+    "de": {
+      "answer": "HAUS",
+      "display": "Haus",
+      "clue": "Sounds just like English, spelled with AU",
+      "learn": {
+        "art": "das Haus · neuter",
+        "say": "house",
+        "ipa": "haʊ̯s",
+        "tip": "“Zu Hause” means at home.",
+        "ex": "Das Haus hat einen Garten.",
+        "tr": "The house has a garden."
+      }
+    },
+    "it": {
+      "answer": "CASA",
+      "display": "casa",
+      "clue": "The very same letters as the Spanish word",
+      "learn": {
+        "art": "la casa · feminine",
+        "say": "KAH-sah",
+        "ipa": "ˈka.sa",
+        "tip": "Italian uses it for home too: “Andiamo a casa”.",
+        "ex": "La mia casa è piccola.",
+        "tr": "My house is small."
+      }
+    }
+  },
+  "roots": "Casa was a simple hut in Latin. Maison comes from mansio, a place to stay, and so does “mansion”. Haus and house are Germanic, and they have sounded alike for over a thousand years."
+}

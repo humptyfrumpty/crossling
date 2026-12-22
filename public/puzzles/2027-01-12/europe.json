@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-12",
+  "region": "europe",
+  "number": 25,
+  "keystone": "Map",
+  "entries": {
+    "en": {
+      "answer": "MAP",
+      "display": "map"
+    },
+    "es": {
+      "answer": "MAPA",
+      "display": "mapa",
+      "clue": "The English word, with an A on the end",
+      "learn": {
+        "art": "el mapa · masculine",
+        "say": "MAH-pah",
+        "ipa": "ˈma.pa",
+        "tip": "It ends in A, but it’s masculine: “el mapa”.",
+        "ex": "¿Tienes un mapa?",
+        "tr": "Do you have a map?"
+      }
+    },
+    "fr": {
+      "answer": "CARTE",
+      "display": "carte",
+      "clue": "“À la ___”, on a menu",
+      "learn": {
+        "art": "la carte · feminine",
+        "say": "kart",
+        "ipa": "kaʁt",
+        "tip": "It also means a menu, a card and a playing card.",
+        "ex": "On regarde la carte ?",
+        "tr": "Shall we look at the map?"
+      }
+    },
+    "de": {
+      "answer": "KARTE",
+      "display": "Karte",
+      "clue": "Like the French word, but it starts with K",
+      "learn": {
+        "art": "die Karte · feminine",
+        "say": "KAR-tuh",
+        "ipa": "ˈkaʁtə",
+        "tip": "A city map is a “Stadtplan”. “Karte” is also a ticket or a card.",
+        "ex": "Wir brauchen eine Karte.",
+        "tr": "We need a map."
+      }
+    },
+    "it": {
+      "answer": "MAPPA",
+      "display": "mappa",
+      "clue": "Like the Spanish word, with a double P",
+      "learn": {
+        "art": "la mappa · feminine",
+        "say": "MAHP-pah",
+        "ipa": "ˈmap.pa",
+        "tip": "“Cartina” is another everyday word for a paper map.",
+        "ex": "Dov’è la mappa?",
+        "tr": "Where’s the map?"
+      }
+    }
+  },
+  "roots": "Mapa, mappa and map come from Latin mappa, a cloth or napkin, because maps were once drawn on cloth. The word “napkin” belongs to the same family. Carte and Karte come from Latin charta, “paper”, like “chart” and “card”."
+}

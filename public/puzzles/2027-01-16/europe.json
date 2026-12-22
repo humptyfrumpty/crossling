@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-16",
+  "region": "europe",
+  "number": 29,
+  "keystone": "Trip",
+  "entries": {
+    "en": {
+      "answer": "TRIP",
+      "display": "trip"
+    },
+    "es": {
+      "answer": "VIAJE",
+      "display": "viaje",
+      "clue": "“¡Buen ___!”, said to someone leaving",
+      "learn": {
+        "art": "el viaje · masculine",
+        "say": "BYAH-kheh",
+        "ipa": "ˈbja.xe",
+        "tip": "The J is a breathy H from the back of the throat.",
+        "ex": "El viaje dura tres horas.",
+        "tr": "The trip takes three hours."
+      }
+    },
+    "fr": {
+      "answer": "VOYAGE",
+      "display": "voyage",
+      "clue": "“Bon ___!”",
+      "learn": {
+        "art": "le voyage · masculine",
+        "say": "vwah-YAHZH",
+        "ipa": "vwa.jaʒ",
+        "tip": "It’s any trip, not just a long one by sea.",
+        "ex": "Le voyage était long.",
+        "tr": "The trip was long."
+      }
+    },
+    "de": {
+      "answer": "REISE",
+      "display": "Reise",
+      "clue": "“Gute ___!”, said to a traveler",
+      "learn": {
+        "art": "die Reise · feminine",
+        "say": "RY-zuh",
+        "ipa": "ˈʁaɪ̯zə",
+        "tip": "A “Reisepass” is a passport.",
+        "ex": "Die Reise war wunderbar.",
+        "tr": "The trip was wonderful."
+      }
+    },
+    "it": {
+      "answer": "VIAGGIO",
+      "display": "viaggio",
+      "clue": "“Buon ___!”, with a double G",
+      "learn": {
+        "art": "il viaggio · masculine",
+        "say": "VYAHD-jo",
+        "ipa": "ˈvjad.dʒo",
+        "tip": "“Viaggio di nozze” is a honeymoon: a wedding trip.",
+        "ex": "Il viaggio comincia domani.",
+        "tr": "The trip starts tomorrow."
+      }
+    }
+  },
+  "roots": "Viaje, voyage and viaggio trace back to Latin viaticum: the food and money you packed for the road. Via means “road”. Reise is related to English “rise”, from the idea of getting up and setting out."
+}

@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-31",
+  "region": "europe",
+  "number": 13,
+  "keystone": "Wish",
+  "entries": {
+    "en": {
+      "answer": "WISH",
+      "display": "wish"
+    },
+    "es": {
+      "answer": "DESEO",
+      "display": "deseo",
+      "clue": "Five letters, starts like “desert”",
+      "learn": {
+        "art": "el deseo · masculine",
+        "say": "deh-SEH-o",
+        "ipa": "deˈse.o",
+        "tip": "In Spain, people eat twelve grapes at midnight on New Year’s Eve, one per chime.",
+        "ex": "Pide un deseo.",
+        "tr": "Make a wish."
+      }
+    },
+    "fr": {
+      "answer": "VOEU",
+      "display": "vœu",
+      "clue": "New Year cards say “Meilleurs ___x”",
+      "soundNote": "After the V, there’s just one vowel sound.",
+      "learn": {
+        "art": "le vœu · masculine",
+        "say": "vuh, lips rounded",
+        "ipa": "vø",
+        "tip": "The plural is vœux. “Meilleurs vœux” means best wishes.",
+        "ex": "Fais un vœu !",
+        "tr": "Make a wish!"
+      }
+    },
+    "de": {
+      "answer": "WUNSCH",
+      "display": "Wunsch",
+      "clue": "Starts with W, ends with SCH",
+      "learn": {
+        "art": "der Wunsch · masculine",
+        "say": "voonsh",
+        "ipa": "vʊnʃ",
+        "tip": "The plural is Wünsche, as in “beste Wünsche”.",
+        "ex": "Hast du einen Wunsch?",
+        "tr": "Do you have a wish?"
+      }
+    },
+    "it": {
+      "answer": "DESIDERIO",
+      "display": "desiderio",
+      "clue": "Starts like “desire”, ends in -ERIO",
+      "learn": {
+        "art": "il desiderio · masculine",
+        "say": "deh-zee-DEH-ryo",
+        "ipa": "deziˈdɛ.rjo",
+        "tip": "To make a wish is “esprimere un desiderio”.",
+        "ex": "Esprimi un desiderio!",
+        "tr": "Make a wish!"
+      }
+    }
+  },
+  "roots": "Deseo and desiderio trace back to Latin desiderare, “to long for”. It may first have meant “to wait for what the stars will bring”. Vœu comes from Latin votum, a promise, like “vow” and “vote”. Wunsch and wish are Germanic siblings."
+}

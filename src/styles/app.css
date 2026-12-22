@@ -22,6 +22,7 @@ main { position: relative; min-height: 100svh; max-width: 480px; margin: 0 auto;
 #days { appearance: none; border: 0; background: none; height: 44px; padding: 0 22px 0 2px; margin-right: auto; font-weight: 700; text-overflow: ellipsis;
   background: no-repeat right 2px center/12px 8px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%233b2410' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 #days option { color: var(--ink); background: var(--white); }
+.date { margin-right: auto; }
 .clock { font-variant-numeric: tabular-nums; }
 
 .btn { border: 3px solid var(--ink); background: var(--white); color: var(--ink); border-radius: 999px; box-shadow: 0 4px 0 var(--ink); min-height: 44px; height: calc(var(--v) * 6); max-height: 52px; padding: 0 16px; font-weight: 700; font-size: 17px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; gap: 9px; white-space: nowrap; transition: transform .08s, box-shadow .08s; }

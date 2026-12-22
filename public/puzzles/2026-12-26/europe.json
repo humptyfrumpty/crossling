@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-26",
+  "region": "europe",
+  "number": 8,
+  "keystone": "Star",
+  "entries": {
+    "en": {
+      "answer": "STAR",
+      "display": "star"
+    },
+    "es": {
+      "answer": "ESTRELLA",
+      "display": "estrella",
+      "clue": "Starts with an extra E and has a double L",
+      "learn": {
+        "art": "la estrella · feminine",
+        "say": "es-TREH-yah",
+        "ipa": "esˈtɾe.ʝa",
+        "tip": "A double L sounds like the Y in “yes”.",
+        "ex": "Mira esa estrella.",
+        "tr": "Look at that star."
+      }
+    },
+    "fr": {
+      "answer": "ETOILE",
+      "display": "étoile",
+      "clue": "The Arc de Triomphe stands on the old Place de l’___",
+      "soundNote": "OI is said “wah” in French.",
+      "learn": {
+        "art": "une étoile · feminine",
+        "say": "ay-TWAHL",
+        "ipa": "e.twal",
+        "tip": "An É at the start of a French word often marks a lost S.",
+        "ex": "Il y a une étoile au-dessus de la maison.",
+        "tr": "There’s a star above the house."
+      }
+    },
+    "de": {
+      "answer": "STERN",
+      "display": "Stern",
+      "clue": "Spelled like the back of a ship",
+      "learn": {
+        "art": "der Stern · masculine",
+        "say": "shtairn",
+        "ipa": "ʃtɛʁn",
+        "tip": "ST at the start of a German word is said “sht”.",
+        "ex": "Ich sehe einen Stern.",
+        "tr": "I can see a star."
+      }
+    },
+    "it": {
+      "answer": "STELLA",
+      "display": "stella",
+      "clue": "The name Brando shouts in “Streetcar”",
+      "learn": {
+        "art": "la stella · feminine",
+        "say": "STEHL-lah",
+        "ipa": "ˈstel.la",
+        "tip": "“Stella cadente” is a shooting star.",
+        "ex": "Quanto brilla quella stella!",
+        "tr": "How that star shines!"
+      }
+    }
+  },
+  "roots": "All five belong to one of the oldest word families we know. Latin stella gave Spanish, French and Italian their words, and Stern and star are the Germanic branch. Spanish put an E in front because it doesn’t start words with “st”."
+}

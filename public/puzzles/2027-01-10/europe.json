@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-10",
+  "region": "europe",
+  "number": 23,
+  "keystone": "Apple",
+  "entries": {
+    "en": {
+      "answer": "APPLE",
+      "display": "apple"
+    },
+    "es": {
+      "answer": "MANZANA",
+      "display": "manzana",
+      "clue": "Seven letters with three A’s",
+      "learn": {
+        "art": "la manzana · feminine",
+        "say": "mahn-SAH-nah",
+        "ipa": "manˈsa.na",
+        "tip": "In Spain it also means a city block. The Z there sounds like “th”.",
+        "ex": "Me como una manzana.",
+        "tr": "I’m eating an apple."
+      }
+    },
+    "fr": {
+      "answer": "POMME",
+      "display": "pomme",
+      "clue": "“___ de terre” is a potato",
+      "learn": {
+        "art": "la pomme · feminine",
+        "say": "pum",
+        "ipa": "pɔm",
+        "tip": "Potatoes are “apples of the earth”.",
+        "ex": "Cette pomme est délicieuse.",
+        "tr": "This apple is delicious."
+      }
+    },
+    "de": {
+      "answer": "APFEL",
+      "display": "Apfel",
+      "clue": "Hidden in “___strudel”",
+      "learn": {
+        "art": "der Apfel · masculine",
+        "say": "AHP-fel",
+        "ipa": "ˈapfl̩",
+        "tip": "The plural only adds dots: Äpfel.",
+        "ex": "Der Apfel ist rot.",
+        "tr": "The apple is red."
+      }
+    },
+    "it": {
+      "answer": "MELA",
+      "display": "mela",
+      "clue": "Four letters, starts like “melon”",
+      "learn": {
+        "art": "la mela · feminine",
+        "say": "MEH-lah",
+        "ipa": "ˈme.la",
+        "tip": "New York’s nickname is “la Grande Mela”.",
+        "ex": "Una mela al giorno.",
+        "tr": "An apple a day."
+      }
+    }
+  },
+  "roots": "No single word won here. Apple and Apfel are Germanic. Pomme comes from Latin pomum, which meant any fruit. Mela goes back to a Greek word that also hides in “melon”. Manzana comes from a Roman variety, probably named after a man called Matius."
+}

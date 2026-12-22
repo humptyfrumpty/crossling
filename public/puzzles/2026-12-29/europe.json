@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-29",
+  "region": "europe",
+  "number": 11,
+  "keystone": "Dance",
+  "entries": {
+    "en": {
+      "answer": "DANCE",
+      "display": "dance"
+    },
+    "es": {
+      "answer": "BAILE",
+      "display": "baile",
+      "clue": "From “bailar”, the verb in so many Latin pop songs",
+      "learn": {
+        "art": "el baile · masculine",
+        "say": "BY-leh",
+        "ipa": "ˈbai.le",
+        "tip": "“¿Bailas?” is a simple way to ask someone to dance.",
+        "ex": "El baile empieza a las nueve.",
+        "tr": "The dance starts at nine."
+      }
+    },
+    "fr": {
+      "answer": "DANSE",
+      "display": "danse",
+      "clue": "The English word, with an S where the C was",
+      "learn": {
+        "art": "la danse · feminine",
+        "say": "dahnss",
+        "ipa": "dɑ̃s",
+        "tip": "AN is said through the nose. You don’t hear a full N.",
+        "ex": "Elle fait de la danse.",
+        "tr": "She does dance."
+      }
+    },
+    "de": {
+      "answer": "TANZ",
+      "display": "Tanz",
+      "clue": "Four letters: a T at the start, a Z at the end",
+      "learn": {
+        "art": "der Tanz · masculine",
+        "say": "tahnts",
+        "ipa": "tants",
+        "tip": "“Tanzen” is the verb: “Tanzt du gern?”",
+        "ex": "Der Tanz beginnt um acht.",
+        "tr": "The dance starts at eight."
+      }
+    },
+    "it": {
+      "answer": "BALLO",
+      "display": "ballo",
+      "clue": "The first four letters are a “ball”",
+      "learn": {
+        "art": "il ballo · masculine",
+        "say": "BAHL-lo",
+        "ipa": "ˈbal.lo",
+        "tip": "“Danza” also exists, mostly for dance as an art.",
+        "ex": "Il tango è un ballo argentino.",
+        "tr": "The tango is an Argentine dance."
+      }
+    }
+  },
+  "roots": "Two families here. Baile and ballo come from Latin ballare, which also gave us “ballet” and a “ball” you dress up for. Dance and Tanz were both borrowed from Old French, the parent of danse."
+}
