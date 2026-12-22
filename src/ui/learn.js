@@ -2,6 +2,7 @@ import { LANGS } from '../game/languages.js';
 import { order, canHear, shareText, fmtTime } from '../game/engine.js';
 import { track } from '../services/analytics.js';
 import { sayWord, canPlay } from '../services/audio.js';
+import { hushSfx } from '../services/sfx.js';
 import { esc, langVars, passportHTML, speaker } from './html.js';
 import { openSheet } from './sheet.js';
 
@@ -36,7 +37,7 @@ export function openLearn(p, st, closed) {
     }
   };
   for (const b of el.querySelectorAll('[data-say]')) {
-    b.onclick = () => { if (sayWord(p.entries[b.dataset.say], b.dataset.say, { withExample: true })) track('audio_played', { lang: b.dataset.say }); };
+    b.onclick = () => { hushSfx(); if (sayWord(p.entries[b.dataset.say], b.dataset.say, { withExample: true })) track('audio_played', { lang: b.dataset.say }); };
   }
   track('learn_card_opened', { date: p.date });
 }

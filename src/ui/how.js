@@ -1,7 +1,7 @@
 import { NAME } from '../game/name.js';
 import { openSheet } from './sheet.js';
 
-// extra: buttons shown only in playtest builds.
+// extra: the testing buttons, when they are switched on.
 export function openHow({ extra = '', closed } = {}) {
   return openSheet(`<div class="sheet"><h2 id="sheet-title">How to play ${NAME}</h2>
   <ul class="steps">
