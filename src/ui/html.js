@@ -29,14 +29,28 @@ const UNDER = 'M6 90H94V108' + 'a7.6 7.6 0 0 1 -14.667 0'.repeat(6) + 'z';
 export const stampFace = (letter) =>
   `<svg viewBox="0 0 100 114" aria-hidden="true"><path class="under" d="${UNDER}"/><path d="${EDGE}"/></svg><i>${esc(letter)}</i>`;
 
-// The passport stamp a finished puzzle earns: the word, the date and one square per language.
+// Flecks where the ink didn't take. Always the same ones, so the stamp never changes between looks.
+const FLECKS = (() => {
+  let seed = 7;
+  const next = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  return Array.from({ length: 130 }, () => ({ x: next() * 280 - 140, y: next() * 180 - 90, r: .5 + next() ** 3 * 2.4, turn: next() * 180 }));
+})();
+const flecks = (scale) => FLECKS.map(({ x, y, r, turn }) =>
+  `<ellipse rx="${(r * scale * 1.5).toFixed(1)}" ry="${(r * scale).toFixed(1)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed()})"/>`).join('');
+const STAR = 'M0-9L2.4-2.4L9 0L2.4 2.4L0 9L-2.4 2.4L-9 0L-2.4-2.4z';
+// A frame with cut corners, centred on 0 0.
+const frame = (x, y, cut) => `M${cut - x} ${-y}H${x - cut}L${x} ${cut - y}V${y - cut}L${x - cut} ${y}H${cut - x}L${-x} ${y - cut}V${cut - y}z`;
+let stamps = 0; // Two stamps can be on the page at once, so each needs its own mask id.
+
+// The passport stamp a finished puzzle earns: the word, the date and one square per language, in worn ink.
 export function passportHTML(p, langs, cls = '') {
-  const date = dateLabel(p.date);
-  const word = p.keystone, size = Math.min(46, 250 / word.length);
-  const squares = langs.map((l, i) => `<rect x="${120 - langs.length * 11 + i * 22 + 3}" y="146" width="16" height="16" rx="4" fill="${LANGS[l].col}" stroke="currentColor" stroke-width="2"/>`).join('');
-  return `<svg class="passport ${cls}" viewBox="0 0 240 240" role="img" aria-label="${esc(word)}, solved. ${esc(date)}." fill="currentColor">
-    <defs><path id="arc-t" d="M30 120a90 90 0 0 1 180 0"/><path id="arc-b" d="M16 120a104 104 0 0 0 208 0"/></defs>
-    <g fill="none" stroke="currentColor"><circle cx="120" cy="120" r="115" stroke-width="5"/><circle cx="120" cy="120" r="80" stroke-width="3"/><circle cx="120" cy="120" r="108" stroke-width="2" stroke-dasharray="3 5"/></g>
-    <g font-family="Outfit, sans-serif" font-weight="800" font-size="19" text-anchor="middle"><text><textPath href="#arc-t" startOffset="50%">${esc(NAME)}</textPath></text><text><textPath href="#arc-b" startOffset="50%">${esc(date)}</textPath></text></g>
-    <text x="120" y="${120 + size * .32}" text-anchor="middle" font-family="Lilita One, Arial Black, sans-serif" font-size="${size}">${esc(word)}</text>${squares}</svg>`;
+  const date = dateLabel(p.date), word = p.keystone.toUpperCase(), id = `worn-${++stamps}`;
+  const size = Math.min(74, 206 / (word.length * .6));
+  const squares = langs.map((l, i) => `<rect x="${124 - (langs.length - i) * 20}" y="47" width="15" height="15" rx="4" fill="${LANGS[l].col}" stroke="currentColor" stroke-width="2"/>`).join('');
+  return `<svg class="passport ${cls}" viewBox="-140 -90 280 180" role="img" aria-label="${esc(p.keystone)}, solved. ${esc(date)}." fill="currentColor">
+    <mask id="${id}" maskUnits="userSpaceOnUse" x="-140" y="-90" width="280" height="180"><rect x="-140" y="-90" width="280" height="180" fill="#fff"/><g fill="#000">${flecks(Math.min(1, size / 50))}</g></mask>
+    <g mask="url(#${id})"><g fill="none" stroke="currentColor"><path d="${frame(134, 84, 18)}" stroke-width="6"/><path d="${frame(125, 75, 15)}" stroke-width="2"/><path d="M-124-39H124M-124 35H124" stroke-width="2.5"/></g>
+      <path d="${STAR}" transform="translate(-101 -56)"/><path d="${STAR}" transform="translate(101 -56)"/>
+      <g font-family="Outfit, sans-serif" font-weight="800" font-size="20"><text x="2.5" y="-49" text-anchor="middle" letter-spacing="5">${esc(NAME.toUpperCase())}</text><text x="-112" y="62">${esc(date)}</text></g>
+      <text y="${(size * .35 - 2).toFixed(1)}" text-anchor="middle" letter-spacing="1" font-family="Lilita One, Arial Black, sans-serif" font-size="${size.toFixed(1)}">${esc(word)}</text></g>${squares}</svg>`;
 }
