@@ -59,16 +59,17 @@ main { position: relative; min-height: 100svh; max-width: 480px; margin: 0 auto;
 .word { display: grid; justify-content: center; grid-template-columns: repeat(var(--n), minmax(0, calc(var(--v) * 6.4))); gap: clamp(3px, 2.2vw, 8px); }
 .word.many { gap: 3px; }
 
-/* A letter: a postage stamp. The paper is a masked layer, so focus rings and taps use the whole tile. */
+/* A letter: a postage stamp. Its scalloped paper is drawn by stampFace in html.js. */
 .stamp { position: relative; isolation: isolate; display: grid; place-items: center; width: 100%; aspect-ratio: 1 / 1.14; padding: 0; border: 0; background: none; container-type: inline-size; color: var(--ink); }
-.stamp::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--fill, #fff);
-  --m: linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 6px) calc(100% - 6px), radial-gradient(farthest-side, #000 97%, #0000) 0 0 / 6px 6px round; -webkit-mask: var(--m); mask: var(--m); }
+.stamp svg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; overflow: visible; fill: var(--fill, #fff); }
+.stamp .under { display: none; transform: translateY(8px); } /* in the drawing's own units, so it scales with the tile */
 .stamp::after { content: ""; position: absolute; inset: 11%; z-index: -1; border: 2px solid #14133d40; border-radius: 3px; }
 .stamp i { font: 400 60cqw/1 var(--font-word); }
 .stamp.lang { --fill: var(--c); color: var(--on); }
 .stamp.lang::after { border-color: color-mix(in srgb, var(--on) 60%, #0000); }
 .mini .stamp::after { border-width: 1px; }
-.placed { filter: drop-shadow(0 0 1px var(--ink)) drop-shadow(0 3px 0 #6a70c4); }
+.placed .under { display: block; fill: #6a70c4; }
+.placed path { stroke: #14133d99; stroke-width: 2; }
 .slot { width: 100%; aspect-ratio: 1 / 1.14; border: 2.5px dashed #6d70a8; border-radius: 9px; background: #14133d14; }
 .slot.next { border: 3px solid var(--ink); background: var(--white); }
 
@@ -77,7 +78,8 @@ main { position: relative; min-height: 100svh; max-width: 480px; margin: 0 auto;
 /* Side padding keeps rows at --cols letters, so 21 letters sit 7-7-7. */
 .pile { padding-inline: max(9px, calc((100% - var(--cols) * var(--most) - (var(--cols) - 1) * var(--gap)) / 2 - 3px)); }
 .pile > * { width: min(var(--most), calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols) - .1px)); }
-.pile .stamp { transform: rotate(var(--r)); transition: transform .1s; filter: drop-shadow(0 3px 0 #8f97e6); }
+.pile .stamp { transform: rotate(var(--r)); transition: transform .1s; }
+.pile .under { display: block; fill: #8f97e6; }
 .pile .stamp:active { transform: rotate(var(--r)) translateY(3px) scale(.96); }
 .pile .gone { aspect-ratio: 1 / 1.14; border-radius: 6px; background: #ffffff0d; }
 .tools { display: flex; gap: 10px; }

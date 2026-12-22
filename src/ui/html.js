@@ -12,6 +12,15 @@ export const langVars = (l) => {
 
 export const speaker = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.3 6.6a7.8 7.8 0 0 1 0 10.8"/></svg>';
 
+// A letter on a postage stamp. The edge is one drawn shape, six scallops across and seven down,
+// because small repeated CSS masks come out ragged in Safari on an iPhone.
+const EDGE = 'M6 6' + 'a7.6 7.6 0 0 1 14.667 0'.repeat(6) + 'a7.6 7.6 0 0 1 0 14.571'.repeat(7)
+  + 'a7.6 7.6 0 0 1 -14.667 0'.repeat(6) + 'a7.6 7.6 0 0 1 0 -14.571'.repeat(7) + 'z';
+// The shadow shows only along the bottom, so no slivers of it peek out between the side scallops.
+const UNDER = 'M6 90H94V108' + 'a7.6 7.6 0 0 1 -14.667 0'.repeat(6) + 'z';
+export const stampFace = (letter) =>
+  `<svg viewBox="0 0 100 114" aria-hidden="true"><path class="under" d="${UNDER}"/><path d="${EDGE}"/></svg><i>${esc(letter)}</i>`;
+
 // The passport stamp a finished puzzle earns: the word, the date and one square per language.
 export function passportHTML(p, langs, cls = '') {
   const date = new Date(p.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
