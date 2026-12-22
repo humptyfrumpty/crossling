@@ -3,7 +3,7 @@
 import { LANGS } from '../game/languages.js';
 
 // How fast a word is read: at the voice's own speed, or slowly enough to catch each sound.
-const NORMAL = 1, SLOW = 0.6;
+const NORMAL = 1, SLOW = 0.54;
 
 let current = null;
 
