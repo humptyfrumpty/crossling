@@ -5,7 +5,6 @@ import { sayWord, canPlay } from '../services/audio.js';
 import { hushSfx } from '../services/sfx.js';
 import { esc, langVars, passportHTML, setHear } from './html.js';
 import { openSheet } from './sheet.js';
-import { addCrowd } from './crowd.js';
 
 function cardHTML(p, l) {
   const e = p.entries[l], w = e.learn;
@@ -24,7 +23,6 @@ export function openLearn(p, st, closed) {
     <div class="cards" tabindex="0" role="group" aria-label="The four words">${langs.map((l) => cardHTML(p, l)).join('')}</div>
     <p class="roots"><b>Why they look alike</b>${esc(p.roots)}</p>
     <button class="btn" data-close>Close</button></div>`, closed);
-  addCrowd(el.querySelector('.learn'));
   const pre = el.querySelector('#sharetxt'), copy = el.querySelector('#copy');
   pre.textContent = shareText(p, st);
   copy.onclick = async () => {
