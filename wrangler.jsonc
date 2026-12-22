@@ -1,0 +1,10 @@
+{
+  // Cloudflare Worker that serves the built game as static files.
+  // "name" must match the Worker's name in the Cloudflare dashboard.
+  "name": "crossling",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  // Runs before every deploy, so the dashboard needs no build command of its own.
+  "build": { "command": "npm run build" },
+  "assets": { "directory": "./dist" }
+}
