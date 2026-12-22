@@ -7,7 +7,7 @@ export function openHow({ extra = '', closed } = {}) {
   <ul class="steps">
     <li><b>Spell today’s word in four languages.</b> They come one at a time.</li>
     <li><b>Tap letters to fill the box.</b> Tap a letter in the box to send it back.</li>
-    <li><b>Tap Hear it to listen.</b> That’s your hint, as often as you like.</li>
+    <li><b>Tap Hear it to listen.</b> That’s your hint, as often as you like. Tap again to hear it slower.</li>
     <li><b>Not quite?</b> Letters in the right spot stay. The rest go back.</li>
     <li><b>Stuck? Tap Skip.</b> That language comes back at the end.</li>
   </ul>
