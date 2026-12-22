@@ -1,5 +1,6 @@
 // Pure game rules for the mixup. No DOM here, so rules can change without touching the look.
 import { LANGS, REGIONS, langsOf } from './languages.js';
+import { NAME } from './name.js';
 
 export const PILE_MIN = 18;
 export const PILE_MAX = 30;
@@ -198,7 +199,7 @@ export function shareText(p, st) {
   const n = hintCount(st);
   const hints = n ? `${n} hint${n > 1 ? 's' : ''}` : 'no hints';
   const first = solvedByPlayer[0] ? LANGS[solvedByPlayer[0]].name : '';
-  return `Crossling #${p.number} · ${REGIONS[p.region].name}\n${squares}\nCracked ${first} first · ${fmtTime(st.t)} · ${hints}`;
+  return `${NAME} #${p.number} · ${REGIONS[p.region].name}\n${squares}\nCracked ${first} first · ${fmtTime(st.t)} · ${hints}`;
 }
 
 export function clueFor(p, l) {

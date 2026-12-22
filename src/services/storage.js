@@ -1,5 +1,5 @@
 // Progress lives on the device at launch. Cloud sync can replace this file later.
-// The English-shown experiment keeps its own progress so the two playtests don't mix.
+// The key keeps the game's first name on purpose: changing it would erase players' progress.
 const KEY = 'crossling:v1';
 
 export function load() {

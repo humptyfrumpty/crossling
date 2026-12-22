@@ -1,4 +1,5 @@
 import { LANGS } from '../game/languages.js';
+import { NAME } from '../game/name.js';
 
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ESC[c]);
@@ -19,6 +20,6 @@ export function passportHTML(p, langs, cls = '') {
   return `<svg class="passport ${cls}" viewBox="0 0 240 240" role="img" aria-label="${esc(word)}, solved. ${esc(date)}." fill="currentColor">
     <defs><path id="arc-t" d="M30 120a90 90 0 0 1 180 0"/><path id="arc-b" d="M16 120a104 104 0 0 0 208 0"/></defs>
     <g fill="none" stroke="currentColor"><circle cx="120" cy="120" r="115" stroke-width="5"/><circle cx="120" cy="120" r="80" stroke-width="3"/><circle cx="120" cy="120" r="108" stroke-width="2" stroke-dasharray="3 5"/></g>
-    <g font-family="Outfit, sans-serif" font-weight="800" font-size="19" text-anchor="middle"><text><textPath href="#arc-t" startOffset="50%">Puzzle ${esc(p.number)}</textPath></text><text><textPath href="#arc-b" startOffset="50%">${esc(date)}</textPath></text></g>
+    <g font-family="Outfit, sans-serif" font-weight="800" font-size="19" text-anchor="middle"><text><textPath href="#arc-t" startOffset="50%">${esc(NAME)} · Puzzle ${esc(p.number)}</textPath></text><text><textPath href="#arc-b" startOffset="50%">${esc(date)}</textPath></text></g>
     <text x="120" y="${120 + size * .32}" text-anchor="middle" font-family="Lilita One, Arial Black, sans-serif" font-size="${size}">${esc(word)}</text>${squares}</svg>`;
 }

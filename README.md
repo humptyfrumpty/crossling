@@ -1,9 +1,11 @@
-# Crossling
+# Wordport
+
+Formerly Crossling. The repository and the saved-progress key keep the old name. The name players see is set once, in `src/game/name.js`.
 
 A daily multilingual word mixup: one keystone word, five languages, one shared pile of letters. Today's English word is shown at the top, and players spell its Spanish, French, German and Italian versions, one language at a time.
 
-- Creative direction: the Crossling creative direction brief
-- Build plan: the Crossling production roadmap
+- Creative direction: the creative direction brief
+- Build plan: the production roadmap
 
 ## Run it
 
@@ -24,6 +26,7 @@ src/
   game/                 rules only, no DOM: pile, rows, checking, reveal, share text
     languages.js        languages (colours, speech locale) and regions
     engine.js
+    name.js             the game's name
   ui/                   app (boxes, pile), how to play, learn card, the pop-up sheet
   services/             one file per outside concern: puzzles, storage, analytics
   styles/               tokens.css (colours, fonts), app.css
