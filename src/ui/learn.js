@@ -1,5 +1,5 @@
 import { LANGS } from '../game/languages.js';
-import { order, canHear, shareText, fmtTime } from '../game/engine.js';
+import { order, canHear, shareText, resultLine } from '../game/engine.js';
 import { track } from '../services/analytics.js';
 import { sayWord, canPlay } from '../services/audio.js';
 import { hushSfx } from '../services/sfx.js';
@@ -17,8 +17,8 @@ export function openLearn(p, st, closed) {
   const langs = order(p).filter(canHear);
   const el = openSheet(`<div class="sheet">
     <div class="finish">${passportHTML(p, langs, 'thud')}
-      <div><h2 id="sheet-title">You solved it!</h2><p class="sub">“${esc(p.keystone)}” in four languages, in ${fmtTime(st.t)}</p></div>
-      <div class="share"><pre id="sharetxt"></pre><button class="btn main" id="copy">Copy result</button></div></div>
+      <div><h2 id="sheet-title">You solved it!</h2><p class="sub">${esc(resultLine(st))}</p></div>
+      <button class="btn main" id="copy">Share my result</button><pre id="sharetxt" hidden></pre></div>
     <h2>What you learned</h2>
     <div class="cards" tabindex="0" role="group" aria-label="The four words">${langs.map((l) => cardHTML(p, l)).join('')}</div>
     <p class="roots"><b>Why they look alike</b>${esc(p.roots)}</p>
@@ -32,7 +32,9 @@ export function openLearn(p, st, closed) {
       copy.textContent = 'Copied!';
       track('result_shared', { date: p.date });
     } catch {
-      copy.textContent = 'Select the text to copy';
+      // The browser won't let us copy, so show the text, already selected.
+      pre.hidden = false;
+      copy.textContent = 'Copy the text below';
       getSelection().selectAllChildren(pre);
     }
   };

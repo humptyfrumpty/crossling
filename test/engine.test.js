@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as E from '../src/game/engine.js';
 import { pickToday, localDate } from '../src/game/days.js';
-import { NAME } from '../src/game/name.js';
+import { NAME, LINK } from '../src/game/name.js';
 import { validatePuzzle } from '../tools/validate-puzzle.js';
 
 const load = (d) => JSON.parse(fs.readFileSync(new URL(`../public/puzzles/${d}/europe.json`, import.meta.url), 'utf8'));
@@ -77,6 +77,7 @@ test('share text hides the word and lists solve order', () => {
   for (const l of ['de', 'en', 'es', 'fr', 'it']) solveRow(heart, st, tiles, l);
   const s = E.shareText(heart, st);
   assert.ok(s.startsWith(`${NAME} #3 · European\n🟨🟪🟥🟦🟩\nCracked German first`));
+  assert.ok(s.endsWith(`\n${LINK}`));
   assert.ok(!/heart/i.test(s));
 });
 
@@ -106,7 +107,7 @@ test('hearing a word keeps its colour in the share', () => {
   const tiles = E.buildTiles(heart), st = E.newState(heart, seeded());
   E.hear(st, 'de');
   for (const l of ['de', 'en', 'es', 'fr', 'it']) solveRow(heart, st, tiles, l);
-  assert.match(E.shareText(heart, st), / #3 · European\n🟨🟪🟥🟦🟩\n.*· 1 hint$/);
+  assert.match(E.shareText(heart, st), / #3 · European\n🟨🟪🟥🟦🟩\n.*· 1 hint\n/);
 });
 
 test('states saved before hints existed still load', () => {
