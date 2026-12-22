@@ -1,5 +1,6 @@
 // Pure game rules for the mixup. No DOM here, so rules can change without touching the look.
 import { LANGS, REGIONS, langsOf } from './languages.js';
+import { dateLabel } from './days.js';
 import { NAME, LINK } from './name.js';
 
 export const PILE_MIN = 18;
@@ -205,7 +206,7 @@ export function resultLine(st) {
 // Hearing a word counts as a hint but keeps the colour.
 export function shareText(p, st) {
   const squares = solvedByPlayer(st).map((l) => LANGS[l].square).join('');
-  return `${NAME} #${p.number} · ${REGIONS[p.region].name}\n${squares}\n${resultLine(st)}\n${LINK}`;
+  return `${NAME} · ${dateLabel(p.date)} · ${REGIONS[p.region].name}\n${squares}\n${resultLine(st)}\n${LINK}`;
 }
 
 export function clueFor(p, l) {

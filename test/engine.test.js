@@ -76,7 +76,7 @@ test('share text hides the word and lists solve order', () => {
   const tiles = E.buildTiles(heart), st = E.newState(heart, seeded());
   for (const l of ['de', 'en', 'es', 'fr', 'it']) solveRow(heart, st, tiles, l);
   const s = E.shareText(heart, st);
-  assert.ok(s.startsWith(`${NAME} #3 · European\n🟨🟪🟥🟦🟩\nCracked German first`));
+  assert.ok(s.startsWith(`${NAME} · Dec 8, 2026 · European\n🟨🟪🟥🟦🟩\nCracked German first`));
   assert.ok(s.endsWith(`\n${LINK}`));
   assert.ok(!/heart/i.test(s));
 });
@@ -107,7 +107,7 @@ test('hearing a word keeps its colour in the share', () => {
   const tiles = E.buildTiles(heart), st = E.newState(heart, seeded());
   E.hear(st, 'de');
   for (const l of ['de', 'en', 'es', 'fr', 'it']) solveRow(heart, st, tiles, l);
-  assert.match(E.shareText(heart, st), / #3 · European\n🟨🟪🟥🟦🟩\n.*· 1 hint\n/);
+  assert.match(E.shareText(heart, st), / · Dec 8, 2026 · European\n🟨🟪🟥🟦🟩\n.*· 1 hint\n/);
 });
 
 test('states saved before hints existed still load', () => {
@@ -149,7 +149,7 @@ test('English-shown mode: English starts solved and its letters are out of the p
   assert.notEqual(st.act, 'en');
   for (const l of ['fr', 'es', 'de', 'it']) solveRow(heart, st, tiles, l);
   assert.equal(st.done, true);
-  assert.match(E.shareText(heart, st), / #3 · European\n🟦🟥🟨🟩\nCracked French first/);
+  assert.match(E.shareText(heart, st), / · Dec 8, 2026 · European\n🟦🟥🟨🟩\nCracked French first/);
   assert.ok(E.isValidState(heart, st, mode));
   assert.ok(!E.isValidState(heart, st)); // a save from the other mode starts fresh
 });
