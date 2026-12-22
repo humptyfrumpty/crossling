@@ -37,14 +37,14 @@ main { position: relative; min-height: 100svh; max-width: 480px; margin: 0 auto;
 #sound[aria-pressed=false] .off { display: block; }
 
 /* Today's word */
-.hero { position: relative; display: flex; }
-.today { position: relative; transform: rotate(-3deg); background: var(--violet); border: 3px solid var(--ink); border-radius: 999px; box-shadow: var(--edge); text-align: center; padding: calc(var(--v) * .9) calc(var(--v) * 4) calc(var(--v) * 1.2); margin: calc(var(--v) * .7) 0 var(--v) 6px; max-width: calc(100% - 40px); }
+.hero { position: relative; display: flex; justify-content: center; }
+.today { position: relative; transform: rotate(-3deg); background: var(--violet); border: 3px solid var(--ink); border-radius: 999px; box-shadow: var(--edge); text-align: center; padding: calc(var(--v) * .9) calc(var(--v) * 4) calc(var(--v) * 1.2); margin: calc(var(--v) * 1.6) 0 calc(var(--v) * 1.4); max-width: calc(100% - 40px); }
 .today span { display: block; font: 700 15px/1.2 var(--font-ui); }
 .today b { display: block; font: 400 calc(var(--v) * 7.6)/1 var(--font-word); text-shadow: 3px 4px 0 var(--ink); }
 .today.long b { font-size: calc(var(--v) * 5.4); }
-.moon { position: absolute; right: 0; top: calc(var(--v) * -2); width: calc(var(--v) * 15); aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 calc(var(--v) * 2.6) #fff4c91a;
+/* The moon rises behind the word, and sits behind everything else too. */
+.moon { position: absolute; z-index: -1; left: 50%; bottom: calc(var(--v) * 1.2); translate: -50%; width: calc(var(--v) * 18); aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 calc(var(--v) * 2.6) #fff4c91a;
   background: radial-gradient(circle at 34% 36%, #f3d27c 0 8%, #0000 8.6%), radial-gradient(circle at 68% 60%, #f3d27c 0 11%, #0000 11.6%), radial-gradient(circle at 45% 76%, #f3d27c 0 5%, #0000 5.6%), var(--moon); }
-.plane { position: absolute; right: -28px; bottom: calc(var(--v) * -1.6); width: calc(var(--v) * 12); transform: rotate(14deg); }
 
 /* Stage: solved words as slim rows, then the box for the current language. */
 .stage { display: flex; flex-direction: column; gap: calc(var(--v) * .9); }
@@ -136,8 +136,7 @@ dialog[open] { animation: arrive .3s ease-out; }
   main { gap: calc(var(--v) * 1.1); padding-top: calc(var(--v) + env(safe-area-inset-top)); padding-bottom: calc(var(--v) * 1.5 + env(safe-area-inset-bottom)); }
   .today { display: flex; align-items: center; gap: 12px; padding: var(--v) 24px calc(var(--v) * 1.2); margin-block: 5px; }
   .today b { font-size: calc(var(--v) * 5); }
-  .moon { width: calc(var(--v) * 11); top: 0; }
-  .plane { display: none; }
+  .moon { width: calc(var(--v) * 12); }
   .stage { gap: calc(var(--v) * .6); }
   .mini { min-height: calc(var(--v) * 4.8); border-width: 2.5px; border-radius: 13px; }
   .box > div { border-width: 9px; padding-block: calc(var(--v) * .8) var(--v); gap: var(--v); }
@@ -160,17 +159,16 @@ dialog[open] { animation: arrive .3s ease-out; }
   .cards { display: grid; grid-template-columns: 1fr 1fr; margin: 0; padding: 0; overflow: visible; }
 }
 
-/* Computers: the word and boxes on the left, letters on the right. */
+/* Computers: the word across the top, boxes on the left, letters on the right. */
 @media (min-width: 960px) {
   :root { --v: clamp(6.4px, 1svh, 9px); }
-  main { max-width: 1240px; display: grid; grid-template: "top top" auto "hero dock" auto "stage dock" 1fr / minmax(0, 1.1fr) minmax(0, 1fr); column-gap: clamp(36px, 5vw, 72px); padding-inline: clamp(24px, 4.5vw, 64px); align-content: start; }
+  main { max-width: 1240px; display: grid; grid-template: "top top" auto "hero hero" auto "stage dock" 1fr / minmax(0, 1.1fr) minmax(0, 1fr); column-gap: clamp(36px, 5vw, 72px); padding-inline: clamp(24px, 4.5vw, 64px); align-content: start; }
   .top { grid-area: top; }
-  .hero { grid-area: hero; position: static; margin-top: calc(var(--v) * 2); }
+  .hero { grid-area: hero; }
   .stage { grid-area: stage; gap: calc(var(--v) * 1.4); }
-  .dock { grid-area: dock; margin: calc(var(--v) * 30) 0 0; align-self: start; gap: calc(var(--v) * 2.6); }
+  .dock { grid-area: dock; margin: 5px 0 0; align-self: start; gap: calc(var(--v) * 2.6); }
   .today b { font-size: calc(var(--v) * 10); }
-  .moon { width: calc(var(--v) * 20); right: 200px; top: calc(var(--v) * 7); }
-  .plane { right: clamp(24px, 4.5vw, 64px); left: auto; top: calc(var(--v) * 13); bottom: auto; }
+  .moon { width: calc(var(--v) * 22); }
   .mini { min-height: calc(var(--v) * 6.2); padding: 0 14px 0 20px; }
   .mini .word { width: calc(var(--n) * (var(--v) * 4 + 3px)); }
   .box > div { padding: calc(var(--v) * 1.8) 24px calc(var(--v) * 2.2); }
@@ -186,13 +184,13 @@ dialog[open] { animation: arrive .3s ease-out; }
   :root { --v: clamp(5.6px, 1.72svh, 8px); }
   main { max-width: 960px; display: grid; grid-template: "top hero" auto "stage dock" 1fr / minmax(0, 1fr) minmax(0, 1fr); gap: var(--v) 26px; padding-block: calc(var(--v) + env(safe-area-inset-top)) calc(var(--v) * 1.4 + env(safe-area-inset-bottom)); padding-inline: max(18px, env(safe-area-inset-left)) max(18px, env(safe-area-inset-right)); align-content: start; }
   .top { grid-area: top; }
-  .hero { grid-area: hero; position: relative; margin: 0; justify-content: center; }
+  .hero { grid-area: hero; margin: 0; }
   .stage { grid-area: stage; }
   .dock { grid-area: dock; margin: 0; gap: calc(var(--v) * 1.4); }
   .today { display: flex; align-items: center; gap: 12px; padding: 5px 24px 6px; margin: 6px 0; }
   .today b { font-size: calc(var(--v) * 5); }
-  .moon { width: calc(var(--v) * 9); right: 8px; top: 0; }
-  .plane, .hint { display: none; }
+  .moon { width: calc(var(--v) * 12); }
+  .hint { display: none; }
   .box { margin: 5px 5px 6px; }
   .box > div { border-width: 9px; padding: var(--v) 12px; gap: var(--v); }
   .mini { min-height: calc(var(--v) * 4.6); padding: 0 10px 0 14px; }
