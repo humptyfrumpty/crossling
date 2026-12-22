@@ -103,7 +103,7 @@ export function openNextFinish(p, st, { back }) {
   const langs = order(p).filter(canHear), list = N.sentences(p);
   const el = openSheet(`<div class="sheet learn">
     <div class="finish"><div class="pages"><div>${passportHTML(p, langs)}</div><div>${roundStampHTML(p, langs, 'thud')}</div></div>
-      <div><h2 id="sheet-title" tabindex="-1">Two stamps today!</h2><p class="sub">One for the word, one for the sentences</p></div>
+      <div><h2 id="sheet-title" tabindex="-1">Two stamps today!</h2></div>
       <button class="btn main" id="copy">Share my result</button><pre id="sharetxt" hidden></pre></div>
     <h2>Your four sentences</h2>
     <div class="cards" tabindex="0" role="group" aria-label="The four sentences">${langs.map((l) => {
