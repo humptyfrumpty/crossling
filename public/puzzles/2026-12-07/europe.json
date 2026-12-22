@@ -20,6 +20,10 @@
         "tip": "Change -o to -a for a female friend.",
         "ex": "Ella es mi mejor amiga.",
         "tr": "She is my best friend."
+      },
+      "next": {
+        "ex": "Mi amigo Pablo vive en Madrid.",
+        "tr": "My friend Pablo lives in Madrid."
       }
     },
     "fr": {
@@ -33,6 +37,10 @@
         "tip": "Ami and amie sound the same. Before a vowel it is always “mon”: mon amie.",
         "ex": "C’est mon meilleur ami.",
         "tr": "He’s my best friend."
+      },
+      "next": {
+        "ex": "Elle dîne avec un ami.",
+        "tr": "She’s having dinner with a friend."
       }
     },
     "de": {
@@ -46,6 +54,10 @@
         "tip": "“Mein Freund” can also mean my boyfriend. For just a friend, say “ein Freund von mir”.",
         "ex": "Das ist ein Freund von mir.",
         "tr": "That’s a friend of mine."
+      },
+      "next": {
+        "ex": "Er ist seit der Schule mein bester Freund.",
+        "tr": "He’s been my best friend since school."
       }
     },
     "it": {
@@ -59,6 +71,10 @@
         "tip": "The plural is amici, with a soft “chee” sound.",
         "ex": "Siamo amici da anni.",
         "tr": "We’ve been friends for years."
+      },
+      "next": {
+        "ex": "Il mio amico abita a Milano.",
+        "tr": "My friend lives in Milan."
       }
     }
   },

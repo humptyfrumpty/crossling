@@ -19,6 +19,10 @@
         "tip": "The same word covers a clock and a watch.",
         "ex": "El reloj de la cocina va atrasado.",
         "tr": "The kitchen clock is slow."
+      },
+      "next": {
+        "ex": "Hay un reloj en la pared.",
+        "tr": "There’s a clock on the wall."
       }
     },
     "fr": {
@@ -33,6 +37,10 @@
         "tip": "A watch on your wrist is “une montre”.",
         "ex": "L’horloge de la gare est en panne.",
         "tr": "The station clock is broken."
+      },
+      "next": {
+        "ex": "L’horloge sonne à midi.",
+        "tr": "The clock chimes at noon."
       }
     },
     "de": {
@@ -46,6 +54,10 @@
         "tip": "It means clock, watch and “o’clock”.",
         "ex": "Die Uhr ist stehen geblieben.",
         "tr": "The clock has stopped."
+      },
+      "next": {
+        "ex": "Die Uhr hängt in der Küche.",
+        "tr": "The clock hangs in the kitchen."
       }
     },
     "it": {
@@ -59,6 +71,10 @@
         "tip": "The I is silent. It only makes the G soft.",
         "ex": "L’orologio segna le tre.",
         "tr": "The clock says three."
+      },
+      "next": {
+        "ex": "L’orologio della stazione è rotto.",
+        "tr": "The station clock is broken."
       }
     }
   },

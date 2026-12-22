@@ -19,6 +19,10 @@
         "tip": "The J is a breathy H from the back of the throat.",
         "ex": "El viaje dura tres horas.",
         "tr": "The trip takes three hours."
+      },
+      "next": {
+        "ex": "Fue un viaje inolvidable.",
+        "tr": "It was an unforgettable trip."
       }
     },
     "fr": {
@@ -32,6 +36,10 @@
         "tip": "It’s any trip, not just a long one by sea.",
         "ex": "Le voyage était long.",
         "tr": "The trip was long."
+      },
+      "next": {
+        "ex": "Elle prépare son voyage en Italie.",
+        "tr": "She’s planning her trip to Italy."
       }
     },
     "de": {
@@ -45,6 +53,10 @@
         "tip": "A “Reisepass” is a passport.",
         "ex": "Die Reise war wunderbar.",
         "tr": "The trip was wonderful."
+      },
+      "next": {
+        "ex": "Wir planen eine Reise nach Spanien.",
+        "tr": "We’re planning a trip to Spain."
       }
     },
     "it": {
@@ -58,6 +70,10 @@
         "tip": "“Viaggio di nozze” is a honeymoon: a wedding trip.",
         "ex": "Il viaggio comincia domani.",
         "tr": "The trip starts tomorrow."
+      },
+      "next": {
+        "ex": "Buon viaggio e a presto!",
+        "tr": "Have a good trip, and see you soon!"
       }
     }
   },

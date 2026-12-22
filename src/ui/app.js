@@ -6,7 +6,9 @@ import * as storage from '../services/storage.js';
 import { track } from '../services/analytics.js';
 import { sayWord, isSpeaking } from '../services/audio.js';
 import { playSfx, setSfx, setupSfx, hushSfx } from '../services/sfx.js';
+import { hasNext, newNext, isNextDone } from '../game/next.js';
 import { openLearn } from './learn.js';
+import { startNext, openNextFinish } from './next.js';
 import { openHow } from './how.js';
 import { closeSheet, isSheetOpen } from './sheet.js';
 import { stampFace, esc, langVars, passportHTML, setHear } from './html.js';
@@ -24,6 +26,7 @@ let store, region, dates, p, tiles, st, timer = null;
 let flood = null; // { lang, id }: a word just solved, still in its box
 let msgTimer = null;
 let slowNext = null; // the language whose word plays slower on the next tap; every new word starts at normal speed
+let stopNext = null; // set while the Next stop round has the page
 
 export async function startApp(opts) {
   ({ region, dates } = opts);
@@ -40,6 +43,7 @@ const persist = () => { store[key()] = st; storage.save(store); };
 
 async function show(date) {
   stopClock(); endFlood(); say(''); slowNext = null;
+  stopNext?.(); stopNext = null;
   p = await loadPuzzle(date, region);
   tiles = G.buildTiles(p);
   st = G.isValidState(p, store[key()], MODE) ? store[key()] : G.newState(p, undefined, MODE);
@@ -89,6 +93,46 @@ const boxHTML = (l, { solved, isNew, landed }) => `<section class="box${isNew ? 
   <div class="hd"><h2>${LANGS[l].name}</h2><button class="btn" id="hear" data-lang="${LANGS[l].name}"></button></div>
   ${solved ? solvedWordHTML(l) : openWordHTML(l, landed)}<p class="clue">${esc(G.clueFor(p, l))}</p></div></section>`;
 
+// The sheet after a solved puzzle, with the way on to the Next stop.
+function learn() {
+  const at = st.next?.at ?? 0, done = isNextDone(p, st.next);
+  openLearn(p, st, hasNext(p) && {
+    done,
+    title: done ? 'See both stamps' : 'Next stop',
+    text: done ? 'And today’s four sentences' : at ? `Carry on from sentence ${at + 1}` : 'Use today’s words in four sentences',
+    go: goNext
+  });
+}
+const finishNext = () => openNextFinish(p, st, { back: learn });
+
+function goNext() {
+  if (isNextDone(p, st.next)) { finishNext(); return; }
+  st.next ||= newNext();
+  if (isSheetOpen()) closeSheet();
+  say('');
+  stopNext = startNext(p, st.next, {
+    persist,
+    quiet: () => store.sound === false,
+    leave: (done) => { stopNext = null; render(); if (done) finishNext(); }
+  });
+  frame();
+}
+
+// What the two rounds share a page for: the ribbon's label, and which controls show.
+function frame() {
+  const next = !!stopNext;
+  $('ribbon').textContent = next ? 'Next stop' : 'Today’s word';
+  document.body.classList.toggle('on-next', next);
+  $('picks').hidden = !next;
+  $('clock').hidden = next;
+  if (next) { $('pile').hidden = $('learnBtn').hidden = true; return; }
+  $('later').hidden = true;
+  $('nextBtn').hidden = !st.done || !hasNext(p) || isNextDone(p, st.next);
+  $('nextBtn').textContent = 'Next stop';
+  $('learnBtn').classList.toggle('main', $('nextBtn').hidden); // one yellow button at a time
+  $('nextBtn').onclick = goNext;
+}
+
 // fresh: the word that just shrank, if any; arrive: animate the box in; landed: the tile just placed.
 function render({ fresh = null, arrive = false, landed = null } = {}) {
   const given = st.given || [], cur = flood?.lang ?? (st.done ? null : st.act);
@@ -101,6 +145,7 @@ function render({ fresh = null, arrive = false, landed = null } = {}) {
   $('skip').hidden ||= !G.canSkip(st);
   document.querySelector('.hint').hidden = st.done;
   $('clock').textContent = G.fmtTime(st.t);
+  frame();
 }
 
 function renderPile() {
@@ -130,7 +175,7 @@ function finishFlood() {
   const lang = flood.lang;
   endFlood();
   render({ fresh: lang, arrive: true });
-  if (st.done) setTimeout(() => { if (st.done && !isSheetOpen()) openLearn(p, st); }, 900);
+  if (st.done) setTimeout(() => { if (st.done && !stopNext && !isSheetOpen()) learn(); }, 900);
 }
 
 // Apply the result of a game action to the screen.
@@ -225,9 +270,9 @@ function bindEvents() {
   $('shuffle').onclick = () => { playSfx('shuffle'); G.shuffle(st.order); persist(); renderPile(); };
   $('clear').onclick = () => { if (!flood && G.clearRow(st, st.act)) { playSfx('clear'); say(''); persist(); render(); } };
   $('skip').onclick = () => act(() => G.skip(p, st, tiles));
-  $('learnBtn').onclick = () => openLearn(p, st);
+  $('learnBtn').onclick = learn;
   document.addEventListener('keydown', (ev) => {
-    if (!st || isSheetOpen() || ev.metaKey || ev.ctrlKey || ev.altKey || ev.target === $('days')) return;
+    if (!st || stopNext || isSheetOpen() || ev.metaKey || ev.ctrlKey || ev.altKey || ev.target === $('days')) return;
     if (/^[a-zA-Z]$/.test(ev.key)) {
       act(() => G.typeKey(p, st, tiles, ev.key.toUpperCase()));
       ev.preventDefault();

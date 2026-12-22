@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { REGIONS, langsOf } from '../src/game/languages.js';
+import { splitAt } from '../src/game/next.js';
 import { plain, buildTiles, PILE_MIN, PILE_MAX } from '../src/game/engine.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -47,6 +48,13 @@ export function validatePuzzle(p, file, { date, region } = {}) {
     if (x.soundNote !== undefined && !text(x.soundNote)) e(`${l}: soundNote must be a sentence`);
     if (x.audio !== undefined && !/^audio\/[\w./-]+\.(mp3|m4a|ogg|wav)$/.test(x.audio)) e(`${l}: audio must be a path like audio/2026-12-06/fr.mp3`);
     for (const f of LEARN_FIELDS) if (!text(x.learn?.[f])) e(`${l}: learn.${f} is missing`);
+    // The Next stop sentence is optional per puzzle, but all four languages need one, with the word in it once.
+    if (!x.next) { if (want.some((k) => p.entries?.[k]?.next)) e(`${l}: next is missing`); continue; }
+    for (const f of ['ex', 'tr']) if (!text(x.next[f])) e(`${l}: next.${f} is missing`);
+    if (text(x.next.ex) && text(x.display)) {
+      if (!splitAt(x.next.ex, x.display)) e(`${l}: next.ex must contain "${x.display}" exactly once, spelled the same`);
+      if (x.next.ex === x.learn?.ex) e(`${l}: next.ex must differ from learn.ex`);
+    }
   }
 
   const twists = want.filter((l) => p.entries?.[l]?.soundNote);

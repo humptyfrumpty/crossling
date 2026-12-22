@@ -19,6 +19,10 @@
         "tip": "“Nombre” is a first name. A last name is “apellido”.",
         "ex": "¿Cuál es tu nombre?",
         "tr": "What’s your name?"
+      },
+      "next": {
+        "ex": "Escribe tu nombre aquí.",
+        "tr": "Write your name here."
       }
     },
     "fr": {
@@ -33,6 +37,10 @@
         "tip": "“Nom” on a form means last name. “Prénom” is your first name.",
         "ex": "Quel est votre nom ?",
         "tr": "What’s your name?"
+      },
+      "next": {
+        "ex": "J’ai oublié son nom.",
+        "tr": "I forgot his name."
       }
     },
     "de": {
@@ -46,6 +54,10 @@
         "tip": "To introduce yourself, say “Ich heiße…”: I’m called…",
         "ex": "Mein Name ist Anna.",
         "tr": "My name is Anna."
+      },
+      "next": {
+        "ex": "Wie ist Ihr Name, bitte?",
+        "tr": "What’s your name, please?"
       }
     },
     "it": {
@@ -59,6 +71,10 @@
         "tip": "“Mi chiamo…”, I call myself, is the usual way to say who you are.",
         "ex": "Qual è il tuo nome?",
         "tr": "What’s your name?"
+      },
+      "next": {
+        "ex": "Che bel nome!",
+        "tr": "What a beautiful name!"
       }
     }
   },

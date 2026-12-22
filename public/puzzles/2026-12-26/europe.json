@@ -19,6 +19,10 @@
         "tip": "A double L sounds like the Y in “yes”.",
         "ex": "Mira esa estrella.",
         "tr": "Look at that star."
+      },
+      "next": {
+        "ex": "Esa estrella brilla mucho.",
+        "tr": "That star is shining brightly."
       }
     },
     "fr": {
@@ -33,6 +37,10 @@
         "tip": "An É at the start of a French word often marks a lost S.",
         "ex": "Il y a une étoile au-dessus de la maison.",
         "tr": "There’s a star above the house."
+      },
+      "next": {
+        "ex": "Elle a dessiné une étoile jaune.",
+        "tr": "She drew a yellow star."
       }
     },
     "de": {
@@ -46,6 +54,10 @@
         "tip": "ST at the start of a German word is said “sht”.",
         "ex": "Ich sehe einen Stern.",
         "tr": "I can see a star."
+      },
+      "next": {
+        "ex": "Der Stern leuchtet sehr hell.",
+        "tr": "The star is shining very brightly."
       }
     },
     "it": {
@@ -59,6 +71,10 @@
         "tip": "“Stella cadente” is a shooting star.",
         "ex": "Quanto brilla quella stella!",
         "tr": "How that star shines!"
+      },
+      "next": {
+        "ex": "C’è una stella sopra il mare.",
+        "tr": "There’s a star above the sea."
       }
     }
   },

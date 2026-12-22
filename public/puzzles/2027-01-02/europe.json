@@ -19,6 +19,10 @@
         "tip": "It also means the weather: “¿Qué tiempo hace?”",
         "ex": "No tengo tiempo.",
         "tr": "I don’t have time."
+      },
+      "next": {
+        "ex": "¿Tienes tiempo mañana?",
+        "tr": "Do you have time tomorrow?"
       }
     },
     "fr": {
@@ -33,6 +37,10 @@
         "tip": "It ends in S even in the singular. It means weather too.",
         "ex": "Prends ton temps.",
         "tr": "Take your time."
+      },
+      "next": {
+        "ex": "Je n’ai pas le temps ce matin.",
+        "tr": "I don’t have time this morning."
       }
     },
     "de": {
@@ -46,6 +54,10 @@
         "tip": "German EI always sounds like “eye”.",
         "ex": "Ich habe keine Zeit.",
         "tr": "I don’t have time."
+      },
+      "next": {
+        "ex": "Hast du heute Abend Zeit?",
+        "tr": "Do you have time this evening?"
       }
     },
     "it": {
@@ -59,6 +71,10 @@
         "tip": "“Che tempo fa?” asks about the weather, not the clock.",
         "ex": "Non c’è tempo.",
         "tr": "There’s no time."
+      },
+      "next": {
+        "ex": "Il tempo passa in fretta.",
+        "tr": "Time passes quickly."
       }
     }
   },

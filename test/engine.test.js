@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as E from '../src/game/engine.js';
+import * as N from '../src/game/next.js';
 import { pickToday, localDate } from '../src/game/days.js';
 import { NAME, LINK } from '../src/game/name.js';
 import { validatePuzzle } from '../tools/validate-puzzle.js';
@@ -217,4 +218,35 @@ test('30 days in a row are written, with a pile that fits a phone', () => {
     const p = load(d), n = E.buildTiles(p).length - E.answer(p, 'en').length;
     assert.ok(n >= 14 && n <= 26, `${d} has ${n} letters in the pile`);
   });
+});
+
+test('a Next stop sentence splits around its word, only when it is there once and whole', () => {
+  assert.deepEqual(N.splitAt('L’eau est froide.', 'eau'), ['L’', ' est froide.']);
+  assert.equal(N.splitAt('Le bateau est grand.', 'eau'), null);
+  assert.equal(N.splitAt('nieve y nieve', 'nieve'), null);
+});
+
+test('Next stop: a wrong word is only tried once, the right one moves on, four finish it', () => {
+  const nx = N.newNext(), list = N.sentences(heart), wrong = N.choices(heart).find((w) => w !== list[0].word);
+  assert.equal(N.pick(heart, nx, wrong).type, 'wrong');
+  assert.equal(N.pick(heart, nx, wrong), null);
+  assert.equal(nx.at, 0);
+  const results = list.map((s) => N.pick(heart, nx, s.word));
+  assert.deepEqual(results.map((r) => r.done), [false, false, false, true]);
+  assert.equal(N.isNextDone(heart, nx), true);
+  assert.equal(N.pick(heart, nx, wrong), null);
+});
+
+test('Next stop: a word two languages share is offered once and fits both', () => {
+  const house = load('2027-01-19');
+  assert.equal(N.choices(house).length, 3);
+  assert.equal(N.sentences(house).filter((s) => s.word === 'casa').length, 2);
+});
+
+test('the validator catches a Next stop sentence without its word', () => {
+  const bad = structuredClone(heart);
+  bad.entries.fr.next.ex = 'Il pleut.';
+  assert.ok(validatePuzzle(bad, 'x').some((m) => m.includes('next.ex')));
+  delete bad.entries.fr.next;
+  assert.ok(validatePuzzle(bad, 'x').some((m) => m.includes('next is missing')));
 });

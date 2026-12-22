@@ -19,6 +19,10 @@
         "tip": "“De regalo” means thrown in for free.",
         "ex": "Este regalo es para ti.",
         "tr": "This gift is for you."
+      },
+      "next": {
+        "ex": "Abrimos el regalo después de cenar.",
+        "tr": "We open the gift after dinner."
       }
     },
     "fr": {
@@ -33,6 +37,10 @@
         "tip": "The plural is cadeaux, and it sounds the same.",
         "ex": "Merci pour le cadeau !",
         "tr": "Thanks for the gift!"
+      },
+      "next": {
+        "ex": "Ce cadeau est pour ma sœur.",
+        "tr": "This gift is for my sister."
       }
     },
     "de": {
@@ -46,6 +54,10 @@
         "tip": "Careful: the German word “Gift” means poison.",
         "ex": "Das ist ein schönes Geschenk.",
         "tr": "That’s a lovely gift."
+      },
+      "next": {
+        "ex": "Ich suche ein Geschenk für meinen Bruder.",
+        "tr": "I’m looking for a gift for my brother."
       }
     },
     "it": {
@@ -59,6 +71,10 @@
         "tip": "“Regalare” means to give something as a present.",
         "ex": "Ho un regalo per te.",
         "tr": "I have a gift for you."
+      },
+      "next": {
+        "ex": "Questo regalo è per mia sorella.",
+        "tr": "This gift is for my sister."
       }
     }
   },

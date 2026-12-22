@@ -27,17 +27,20 @@
     <h1 class="today">
       <svg class="tail" viewBox="0 0 46 100" preserveAspectRatio="none" aria-hidden="true"><path class="edge" d="M46 0H0L14 50L0 100H46z"/><path class="cloth" d="M46 0H0L14 50L0 100H46z"/><path class="fold" d="M30 93H46V100z"/></svg>
       <svg class="tail right" viewBox="0 0 46 100" preserveAspectRatio="none" aria-hidden="true"><path class="edge" d="M46 0H0L14 50L0 100H46z"/><path class="cloth" d="M46 0H0L14 50L0 100H46z"/><path class="fold" d="M30 93H46V100z"/></svg>
-      <span class="band"><span>Today’s word</span> <b id="word"></b></span>
+      <span class="band"><span id="ribbon">Today’s word</span> <b id="word"></b></span>
     </h1>
   </div>
   <div class="stage" id="stage"></div>
   <div class="dock">
     <p class="msg" id="msg" aria-live="polite"></p>
     <div class="pile" id="pile" role="group" aria-label="Letters"></div>
+    <div class="picks" id="picks" role="group" aria-label="Today’s words" hidden></div>
     <div class="tools">
       <button class="btn" id="shuffle">Shuffle</button>
       <button class="btn" id="clear">Clear word</button>
       <button class="btn" id="skip">Skip</button>
+      <button class="btn main" id="nextBtn" hidden></button>
+      <button class="btn" id="later" hidden>Save for later</button>
       <button class="btn main" id="learnBtn" hidden>See what you learned</button>
     </div>
     <p class="hint">Click the letters, or just type.</p>

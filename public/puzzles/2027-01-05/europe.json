@@ -19,6 +19,10 @@
         "tip": "In Spain the Z sounds like “th”: TAH-thah.",
         "ex": "Quiero una taza de té.",
         "tr": "I’d like a cup of tea."
+      },
+      "next": {
+        "ex": "La taza azul es mía.",
+        "tr": "The blue cup is mine."
       }
     },
     "fr": {
@@ -32,6 +36,10 @@
         "tip": "“Boire la tasse” means to swallow water while swimming.",
         "ex": "Une tasse de thé, s’il vous plaît.",
         "tr": "A cup of tea, please."
+      },
+      "next": {
+        "ex": "Ma tasse préférée est cassée.",
+        "tr": "My favorite cup is broken."
       }
     },
     "de": {
@@ -45,6 +53,10 @@
         "tip": "“Nicht alle Tassen im Schrank haben” means to be a bit crazy.",
         "ex": "Die Tasse ist heiß.",
         "tr": "The cup is hot."
+      },
+      "next": {
+        "ex": "Ich trinke Tee aus der blauen Tasse.",
+        "tr": "I’m drinking tea from the blue cup."
       }
     },
     "it": {
@@ -58,6 +70,10 @@
         "tip": "A double Z is a strong “ts”, as in pizza.",
         "ex": "La tazza è sul tavolo.",
         "tr": "The cup is on the table."
+      },
+      "next": {
+        "ex": "Questa è la mia tazza preferita.",
+        "tr": "This is my favorite cup."
       }
     }
   },

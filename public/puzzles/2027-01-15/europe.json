@@ -19,6 +19,10 @@
         "tip": "A “llave inglesa”, an English key, is a wrench.",
         "ex": "No encuentro la llave.",
         "tr": "I can’t find the key."
+      },
+      "next": {
+        "ex": "Esta llave abre la puerta.",
+        "tr": "This key opens the door."
       }
     },
     "fr": {
@@ -32,6 +36,10 @@
         "tip": "You’ll also see it written “clef”, as in a treble clef.",
         "ex": "Où est la clé ?",
         "tr": "Where’s the key?"
+      },
+      "next": {
+        "ex": "J’ai laissé la clé sur la table.",
+        "tr": "I left the key on the table."
       }
     },
     "de": {
@@ -45,6 +53,10 @@
         "tip": "One key or ten, the word is the same: die Schlüssel.",
         "ex": "Ich habe meinen Schlüssel vergessen.",
         "tr": "I forgot my key."
+      },
+      "next": {
+        "ex": "Der Schlüssel passt nicht.",
+        "tr": "The key doesn’t fit."
       }
     },
     "it": {
@@ -58,6 +70,10 @@
         "tip": "CH in Italian is a hard K.",
         "ex": "La chiave è nella porta.",
         "tr": "The key is in the door."
+      },
+      "next": {
+        "ex": "Ho perso la chiave di casa.",
+        "tr": "I lost my house key."
       }
     }
   },

@@ -19,6 +19,10 @@
         "tip": "In Spain the Z sounds like “th”: ah-THOO-kar.",
         "ex": "Sin azúcar, por favor.",
         "tr": "No sugar, please."
+      },
+      "next": {
+        "ex": "Este postre lleva mucho azúcar.",
+        "tr": "This dessert has a lot of sugar in it."
       }
     },
     "fr": {
@@ -32,6 +36,10 @@
         "tip": "“Un sucre” is one sugar cube.",
         "ex": "Tu veux du sucre ?",
         "tr": "Do you want sugar?"
+      },
+      "next": {
+        "ex": "Il met du sucre dans son café.",
+        "tr": "He puts sugar in his coffee."
       }
     },
     "de": {
@@ -45,6 +53,10 @@
         "tip": "“Zuckerwatte” is cotton candy.",
         "ex": "Ich trinke Tee mit Zucker.",
         "tr": "I drink tea with sugar."
+      },
+      "next": {
+        "ex": "Der Kuchen braucht mehr Zucker.",
+        "tr": "The cake needs more sugar."
       }
     },
     "it": {
@@ -58,6 +70,10 @@
         "tip": "CH in Italian is a hard K. Before a Z, “il” becomes “lo”.",
         "ex": "Quanto zucchero vuoi?",
         "tr": "How much sugar do you want?"
+      },
+      "next": {
+        "ex": "Bevo il tè senza zucchero.",
+        "tr": "I drink my tea without sugar."
       }
     }
   },

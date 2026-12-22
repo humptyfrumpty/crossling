@@ -19,6 +19,10 @@
         "tip": "“Tomar el sol” means to sunbathe.",
         "ex": "Hoy hace sol.",
         "tr": "It’s sunny today."
+      },
+      "next": {
+        "ex": "El sol sale a las siete.",
+        "tr": "The sun rises at seven."
       }
     },
     "fr": {
@@ -32,6 +36,10 @@
         "tip": "The ending -EIL sounds like “ay”, with a light Y at the end.",
         "ex": "Le soleil brille.",
         "tr": "The sun is shining."
+      },
+      "next": {
+        "ex": "Le chat dort au soleil.",
+        "tr": "The cat is sleeping in the sun."
       }
     },
     "de": {
@@ -45,6 +53,10 @@
         "tip": "An S before a vowel sounds like Z.",
         "ex": "Die Sonne scheint.",
         "tr": "The sun is shining."
+      },
+      "next": {
+        "ex": "Die Katze liegt in der Sonne.",
+        "tr": "The cat is lying in the sun."
       }
     },
     "it": {
@@ -58,6 +70,10 @@
         "tip": "“’O sole mio” is in Neapolitan, not standard Italian.",
         "ex": "C’è il sole!",
         "tr": "The sun is out!"
+      },
+      "next": {
+        "ex": "Il sole tramonta dietro le colline.",
+        "tr": "The sun sets behind the hills."
       }
     }
   },

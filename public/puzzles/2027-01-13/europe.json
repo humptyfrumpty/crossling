@@ -19,6 +19,10 @@
         "tip": "A double L sounds like the Y in “yes”.",
         "ex": "Vivo en esta calle.",
         "tr": "I live on this street."
+      },
+      "next": {
+        "ex": "La calle está vacía.",
+        "tr": "The street is empty."
       }
     },
     "fr": {
@@ -32,6 +36,10 @@
         "tip": "In English, “rue” means to regret. In French it’s only a street.",
         "ex": "C’est la première rue à gauche.",
         "tr": "It’s the first street on the left."
+      },
+      "next": {
+        "ex": "Les enfants jouent dans la rue.",
+        "tr": "The children are playing in the street."
       }
     },
     "de": {
@@ -45,6 +53,10 @@
         "tip": "The letter ß is a sharp S. You can also write it as SS.",
         "ex": "Die Straße ist sehr lang.",
         "tr": "The street is very long."
+      },
+      "next": {
+        "ex": "Unsere Straße ist sehr ruhig.",
+        "tr": "Our street is very quiet."
       }
     },
     "it": {
@@ -58,6 +70,10 @@
         "tip": "In addresses, Italians write “via” instead.",
         "ex": "La strada è chiusa.",
         "tr": "The street is closed."
+      },
+      "next": {
+        "ex": "Il gatto attraversa la strada.",
+        "tr": "The cat is crossing the street."
       }
     }
   },

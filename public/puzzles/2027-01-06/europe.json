@@ -19,6 +19,10 @@
         "tip": "“Ser pan comido” means to be a piece of cake.",
         "ex": "Compro pan todos los días.",
         "tr": "I buy bread every day."
+      },
+      "next": {
+        "ex": "El pan está recién hecho.",
+        "tr": "The bread is freshly baked."
       }
     },
     "fr": {
@@ -33,6 +37,10 @@
         "tip": "“Pain au chocolat” is a pastry with chocolate inside.",
         "ex": "Je voudrais un pain, s’il vous plaît.",
         "tr": "I’d like a loaf of bread, please."
+      },
+      "next": {
+        "ex": "Il achète du pain à la boulangerie.",
+        "tr": "He buys bread at the bakery."
       }
     },
     "de": {
@@ -46,6 +54,10 @@
         "tip": "Germans call a simple evening meal “Abendbrot”, evening bread.",
         "ex": "Das Brot ist noch warm.",
         "tr": "The bread is still warm."
+      },
+      "next": {
+        "ex": "Zum Frühstück esse ich Brot mit Käse.",
+        "tr": "For breakfast I eat bread with cheese."
       }
     },
     "it": {
@@ -59,6 +71,10 @@
         "tip": "“Buono come il pane” describes a kind person: as good as bread.",
         "ex": "Vorrei del pane, per favore.",
         "tr": "I’d like some bread, please."
+      },
+      "next": {
+        "ex": "Il pane è ancora caldo.",
+        "tr": "The bread is still warm."
       }
     }
   },

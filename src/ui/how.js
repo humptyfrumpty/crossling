@@ -10,6 +10,7 @@ export function openHow({ extra = '', closed } = {}) {
     <li><b>Tap Hear it to listen.</b> That’s your hint, as often as you like. Tap again to hear it slower.</li>
     <li><b>Not quite?</b> Letters in the right spot stay. The rest go back.</li>
     <li><b>Stuck? Tap Skip.</b> That language comes back at the end.</li>
+    <li><b>Want more? Go to the Next stop.</b> Put today’s words into four new sentences.</li>
   </ul>
   <button class="btn main" data-close>Let’s play</button>${extra}</div>`, closed);
 }

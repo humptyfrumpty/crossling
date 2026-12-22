@@ -19,6 +19,10 @@
         "tip": "In Spain, people eat twelve grapes at midnight on New Year’s Eve, one per chime.",
         "ex": "Pide un deseo.",
         "tr": "Make a wish."
+      },
+      "next": {
+        "ex": "Mi mayor deseo es viajar.",
+        "tr": "My greatest wish is to travel."
       }
     },
     "fr": {
@@ -33,6 +37,10 @@
         "tip": "The plural is vœux. “Meilleurs vœux” means best wishes.",
         "ex": "Fais un vœu !",
         "tr": "Make a wish!"
+      },
+      "next": {
+        "ex": "Son vœu s’est réalisé.",
+        "tr": "Her wish came true."
       }
     },
     "de": {
@@ -46,6 +54,10 @@
         "tip": "The plural is Wünsche, as in “beste Wünsche”.",
         "ex": "Hast du einen Wunsch?",
         "tr": "Do you have a wish?"
+      },
+      "next": {
+        "ex": "Mein größter Wunsch ist ein Hund.",
+        "tr": "My biggest wish is a dog."
       }
     },
     "it": {
@@ -59,6 +71,10 @@
         "tip": "To make a wish is “esprimere un desiderio”.",
         "ex": "Esprimi un desiderio!",
         "tr": "Make a wish!"
+      },
+      "next": {
+        "ex": "Il mio desiderio si è avverato.",
+        "tr": "My wish came true."
       }
     }
   },
