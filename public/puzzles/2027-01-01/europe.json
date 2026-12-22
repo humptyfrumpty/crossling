@@ -19,6 +19,10 @@
         "tip": "“Por suerte” means luckily.",
         "ex": "¡Buena suerte!",
         "tr": "Good luck!"
+      },
+      "next": {
+        "ex": "Hoy tengo mucha suerte.",
+        "tr": "I’m very lucky today."
       }
     },
     "fr": {
@@ -32,6 +36,10 @@
         "tip": "Careful: a chance to do something is usually “une occasion”.",
         "ex": "Tu as de la chance !",
         "tr": "You’re lucky!"
+      },
+      "next": {
+        "ex": "Quelle chance, il fait beau !",
+        "tr": "What luck, the weather is lovely!"
       }
     },
     "de": {
@@ -45,6 +53,10 @@
         "tip": "The same word also means happiness.",
         "ex": "Viel Glück!",
         "tr": "Good luck!"
+      },
+      "next": {
+        "ex": "Wir hatten Glück mit dem Wetter.",
+        "tr": "We were lucky with the weather."
       }
     },
     "it": {
@@ -58,6 +70,10 @@
         "tip": "Before an exam, Italians often say “in bocca al lupo”: into the wolf’s mouth.",
         "ex": "Che fortuna!",
         "tr": "What luck!"
+      },
+      "next": {
+        "ex": "Ti auguro buona fortuna.",
+        "tr": "I wish you good luck."
       }
     }
   },

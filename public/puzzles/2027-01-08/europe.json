@@ -19,6 +19,10 @@
         "tip": "“Tres leches” is a cake soaked in three kinds of milk.",
         "ex": "¿Quieres leche en el café?",
         "tr": "Do you want milk in your coffee?"
+      },
+      "next": {
+        "ex": "El gato bebe leche.",
+        "tr": "The cat is drinking milk."
       }
     },
     "fr": {
@@ -33,6 +37,10 @@
         "tip": "AI sounds like the E in “bed”.",
         "ex": "Un café avec du lait, s’il vous plaît.",
         "tr": "A coffee with milk, please."
+      },
+      "next": {
+        "ex": "Le lait est dans le frigo.",
+        "tr": "The milk is in the fridge."
       }
     },
     "de": {
@@ -46,6 +54,10 @@
         "tip": "This “ch” is soft, like the H in “huge”.",
         "ex": "Die Milch ist im Kühlschrank.",
         "tr": "The milk is in the fridge."
+      },
+      "next": {
+        "ex": "Ich brauche Milch für den Kuchen.",
+        "tr": "I need milk for the cake."
       }
     },
     "it": {
@@ -59,6 +71,10 @@
         "tip": "For the coffee drink, ask for a “caffè latte”.",
         "ex": "Un bicchiere di latte, per favore.",
         "tr": "A glass of milk, please."
+      },
+      "next": {
+        "ex": "Il latte è finito.",
+        "tr": "The milk is all gone."
       }
     }
   },

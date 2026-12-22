@@ -19,6 +19,10 @@
         "tip": "“En casa” means at home.",
         "ex": "Estoy en casa.",
         "tr": "I’m at home."
+      },
+      "next": {
+        "ex": "La casa tiene dos ventanas.",
+        "tr": "The house has two windows."
       }
     },
     "fr": {
@@ -32,6 +36,10 @@
         "tip": "On a menu, “fait maison” means homemade.",
         "ex": "La maison est grande.",
         "tr": "The house is big."
+      },
+      "next": {
+        "ex": "Cette maison a un toit rouge.",
+        "tr": "This house has a red roof."
       }
     },
     "de": {
@@ -45,6 +53,10 @@
         "tip": "“Zu Hause” means at home.",
         "ex": "Das Haus hat einen Garten.",
         "tr": "The house has a garden."
+      },
+      "next": {
+        "ex": "Wir wohnen in einem alten Haus.",
+        "tr": "We live in an old house."
       }
     },
     "it": {
@@ -58,6 +70,10 @@
         "tip": "Italian uses it for home too: “Andiamo a casa”.",
         "ex": "La mia casa è piccola.",
         "tr": "My house is small."
+      },
+      "next": {
+        "ex": "Questa casa ha tre camere.",
+        "tr": "This house has three bedrooms."
       }
     }
   },

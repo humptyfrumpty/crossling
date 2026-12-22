@@ -31,7 +31,21 @@ function speak(text, lang, rate) {
   } catch { return false; }
 }
 
-export const canPlay = (entry) => !!entry.audio || 'speechSynthesis' in window;
+export const canSpeak = () => 'speechSynthesis' in window;
+export const canPlay = (entry) => !!entry.audio || canSpeak();
+
+// Stop whatever is being said.
+export function hushVoice() {
+  if (current) { current.pause(); current = null; }
+  if (canSpeak()) speechSynthesis.cancel();
+  spokenUntil = 0;
+}
+
+// Read a whole sentence in the device's own voice.
+export function sayText(text, lang, { slow = false } = {}) {
+  if (current) { current.pause(); current = null; }
+  return speak(text, lang, slow ? SLOW : NORMAL);
+}
 
 // Say one word. withExample also reads the example sentence (used on the learn card).
 export function sayWord(entry, lang, { withExample = false, slow = false } = {}) {

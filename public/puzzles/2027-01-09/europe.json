@@ -19,6 +19,10 @@
         "tip": "“Sobremesa” is the time you spend chatting after a meal.",
         "ex": "La mesa está lista.",
         "tr": "The table is ready."
+      },
+      "next": {
+        "ex": "Hay flores en la mesa.",
+        "tr": "There are flowers on the table."
       }
     },
     "fr": {
@@ -32,6 +36,10 @@
         "tip": "“À table !” means dinner’s ready.",
         "ex": "Une table pour deux, s’il vous plaît.",
         "tr": "A table for two, please."
+      },
+      "next": {
+        "ex": "Le chat dort sous la table.",
+        "tr": "The cat is sleeping under the table."
       }
     },
     "de": {
@@ -45,6 +53,10 @@
         "tip": "At a German “Stammtisch”, the same friends meet every week.",
         "ex": "Der Tisch ist reserviert.",
         "tr": "The table is reserved."
+      },
+      "next": {
+        "ex": "Das Buch liegt auf dem Tisch.",
+        "tr": "The book is on the table."
       }
     },
     "it": {
@@ -58,6 +70,10 @@
         "tip": "Once it’s set for a meal, it’s “la tavola”: “A tavola!”",
         "ex": "Un tavolo per due, per favore.",
         "tr": "A table for two, please."
+      },
+      "next": {
+        "ex": "Le chiavi sono sul tavolo.",
+        "tr": "The keys are on the table."
       }
     }
   },

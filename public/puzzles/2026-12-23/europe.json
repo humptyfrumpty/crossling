@@ -19,6 +19,10 @@
         "tip": "“Buenas noches” is both good evening and good night.",
         "ex": "Hace frío esta noche.",
         "tr": "It’s cold tonight."
+      },
+      "next": {
+        "ex": "El gato sale por la noche.",
+        "tr": "The cat goes out at night."
       }
     },
     "fr": {
@@ -33,6 +37,10 @@
         "tip": "Say “bonne nuit” only at bedtime. Earlier in the evening it’s “bonsoir”.",
         "ex": "Il travaille la nuit.",
         "tr": "He works at night."
+      },
+      "next": {
+        "ex": "La nuit, le jardin est très calme.",
+        "tr": "At night, the garden is very quiet."
       }
     },
     "de": {
@@ -46,6 +54,10 @@
         "tip": "The “ch” is the raspy sound in Scottish “loch”.",
         "ex": "Gute Nacht, schlaf gut!",
         "tr": "Good night, sleep well!"
+      },
+      "next": {
+        "ex": "Die Nacht war kurz.",
+        "tr": "The night was short."
       }
     },
     "it": {
@@ -59,6 +71,10 @@
         "tip": "“Buonanotte” is usually written as one word.",
         "ex": "È stata una lunga notte.",
         "tr": "It’s been a long night."
+      },
+      "next": {
+        "ex": "Di notte la città è silenziosa.",
+        "tr": "At night the city is silent."
       }
     }
   },

@@ -26,6 +26,7 @@ src/
   game/                 rules only, no DOM: pile, rows, checking, reveal, share text
     languages.js        languages (colours, speech locale) and regions
     engine.js
+    next.js             the Next stop round: sentences, choices, checking
     days.js             which day's puzzle is open
     name.js             the game's name
   ui/                   app (boxes, pile), how to play, learn card, the pop-up sheet
@@ -83,7 +84,8 @@ Each day is one JSON file per region. Answers are plain capitals (what goes on t
     "es": { "answer": "CORAZON", "display": "corazón", "clue": "…",
             "soundNote": "optional: one tricky-sounding word per puzzle",
             "audio": "optional: audio/2026-12-08/es.mp3",
-            "learn": { "art": "…", "say": "…", "ipa": "…", "tip": "…", "ex": "…", "tr": "…" } }
+            "learn": { "art": "…", "say": "…", "ipa": "…", "tip": "…", "ex": "…", "tr": "…" },
+            "next": { "ex": "Tiene un corazón de oro.", "tr": "…" } }
   },
   "roots": "Why the words look alike, in one paragraph."
 }
@@ -98,6 +100,12 @@ A full word checks itself. If it's wrong, letters in the right spot stay and the
 Hear it is the only hint: tapping Hear it plays the current word at normal speed, the next tap plays it slower, and so on. Each new word starts at normal speed. Written pronunciation appears only on the "you learned" card, never during the puzzle. Hearing counts as a hint once per language, before it is solved, and keeps the language's colour in the share. English is the word shown at the top, so it has no row and nothing to hear.
 
 `soundNote` marks the one word per puzzle that doesn't sound like it's spelled (eau: "oh"); the note shows on the learn card. `audio` points to a recorded native-speaker file under `public/`; without one the device's own voice reads the word.
+
+### The Next stop
+
+After the puzzle, players can go on to a second round: one new sentence per language with today's word missing, and all the words to pick from. A wrong pick only plays a sound and fades. When the right word goes in, the sentence is read aloud (unless sound is off) and its English appears. All four earn a second stamp.
+
+Each sentence is the language's `next`: `ex` must contain `display` exactly once, spelled the same, and differ from the learn card's example. A puzzle needs all four or none; without them, the Next stop button stays hidden. The rules are in `src/game/next.js`.
 
 ## Adding a language or region
 

@@ -19,6 +19,10 @@
         "tip": "“Un café con leche” comes with plenty of milk.",
         "ex": "Un café, por favor.",
         "tr": "A coffee, please."
+      },
+      "next": {
+        "ex": "Tomo el café sin leche.",
+        "tr": "I drink my coffee without milk."
       }
     },
     "fr": {
@@ -32,6 +36,10 @@
         "tip": "Order “un café” in France and you’ll get an espresso.",
         "ex": "Je prends un café.",
         "tr": "I’ll have a coffee."
+      },
+      "next": {
+        "ex": "Elle boit son café au soleil.",
+        "tr": "She’s drinking her coffee in the sun."
       }
     },
     "de": {
@@ -45,6 +53,10 @@
         "tip": "“Kaffee und Kuchen” is coffee and cake in the afternoon.",
         "ex": "Möchtest du einen Kaffee?",
         "tr": "Would you like a coffee?"
+      },
+      "next": {
+        "ex": "Der Kaffee ist noch heiß.",
+        "tr": "The coffee is still hot."
       }
     },
     "it": {
@@ -58,6 +70,10 @@
         "tip": "The accent leans the other way: è, not é.",
         "ex": "Andiamo a prendere un caffè?",
         "tr": "Shall we go for a coffee?"
+      },
+      "next": {
+        "ex": "Il caffè è pronto.",
+        "tr": "The coffee is ready."
       }
     }
   },

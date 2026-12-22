@@ -19,6 +19,10 @@
         "tip": "The accent tells you to stress the first part.",
         "ex": "Me gusta esta música.",
         "tr": "I like this music."
+      },
+      "next": {
+        "ex": "La música está muy alta.",
+        "tr": "The music is very loud."
       }
     },
     "fr": {
@@ -32,6 +36,10 @@
         "tip": "One S between two vowels sounds like Z.",
         "ex": "J’écoute de la musique.",
         "tr": "I’m listening to music."
+      },
+      "next": {
+        "ex": "Cette musique me rend heureux.",
+        "tr": "This music makes me happy."
       }
     },
     "de": {
@@ -45,6 +53,10 @@
         "tip": "The stress falls on the end, not the start.",
         "ex": "Die Musik ist zu laut.",
         "tr": "The music is too loud."
+      },
+      "next": {
+        "ex": "Sie hört gern Musik.",
+        "tr": "She likes listening to music."
       }
     },
     "it": {
@@ -58,6 +70,10 @@
         "tip": "Many Italians say the S as a Z.",
         "ex": "Che bella musica!",
         "tr": "What beautiful music!"
+      },
+      "next": {
+        "ex": "Ascolto la musica in cucina.",
+        "tr": "I listen to music in the kitchen."
       }
     }
   },

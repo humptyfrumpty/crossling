@@ -19,6 +19,10 @@
         "tip": "At home, most people say “mamá”.",
         "ex": "Mi madre vive en Sevilla.",
         "tr": "My mother lives in Seville."
+      },
+      "next": {
+        "ex": "Mi madre canta muy bien.",
+        "tr": "My mother sings very well."
       }
     },
     "fr": {
@@ -32,6 +36,10 @@
         "tip": "It sounds just like “mer”, the sea.",
         "ex": "Ma mère adore cuisiner.",
         "tr": "My mother loves to cook."
+      },
+      "next": {
+        "ex": "Sa mère habite à Paris.",
+        "tr": "Her mother lives in Paris."
       }
     },
     "de": {
@@ -45,6 +53,10 @@
         "tip": "The plural is Mütter. At home, it’s “Mama”.",
         "ex": "Meine Mutter ist Ärztin.",
         "tr": "My mother is a doctor."
+      },
+      "next": {
+        "ex": "Ich rufe heute meine Mutter an.",
+        "tr": "I’m calling my mother today."
       }
     },
     "it": {
@@ -58,6 +70,10 @@
         "tip": "With close family you drop the “the”: “mia madre”.",
         "ex": "Mia madre è di Napoli.",
         "tr": "My mother is from Naples."
+      },
+      "next": {
+        "ex": "Mia madre legge molto.",
+        "tr": "My mother reads a lot."
       }
     }
   },

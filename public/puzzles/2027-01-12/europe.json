@@ -19,6 +19,10 @@
         "tip": "It ends in A, but it’s masculine: “el mapa”.",
         "ex": "¿Tienes un mapa?",
         "tr": "Do you have a map?"
+      },
+      "next": {
+        "ex": "Este mapa es muy antiguo.",
+        "tr": "This map is very old."
       }
     },
     "fr": {
@@ -32,6 +36,10 @@
         "tip": "It also means a menu, a card and a playing card.",
         "ex": "On regarde la carte ?",
         "tr": "Shall we look at the map?"
+      },
+      "next": {
+        "ex": "Il cherche le village sur la carte.",
+        "tr": "He’s looking for the village on the map."
       }
     },
     "de": {
@@ -45,6 +53,10 @@
         "tip": "A city map is a “Stadtplan”. “Karte” is also a ticket or a card.",
         "ex": "Wir brauchen eine Karte.",
         "tr": "We need a map."
+      },
+      "next": {
+        "ex": "Auf der Karte ist ein kleiner See.",
+        "tr": "There’s a small lake on the map."
       }
     },
     "it": {
@@ -58,6 +70,10 @@
         "tip": "“Cartina” is another everyday word for a paper map.",
         "ex": "Dov’è la mappa?",
         "tr": "Where’s the map?"
+      },
+      "next": {
+        "ex": "Ho perso la mappa della città.",
+        "tr": "I lost the map of the city."
       }
     }
   },

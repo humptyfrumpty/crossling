@@ -19,6 +19,10 @@
         "tip": "“¿Bailas?” is a simple way to ask someone to dance.",
         "ex": "El baile empieza a las nueve.",
         "tr": "The dance starts at nine."
+      },
+      "next": {
+        "ex": "Este baile es muy antiguo.",
+        "tr": "This dance is very old."
       }
     },
     "fr": {
@@ -32,6 +36,10 @@
         "tip": "AN is said through the nose. You don’t hear a full N.",
         "ex": "Elle fait de la danse.",
         "tr": "She does dance."
+      },
+      "next": {
+        "ex": "Cette danse vient de Bretagne.",
+        "tr": "This dance comes from Brittany."
       }
     },
     "de": {
@@ -45,6 +53,10 @@
         "tip": "“Tanzen” is the verb: “Tanzt du gern?”",
         "ex": "Der Tanz beginnt um acht.",
         "tr": "The dance starts at eight."
+      },
+      "next": {
+        "ex": "Dieser Tanz ist nicht schwer.",
+        "tr": "This dance isn’t hard."
       }
     },
     "it": {
@@ -58,6 +70,10 @@
         "tip": "“Danza” also exists, mostly for dance as an art.",
         "ex": "Il tango è un ballo argentino.",
         "tr": "The tango is an Argentine dance."
+      },
+      "next": {
+        "ex": "Questo ballo è molto facile.",
+        "tr": "This dance is very easy."
       }
     }
   },

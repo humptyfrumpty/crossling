@@ -19,6 +19,10 @@
         "tip": "It’s also a day off that turns a holiday into a long weekend.",
         "ex": "Cruzamos el puente a pie.",
         "tr": "We cross the bridge on foot."
+      },
+      "next": {
+        "ex": "El puente cruza el río.",
+        "tr": "The bridge crosses the river."
       }
     },
     "fr": {
@@ -33,6 +37,10 @@
         "tip": "“Faire le pont” means to take a long weekend.",
         "ex": "Le pont est très vieux.",
         "tr": "The bridge is very old."
+      },
+      "next": {
+        "ex": "Le bateau passe sous le pont.",
+        "tr": "The boat passes under the bridge."
       }
     },
     "de": {
@@ -46,6 +54,10 @@
         "tip": "Innsbruck means “bridge over the Inn”.",
         "ex": "Die Brücke ist gesperrt.",
         "tr": "The bridge is closed."
+      },
+      "next": {
+        "ex": "Von der Brücke sieht man den Dom.",
+        "tr": "You can see the cathedral from the bridge."
       }
     },
     "it": {
@@ -59,6 +71,10 @@
         "tip": "“Ponte Vecchio” simply means old bridge.",
         "ex": "Il ponte è bellissimo di notte.",
         "tr": "The bridge is beautiful at night."
+      },
+      "next": {
+        "ex": "Ci vediamo sul ponte.",
+        "tr": "I’ll meet you on the bridge."
       }
     }
   },

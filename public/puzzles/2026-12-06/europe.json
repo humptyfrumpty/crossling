@@ -20,6 +20,10 @@
         "tip": "It is feminine, but takes “el” because it starts with a stressed a.",
         "ex": "¿Me das un vaso de agua?",
         "tr": "Could you give me a glass of water?"
+      },
+      "next": {
+        "ex": "El agua del mar está fría.",
+        "tr": "The sea water is cold."
       }
     },
     "fr": {
@@ -34,6 +38,10 @@
         "tip": "Three letters, one sound. The plural “eaux” sounds the same.",
         "ex": "Une bouteille d’eau, s’il vous plaît.",
         "tr": "A bottle of water, please."
+      },
+      "next": {
+        "ex": "Il boit un verre d’eau.",
+        "tr": "He’s drinking a glass of water."
       }
     },
     "de": {
@@ -47,6 +55,10 @@
         "tip": "German W is said like an English V. Nouns always start with a capital.",
         "ex": "Ich trinke viel Wasser.",
         "tr": "I drink a lot of water."
+      },
+      "next": {
+        "ex": "Das Wasser im See ist kalt.",
+        "tr": "The water in the lake is cold."
       }
     },
     "it": {
@@ -60,6 +72,10 @@
         "tip": "Hold the double consonant: “ak” then “kwa”.",
         "ex": "Un bicchiere d’acqua, per favore.",
         "tr": "A glass of water, please."
+      },
+      "next": {
+        "ex": "L’acqua del lago è limpida.",
+        "tr": "The lake water is clear."
       }
     }
   },

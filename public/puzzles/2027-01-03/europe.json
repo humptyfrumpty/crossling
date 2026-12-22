@@ -19,6 +19,10 @@
         "tip": "It ends in A, but it’s masculine: “un buen día”.",
         "ex": "¡Que tengas un buen día!",
         "tr": "Have a good day!"
+      },
+      "next": {
+        "ex": "Hoy es un día muy bonito.",
+        "tr": "Today is a very beautiful day."
       }
     },
     "fr": {
@@ -32,6 +36,10 @@
         "tip": "“Soup du jour” is simply the soup of the day.",
         "ex": "Quel jour sommes-nous ?",
         "tr": "What day is it?"
+      },
+      "next": {
+        "ex": "Il court chaque jour.",
+        "tr": "He runs every day."
       }
     },
     "de": {
@@ -45,6 +53,10 @@
         "tip": "A G at the end sounds like K.",
         "ex": "Schönen Tag noch!",
         "tr": "Have a nice day!"
+      },
+      "next": {
+        "ex": "Der Tag beginnt mit einem Kaffee.",
+        "tr": "The day starts with a coffee."
       }
     },
     "it": {
@@ -58,6 +70,10 @@
         "tip": "The I is silent. It only makes the G soft.",
         "ex": "Che giorno è oggi?",
         "tr": "What day is it today?"
+      },
+      "next": {
+        "ex": "È stato un giorno speciale.",
+        "tr": "It was a special day."
       }
     }
   },

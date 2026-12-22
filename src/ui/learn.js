@@ -1,10 +1,11 @@
 import { LANGS } from '../game/languages.js';
-import { order, canHear, shareText, resultLine } from '../game/engine.js';
+import { order, canHear, resultLine } from '../game/engine.js';
 import { track } from '../services/analytics.js';
 import { sayWord, canPlay } from '../services/audio.js';
 import { hushSfx } from '../services/sfx.js';
-import { esc, langVars, passportHTML, setHear } from './html.js';
+import { esc, langVars, passportHTML, setHear, arrow } from './html.js';
 import { openSheet } from './sheet.js';
+import { bindShare } from './share.js';
 
 function cardHTML(p, l) {
   const e = p.entries[l], w = e.learn;
@@ -13,30 +14,20 @@ function cardHTML(p, l) {
     ${e.soundNote ? `<p><b>${esc(e.soundNote)}</b></p>` : ''}<p>${esc(w.tip)}</p><p class="ex" lang="${l}">${esc(w.ex)}</p><p>${esc(w.tr)}</p></section>`;
 }
 
-export function openLearn(p, st, closed) {
+// next: { title, text, done, go } for the Next stop button, on days that have one.
+export function openLearn(p, st, next) {
   const langs = order(p).filter(canHear);
   const el = openSheet(`<div class="sheet learn">
     <div class="finish">${passportHTML(p, langs, 'thud')}
       <div><h2 id="sheet-title" tabindex="-1">You solved it!</h2><p class="sub">${esc(resultLine(st))}</p></div>
-      <button class="btn main" id="copy">Share my result</button><pre id="sharetxt" hidden></pre></div>
+      ${next ? `<button class="btn go${next.done ? '' : ' main'}" id="goNext"><span><b>${next.title}</b>${next.text}</span>${arrow}</button>` : ''}
+      <button class="btn${next && !next.done ? '' : ' main'}" id="copy">Share my result</button><pre id="sharetxt" hidden></pre></div>
     <h2>What you learned</h2>
     <div class="cards" tabindex="0" role="group" aria-label="The four words">${langs.map((l) => cardHTML(p, l)).join('')}</div>
     <p class="roots"><b>Why they look alike</b>${esc(p.roots)}</p>
-    <button class="btn" data-close>Close</button></div>`, closed);
-  const pre = el.querySelector('#sharetxt'), copy = el.querySelector('#copy');
-  pre.textContent = shareText(p, st);
-  copy.onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(pre.textContent);
-      copy.textContent = 'Copied!';
-      track('result_shared', { date: p.date });
-    } catch {
-      // The browser won't let us copy, so show the text, already selected.
-      pre.hidden = false;
-      copy.textContent = 'Copy the text below';
-      getSelection().selectAllChildren(pre);
-    }
-  };
+    <button class="btn" data-close>Close</button></div>`);
+  bindShare(el, p, st);
+  if (next) el.querySelector('#goNext').onclick = next.go;
   for (const b of el.querySelectorAll('[data-say]')) {
     setHear(b, false);
     b.onclick = () => {

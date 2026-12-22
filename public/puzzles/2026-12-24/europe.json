@@ -19,6 +19,10 @@
         "tip": "The V is said like a b.",
         "ex": "Apaga la vela antes de dormir.",
         "tr": "Blow out the candle before you go to sleep."
+      },
+      "next": {
+        "ex": "Hay una vela en la mesa.",
+        "tr": "There’s a candle on the table."
       }
     },
     "fr": {
@@ -32,6 +36,10 @@
         "tip": "It’s also the everyday word for a spark plug.",
         "ex": "Souffle les bougies !",
         "tr": "Blow out the candles!"
+      },
+      "next": {
+        "ex": "Il y a une bougie sur le gâteau.",
+        "tr": "There’s a candle on the cake."
       }
     },
     "de": {
@@ -45,6 +53,10 @@
         "tip": "A final German E is always said, as a soft “uh”.",
         "ex": "Sie zündet eine Kerze an.",
         "tr": "She’s lighting a candle."
+      },
+      "next": {
+        "ex": "Die Kerze riecht nach Vanille.",
+        "tr": "The candle smells of vanilla."
       }
     },
     "it": {
@@ -58,6 +70,10 @@
         "tip": "“A lume di candela” means by candlelight.",
         "ex": "Accendiamo una candela.",
         "tr": "Let’s light a candle."
+      },
+      "next": {
+        "ex": "Spegni la candela, per favore.",
+        "tr": "Put out the candle, please."
       }
     }
   },

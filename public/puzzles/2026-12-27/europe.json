@@ -19,6 +19,10 @@
         "tip": "“Estar en la luna” means to be daydreaming.",
         "ex": "Hay luna llena esta noche.",
         "tr": "There’s a full moon tonight."
+      },
+      "next": {
+        "ex": "La luna sale detrás de la montaña.",
+        "tr": "The moon rises behind the mountain."
       }
     },
     "fr": {
@@ -32,6 +36,10 @@
         "tip": "For the French U, say “ee” with your lips rounded.",
         "ex": "La lune est pleine.",
         "tr": "The moon is full."
+      },
+      "next": {
+        "ex": "On voit la lune par la fenêtre.",
+        "tr": "You can see the moon through the window."
       }
     },
     "de": {
@@ -45,6 +53,10 @@
         "tip": "A D at the end of a German word sounds like T.",
         "ex": "Der Mond scheint hell.",
         "tr": "The moon is shining brightly."
+      },
+      "next": {
+        "ex": "Heute Nacht ist der Mond ganz rund.",
+        "tr": "Tonight the moon is perfectly round."
       }
     },
     "it": {
@@ -58,6 +70,10 @@
         "tip": "“Avere la luna storta” means to be in a bad mood.",
         "ex": "Guarda che luna!",
         "tr": "Look at that moon!"
+      },
+      "next": {
+        "ex": "Stasera la luna è piena.",
+        "tr": "The moon is full tonight."
       }
     }
   },

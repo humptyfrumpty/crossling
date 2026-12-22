@@ -19,6 +19,10 @@
         "tip": "In Spain it also means a city block. The Z there sounds like “th”.",
         "ex": "Me como una manzana.",
         "tr": "I’m eating an apple."
+      },
+      "next": {
+        "ex": "Esta manzana está muy dulce.",
+        "tr": "This apple is very sweet."
       }
     },
     "fr": {
@@ -32,6 +36,10 @@
         "tip": "Potatoes are “apples of the earth”.",
         "ex": "Cette pomme est délicieuse.",
         "tr": "This apple is delicious."
+      },
+      "next": {
+        "ex": "Elle mange une pomme verte.",
+        "tr": "She’s eating a green apple."
       }
     },
     "de": {
@@ -45,6 +53,10 @@
         "tip": "The plural only adds dots: Äpfel.",
         "ex": "Der Apfel ist rot.",
         "tr": "The apple is red."
+      },
+      "next": {
+        "ex": "Sie schneidet den Apfel in Stücke.",
+        "tr": "She’s cutting the apple into pieces."
       }
     },
     "it": {
@@ -58,6 +70,10 @@
         "tip": "New York’s nickname is “la Grande Mela”.",
         "ex": "Una mela al giorno.",
         "tr": "An apple a day."
+      },
+      "next": {
+        "ex": "La mela è caduta dall’albero.",
+        "tr": "The apple fell from the tree."
       }
     }
   },

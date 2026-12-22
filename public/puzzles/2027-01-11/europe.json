@@ -19,6 +19,10 @@
         "tip": "“Perder el tren” means to miss the train, or your chance.",
         "ex": "El tren sale a las ocho.",
         "tr": "The train leaves at eight."
+      },
+      "next": {
+        "ex": "Vamos a Sevilla en tren.",
+        "tr": "We’re going to Seville by train."
       }
     },
     "fr": {
@@ -32,6 +36,10 @@
         "tip": "“En train de” means in the middle of doing something.",
         "ex": "Le train est à l’heure.",
         "tr": "The train is on time."
+      },
+      "next": {
+        "ex": "Nous attendons le train pour Lyon.",
+        "tr": "We’re waiting for the train to Lyon."
       }
     },
     "de": {
@@ -45,6 +53,10 @@
         "tip": "Swiss trains really do run to a town called Zug.",
         "ex": "Der Zug hat Verspätung.",
         "tr": "The train is delayed."
+      },
+      "next": {
+        "ex": "Der Zug nach Berlin fährt um neun.",
+        "tr": "The train to Berlin leaves at nine."
       }
     },
     "it": {
@@ -58,6 +70,10 @@
         "tip": "“In treno” means by train.",
         "ex": "Prendiamo il treno per Roma.",
         "tr": "Let’s take the train to Rome."
+      },
+      "next": {
+        "ex": "Il treno arriva tra dieci minuti.",
+        "tr": "The train arrives in ten minutes."
       }
     }
   },

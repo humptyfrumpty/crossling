@@ -19,6 +19,10 @@
         "tip": "V and B sound the same in Spanish: a soft b.",
         "ex": "Los niños juegan en la nieve.",
         "tr": "The children are playing in the snow."
+      },
+      "next": {
+        "ex": "Hoy hay mucha nieve en la montaña.",
+        "tr": "There’s a lot of snow on the mountain today."
       }
     },
     "fr": {
@@ -32,6 +36,10 @@
         "tip": "“Il neige” means it’s snowing. Same word, now a verb.",
         "ex": "J’adore la neige.",
         "tr": "I love snow."
+      },
+      "next": {
+        "ex": "Le jardin est couvert de neige.",
+        "tr": "The garden is covered in snow."
       }
     },
     "de": {
@@ -45,6 +53,10 @@
         "tip": "Snow White is Schneewittchen in German.",
         "ex": "Morgen gibt es Schnee.",
         "tr": "There’ll be snow tomorrow."
+      },
+      "next": {
+        "ex": "Der Schnee schmilzt in der Sonne.",
+        "tr": "The snow is melting in the sun."
       }
     },
     "it": {
@@ -58,6 +70,10 @@
         "tip": "“Bianco come la neve” means white as snow.",
         "ex": "La neve è bellissima stamattina.",
         "tr": "The snow is beautiful this morning."
+      },
+      "next": {
+        "ex": "Stanotte è caduta tanta neve.",
+        "tr": "A lot of snow fell last night."
       }
     }
   },
