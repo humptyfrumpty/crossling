@@ -1,19 +1,16 @@
 * { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
 html, body { overflow-x: clip; }
-body { margin: 0; background: #1b1f5c; color: var(--white); font: 16px/1.4 var(--font-ui); -webkit-tap-highlight-color: transparent; }
+body { margin: 0; background: var(--map); color: var(--sepia); font: 16px/1.4 var(--font-ui); -webkit-tap-highlight-color: transparent; }
 button, select { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
 h1, h2, h3, p { margin: 0; }
-:focus-visible { outline: 3px solid #ffd23d; outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.pile :focus-visible, .share :focus-visible { outline-color: #ffd23d; }
 
-/* Sky */
-.sky { position: fixed; inset: 0; z-index: -1; background:
-  radial-gradient(1.6px 1.6px at 12% 22%, #fff 98%, #0000), radial-gradient(1.2px 1.2px at 34% 62%, #fffc 98%, #0000),
-  radial-gradient(1.2px 1.2px at 76% 44%, #fffc 98%, #0000),
-  radial-gradient(1.6px 1.6px at 91% 78%, #fffd 98%, #0000), radial-gradient(1.2px 1.2px at 46% 34%, #fff9 98%, #0000);
-  background-size: 230px 170px; background-position: 0 40px; background-color: #14185a; }
-.sky::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #14185a00 0%, #2f34a0cc 38%, #6a55cf 66%); }
-.sky svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 50%; }
+/* The map, drawn by tools/make-map.mjs. It fades behind the date and clock so they stay easy to read.
+   lvh keeps it still when a phone's address bar slides away. */
+.map { position: fixed; inset: 0 0 auto; height: 100vh; height: 100lvh; z-index: -1; background: linear-gradient(#f1dfb4eb, #f1dfb4bf 60px, #f1dfb400 96px), url("../assets/map-tall.webp") center / cover; }
+@media (min-aspect-ratio: 1) { .map { background-image: linear-gradient(#f1dfb4eb, #f1dfb4bf 42px, #f1dfb400 72px), url("../assets/map-wide.webp"); } }
 
 /* Layout: phones first, one column with the letters near the thumb. */
 main { position: relative; min-height: 100svh; max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: calc(var(--v) * 1.5);
@@ -23,7 +20,7 @@ main { position: relative; min-height: 100svh; max-width: 480px; margin: 0 auto;
 
 .top { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
 #days { appearance: none; border: 0; background: none; height: 44px; padding: 0 22px 0 2px; margin-right: auto; font-weight: 700; text-overflow: ellipsis;
-  background: no-repeat right 2px center/12px 8px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  background: no-repeat right 2px center/12px 8px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%233b2410' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 #days option { color: var(--ink); background: var(--white); }
 .clock { font-variant-numeric: tabular-nums; }
 
@@ -38,13 +35,20 @@ main { position: relative; min-height: 100svh; max-width: 480px; margin: 0 auto;
 
 /* Today's word */
 .hero { position: relative; display: flex; justify-content: center; }
-.today { position: relative; transform: rotate(-3deg); background: var(--violet); border: 3px solid var(--ink); border-radius: 999px; box-shadow: var(--edge); text-align: center; padding: calc(var(--v) * .9) calc(var(--v) * 4) calc(var(--v) * 1.2); margin: calc(var(--v) * 1.6) 0 calc(var(--v) * 1.4); max-width: calc(100% - 40px); }
-.today span { display: block; font: 700 15px/1.2 var(--font-ui); }
-.today b { display: block; font: 400 calc(var(--v) * 7.6)/1 var(--font-word); text-shadow: 3px 4px 0 var(--ink); }
-.today.long b { font-size: calc(var(--v) * 5.4); }
-/* The moon rises behind the word, and sits behind everything else too. */
-.moon { position: absolute; z-index: -1; left: 50%; bottom: calc(var(--v) * 1.2); translate: -50%; width: calc(var(--v) * 18); aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 calc(var(--v) * 2.6) #fff4c91a;
-  background: radial-gradient(circle at 34% 36%, #f3d27c 0 8%, #0000 8.6%), radial-gradient(circle at 68% 60%, #f3d27c 0 11%, #0000 11.6%), radial-gradient(circle at 45% 76%, #f3d27c 0 5%, #0000 5.6%), var(--moon); }
+/* A ribbon: the band holds the word, and a folded tail sticks out 30px each side. */
+.today { position: relative; isolation: isolate; color: var(--white); text-align: center; margin: calc(var(--v) * 1.6) 0 calc(var(--v) * 1.9); max-width: calc(100% - 70px); }
+.band { display: block; background: linear-gradient(#ffd98a 0 0) 0 4px / 100% 2px no-repeat, linear-gradient(#ffd98a 0 0) 0 calc(100% - 4px) / 100% 2px no-repeat, var(--teal); border: 3px solid var(--sepia); box-shadow: 0 0 0 4px var(--paper), 0 6px 0 4px #2b1a0c61; padding: calc(var(--v) * 1.1) calc(var(--v) * 4) calc(var(--v) * 1.5); }
+.band span { display: block; font: 700 15px/1.2 var(--font-ui); }
+.band b { display: block; font: 400 calc(var(--v) * 7.6)/1 var(--font-word); text-shadow: 3px 4px 0 #0c363c; }
+.long .band b { font-size: calc(var(--v) * 5.4); }
+.tail { position: absolute; z-index: -1; left: -30px; top: 20%; width: 46px; height: 86%; overflow: visible; stroke: var(--sepia); stroke-width: 3; stroke-linejoin: round; }
+.tail.right { left: auto; right: -30px; transform: scaleX(-1); }
+.tail path { vector-effect: non-scaling-stroke; }
+.tail .edge { stroke: var(--paper); stroke-width: 11; }
+.tail .cloth { fill: #144e55; }
+.tail .fold { fill: #0a2c30; }
+/* The compass peeks out behind the word, and sits behind everything else too. */
+.compass { position: absolute; z-index: -1; left: 50%; bottom: calc(var(--v) * 2.4); translate: -50%; width: calc(var(--v) * 16.5); aspect-ratio: 1; background: url("../assets/compass.svg") center / contain no-repeat; }
 
 /* Stage: solved words as slim rows, then the box for the current language. */
 .stage { display: flex; flex-direction: column; gap: calc(var(--v) * .9); }
@@ -85,7 +89,7 @@ main { position: relative; min-height: 100svh; max-width: 480px; margin: 0 auto;
 .tools { display: flex; gap: 10px; }
 .tools .btn { flex: 1 1 auto; padding: 0 12px; }
 
-.msg { position: absolute; left: 0; right: 0; bottom: calc(100% + 6px); z-index: 2; width: fit-content; margin: 0 auto; padding: 9px 16px; background: var(--ink); border: 2px solid #ffffff59; border-radius: 16px; font-weight: 600; text-align: center; text-wrap: balance; pointer-events: none; }
+.msg { position: absolute; left: 0; right: 0; bottom: calc(100% + 6px); z-index: 2; width: fit-content; margin: 0 auto; padding: 9px 16px; background: var(--ink); border: 2px solid #ffffff59; border-radius: 16px; color: var(--white); font-weight: 600; text-align: center; text-wrap: balance; pointer-events: none; }
 .msg:empty { display: none; }
 
 /* Motion: a placed letter lands, a solved word floods with colour, the next box slides in, a wrong word shakes once. */
@@ -104,7 +108,7 @@ main { position: relative; min-height: 100svh; max-width: 480px; margin: 0 auto;
 
 /* Passport stamp */
 .passport { display: block; width: min(100%, calc(var(--v) * 27)); margin: 0 auto; rotate: -8deg; }
-.stage .passport { margin-top: calc(var(--v) * 1.5); color: var(--moon); }
+.stage .passport { margin-top: calc(var(--v) * 1.5); color: var(--violet); background: radial-gradient(closest-side, #f6e7c2e6 96%, #f6e7c200); }
 
 /* Sheets: how to play, and what you learned */
 dialog { border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 860px; max-height: 94svh; overflow: auto; overscroll-behavior: contain; background: var(--paper); color: var(--ink); color-scheme: light; border-radius: 26px 26px 0 0; }
@@ -131,12 +135,15 @@ dialog[open] { animation: arrive .3s ease-out; }
 .lc .ex { font-weight: 700; margin-top: 4px; }
 .roots b { display: block; }
 
-/* Short phones: the word sits on one line, which leaves more height for the letters. */
+/* Short phones: a smaller ribbon leaves more height for the letters. */
 @media (max-width: 599px) and (max-height: 700px) {
   main { gap: calc(var(--v) * 1.1); padding-top: calc(var(--v) + env(safe-area-inset-top)); padding-bottom: calc(var(--v) * 1.5 + env(safe-area-inset-bottom)); }
-  .today { display: flex; align-items: center; gap: 12px; padding: var(--v) 24px calc(var(--v) * 1.2); margin-block: 5px; }
-  .today b { font-size: calc(var(--v) * 5); }
-  .moon { width: calc(var(--v) * 12); }
+  .today { margin-block: 6px 8px; }
+  .band { padding: 5px 24px 7px; }
+  .band span { font-size: 12px; }
+  .band b { font-size: calc(var(--v) * 5); }
+  .long .band b { font-size: calc(var(--v) * 4.2); }
+  .compass { width: calc(var(--v) * 11); }
   .stage { gap: calc(var(--v) * .6); }
   .mini { min-height: calc(var(--v) * 4.8); border-width: 2.5px; border-radius: 13px; }
   .box > div { border-width: 9px; padding-block: calc(var(--v) * .8) var(--v); gap: var(--v); }
@@ -167,8 +174,9 @@ dialog[open] { animation: arrive .3s ease-out; }
   .hero { grid-area: hero; }
   .stage { grid-area: stage; gap: calc(var(--v) * 1.4); }
   .dock { grid-area: dock; margin: 5px 0 0; align-self: start; gap: calc(var(--v) * 2.6); }
-  .today b { font-size: calc(var(--v) * 10); }
-  .moon { width: calc(var(--v) * 22); }
+  .band b { font-size: calc(var(--v) * 10); }
+  .long .band b { font-size: calc(var(--v) * 8); }
+  .compass { width: calc(var(--v) * 22); }
   .mini { min-height: calc(var(--v) * 6.2); padding: 0 14px 0 20px; }
   .mini .word { width: calc(var(--n) * (var(--v) * 4 + 3px)); }
   .box > div { padding: calc(var(--v) * 1.8) 24px calc(var(--v) * 2.2); }
@@ -187,9 +195,13 @@ dialog[open] { animation: arrive .3s ease-out; }
   .hero { grid-area: hero; margin: 0; }
   .stage { grid-area: stage; }
   .dock { grid-area: dock; margin: 0; gap: calc(var(--v) * 1.4); }
-  .today { display: flex; align-items: center; gap: 12px; padding: 5px 24px 6px; margin: 6px 0; }
-  .today b { font-size: calc(var(--v) * 5); }
-  .moon { width: calc(var(--v) * 12); }
+  .today { margin: 6px 0 8px; }
+  .band { display: flex; align-items: center; gap: 12px; padding: 5px 22px 6px; }
+  .band b { font-size: calc(var(--v) * 5); }
+  .long .band { display: block; padding-block: 5px 7px; }
+  .long .band span { font-size: 12px; }
+  .long .band b { font-size: calc(var(--v) * 4.2); }
+  .compass { width: calc(var(--v) * 11); }
   .hint { display: none; }
   .box { margin: 5px 5px 6px; }
   .box > div { border-width: 9px; padding: var(--v) 12px; gap: var(--v); }

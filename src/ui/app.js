@@ -45,7 +45,7 @@ async function show(date) {
   persist();
   renderDays();
   $('word').textContent = p.keystone;
-  $('word').parentElement.classList.toggle('long', p.keystone.length > 7);
+  $('word').closest('.today').classList.toggle('long', p.keystone.length > 7);
   if (!st.done && st.t > 0) startClock();
   render();
   track('puzzle_started', { date: p.date, region });
