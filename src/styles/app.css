@@ -5,6 +5,7 @@ body { margin: 0; background: var(--map); color: var(--sepia); font: 16px/1.4 va
 button, select { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
 h1, h2, h3, p { margin: 0; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+#sheet-title:focus { outline: none; }
 .pile :focus-visible { outline-color: #ffd23d; }
 
 /* The map, drawn by tools/make-map.mjs. It fades behind the date and clock so they stay easy to read.

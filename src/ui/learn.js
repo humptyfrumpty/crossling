@@ -17,7 +17,7 @@ export function openLearn(p, st, closed) {
   const langs = order(p).filter(canHear);
   const el = openSheet(`<div class="sheet">
     <div class="finish">${passportHTML(p, langs, 'thud')}
-      <div><h2 id="sheet-title">You solved it!</h2><p class="sub">${esc(resultLine(st))}</p></div>
+      <div><h2 id="sheet-title" tabindex="-1">You solved it!</h2><p class="sub">${esc(resultLine(st))}</p></div>
       <button class="btn main" id="copy">Share my result</button><pre id="sharetxt" hidden></pre></div>
     <h2>What you learned</h2>
     <div class="cards" tabindex="0" role="group" aria-label="The four words">${langs.map((l) => cardHTML(p, l)).join('')}</div>
@@ -25,7 +25,6 @@ export function openLearn(p, st, closed) {
     <button class="btn" data-close>Close</button></div>`, closed);
   const pre = el.querySelector('#sharetxt'), copy = el.querySelector('#copy');
   pre.textContent = shareText(p, st);
-  copy.focus({ preventScroll: true });
   copy.onclick = async () => {
     try {
       await navigator.clipboard.writeText(pre.textContent);
