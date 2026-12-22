@@ -6,5 +6,8 @@
   "workers_dev": true,
   // Runs before every deploy, so the dashboard needs no build command of its own.
   "build": { "command": "npm run build" },
-  "assets": { "directory": "./dist" }
+  "assets": { "directory": "./dist" },
+  // Pull requests get their own preview address. Cloudflare needs this block even when empty.
+  "preview_urls": true,
+  "previews": {}
 }
