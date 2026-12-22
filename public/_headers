@@ -1,4 +1,4 @@
-# Cloudflare Pages response headers (https://developers.cloudflare.com/pages/configuration/headers/)
+# Cloudflare response headers (https://developers.cloudflare.com/workers/static-assets/headers/)
 # Built files carry a content hash in their names, so browsers can keep them for a year.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
