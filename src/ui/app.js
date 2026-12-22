@@ -8,7 +8,7 @@ import { playSfx, setSfx, setupSfx, hushSfx } from '../services/sfx.js';
 import { openLearn } from './learn.js';
 import { openHow } from './how.js';
 import { closeSheet, isSheetOpen } from './sheet.js';
-import { stampFace, esc, langVars, passportHTML, speaker } from './html.js';
+import { stampFace, esc, langVars, passportHTML, setHear } from './html.js';
 
 const $ = (id) => document.getElementById(id);
 const DAYS_SHOWN = 3;
@@ -23,6 +23,7 @@ const MODE = { given: ['en'] };
 let store, region, dates, p, tiles, st, timer = null;
 let flood = null; // { lang, id }: a word just solved, still in its box
 let msgTimer = null;
+let slowNext = null; // the language whose word plays slower on the next tap; every new word starts at normal speed
 
 export async function startApp(opts) {
   ({ region, dates } = opts);
@@ -38,7 +39,7 @@ const key = () => `${p.date}:${region}`;
 const persist = () => { store[key()] = st; store.last = p.date; storage.save(store); };
 
 async function show(date) {
-  stopClock(); endFlood(); say('');
+  stopClock(); endFlood(); say(''); slowNext = null;
   p = await loadPuzzle(date, region);
   tiles = G.buildTiles(p);
   st = G.isValidState(p, store[key()], MODE) ? store[key()] : G.newState(p, undefined, MODE);
@@ -86,7 +87,7 @@ function openWordHTML(l, landed) {
 const miniHTML = (l, isNew) => `<div class="mini${isNew ? ' new' : ''}" style="${langVars(l)}"><span>${LANGS[l].name}</span>${solvedWordHTML(l)}</div>`;
 
 const boxHTML = (l, { solved, isNew, landed }) => `<section class="box${isNew ? ' new' : ''}${solved ? ' flood' : ''}" style="${langVars(l)}" aria-label="${LANGS[l].name}, ${st.rows[l].length} letters"><div>
-  <div class="hd"><h2>${LANGS[l].name}</h2><button class="btn" id="hear">${speaker}Hear it</button></div>
+  <div class="hd"><h2>${LANGS[l].name}</h2><button class="btn" id="hear" data-lang="${LANGS[l].name}"></button></div>
   ${solved ? solvedWordHTML(l) : openWordHTML(l, landed)}<p class="clue">${esc(G.clueFor(p, l))}</p></div></section>`;
 
 // fresh: the word that just shrank, if any; arrive: animate the box in; landed: the tile just placed.
@@ -94,6 +95,7 @@ function render({ fresh = null, arrive = false, landed = null } = {}) {
   const given = st.given || [], cur = flood?.lang ?? (st.done ? null : st.act);
   $('stage').innerHTML = st.solved.filter((l) => !given.includes(l) && l !== cur).map((l) => miniHTML(l, l === fresh)).join('')
     + (cur ? boxHTML(cur, { solved: !!flood, isNew: arrive, landed }) : passportHTML(p, G.order(p).filter(G.canHear), fresh ? 'thud' : ''));
+  if (cur) setHear($('hear'), slowNext === cur);
   renderPile();
   $('learnBtn').hidden = !st.done;
   for (const id of ['shuffle', 'clear', 'skip']) $(id).hidden = st.done;
@@ -187,7 +189,10 @@ function bindEvents() {
       const l = flood?.lang ?? st.act, r = G.hear(st, l);
       if (!r) return;
       hushSfx();
-      sayWord(p.entries[l], l);
+      const slow = slowNext === l;
+      sayWord(p.entries[l], l, { slow });
+      slowNext = slow ? null : l;
+      setHear($('hear'), !slow);
       if (r.counted) { track('hint_used', { lang: l, step: 'hear' }); persist(); }
       return;
     }

@@ -12,6 +12,13 @@ export const langVars = (l) => {
 
 export const speaker = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.3 6.6a7.8 7.8 0 0 1 0 10.8"/></svg>';
 
+// A Hear it button plays the word at normal speed, then slower, and so on. It names the speed that comes next.
+export function setHear(button, slow) {
+  button.innerHTML = speaker + (slow ? 'Slower' : 'Hear it');
+  button.dataset.slow = slow ? '1' : '';
+  button.setAttribute('aria-label', `Hear ${button.dataset.lang}${slow ? ' slower' : ''}`);
+}
+
 // A letter on a postage stamp. The edge is one drawn shape, six scallops across and seven down,
 // because small repeated CSS masks come out ragged in Safari on an iPhone.
 const EDGE = 'M6 6' + 'a7.6 7.6 0 0 1 14.667 0'.repeat(6) + 'a7.6 7.6 0 0 1 0 14.571'.repeat(7)

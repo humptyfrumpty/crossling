@@ -78,7 +78,7 @@ One language is on screen at a time. A solved word shrinks to a slim row and the
 
 A full word checks itself. If it's wrong, letters in the right spot stay and the rest go back to the pile.
 
-Hear it is the only hint: tapping Hear it plays the current word. Written pronunciation appears only on the "you learned" card, never during the puzzle. Hearing counts as a hint once per language, before it is solved, and keeps the language's colour in the share. English is the word shown at the top, so it has no row and nothing to hear.
+Hear it is the only hint: tapping Hear it plays the current word at normal speed, the next tap plays it slower, and so on. Each new word starts at normal speed. Written pronunciation appears only on the "you learned" card, never during the puzzle. Hearing counts as a hint once per language, before it is solved, and keeps the language's colour in the share. English is the word shown at the top, so it has no row and nothing to hear.
 
 `soundNote` marks the one word per puzzle that doesn't sound like it's spelled (eau: "oh"); the note shows on the learn card. `audio` points to a recorded native-speaker file under `public/`; without one the device's own voice reads the word.
 

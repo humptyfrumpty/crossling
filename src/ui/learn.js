@@ -3,12 +3,12 @@ import { order, canHear, shareText, fmtTime } from '../game/engine.js';
 import { track } from '../services/analytics.js';
 import { sayWord, canPlay } from '../services/audio.js';
 import { hushSfx } from '../services/sfx.js';
-import { esc, langVars, passportHTML, speaker } from './html.js';
+import { esc, langVars, passportHTML, setHear } from './html.js';
 import { openSheet } from './sheet.js';
 
 function cardHTML(p, l) {
   const e = p.entries[l], w = e.learn;
-  return `<section class="lc" style="${langVars(l)}"><div class="hd">${LANGS[l].name}${canPlay(e) ? `<button class="btn" data-say="${l}" aria-label="Hear ${LANGS[l].name}">${speaker}Hear it</button>` : ''}</div>
+  return `<section class="lc" style="${langVars(l)}"><div class="hd">${LANGS[l].name}${canPlay(e) ? `<button class="btn" data-say="${l}" data-lang="${LANGS[l].name}"></button>` : ''}</div>
     <h3 lang="${l}">${esc(e.display)}</h3><p class="art">${esc(w.art)}</p><p class="say">${esc(w.say)} <span>/${esc(w.ipa)}/</span></p>
     ${e.soundNote ? `<p><b>${esc(e.soundNote)}</b></p>` : ''}<p>${esc(w.tip)}</p><p class="ex" lang="${l}">${esc(w.ex)}</p><p>${esc(w.tr)}</p></section>`;
 }
@@ -37,7 +37,13 @@ export function openLearn(p, st, closed) {
     }
   };
   for (const b of el.querySelectorAll('[data-say]')) {
-    b.onclick = () => { hushSfx(); if (sayWord(p.entries[b.dataset.say], b.dataset.say, { withExample: true })) track('audio_played', { lang: b.dataset.say }); };
+    setHear(b, false);
+    b.onclick = () => {
+      const l = b.dataset.say, slow = !!b.dataset.slow;
+      hushSfx();
+      if (sayWord(p.entries[l], l, { withExample: true, slow })) track('audio_played', { lang: l, slow });
+      setHear(b, !slow);
+    };
   }
   track('learn_card_opened', { date: p.date });
 }
