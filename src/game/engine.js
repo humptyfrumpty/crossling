@@ -1,6 +1,7 @@
 // Pure game rules for the mixup. No DOM here, so rules can change without touching the look.
 import { LANGS, REGIONS, langsOf } from './languages.js';
-import { NAME } from './name.js';
+import { dateLabel } from './days.js';
+import { NAME, LINK } from './name.js';
 
 export const PILE_MIN = 18;
 export const PILE_MAX = 30;
@@ -191,15 +192,21 @@ export function solveAll(p, st, tiles) {
 
 export const fmtTime = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
 
-// Spoiler-free share: squares in the order each language was solved.
-// Hearing a word counts as a hint but keeps the colour.
-export function shareText(p, st) {
-  const solvedByPlayer = st.solved.filter((l) => !(st.given || []).includes(l));
-  const squares = solvedByPlayer.map((l) => LANGS[l].square).join('');
+const solvedByPlayer = (st) => st.solved.filter((l) => !(st.given || []).includes(l));
+
+// How it went, in one line: the first language solved, the time and the hints.
+export function resultLine(st) {
+  const first = LANGS[solvedByPlayer(st)[0]]?.name ?? '';
   const n = hintCount(st);
   const hints = n ? `${n} hint${n > 1 ? 's' : ''}` : 'no hints';
-  const first = solvedByPlayer[0] ? LANGS[solvedByPlayer[0]].name : '';
-  return `${NAME} #${p.number} · ${REGIONS[p.region].name}\n${squares}\nCracked ${first} first · ${fmtTime(st.t)} · ${hints}`;
+  return `Cracked ${first} first · ${fmtTime(st.t)} · ${hints}`;
+}
+
+// Spoiler-free share: squares in the order each language was solved, then the link to play.
+// Hearing a word counts as a hint but keeps the colour.
+export function shareText(p, st) {
+  const squares = solvedByPlayer(st).map((l) => LANGS[l].square).join('');
+  return `${NAME} · ${dateLabel(p.date)} · ${REGIONS[p.region].name}\n${squares}\n${resultLine(st)}\n${LINK}`;
 }
 
 export function clueFor(p, l) {

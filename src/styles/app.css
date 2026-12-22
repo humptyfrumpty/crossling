@@ -5,7 +5,7 @@ body { margin: 0; background: var(--map); color: var(--sepia); font: 16px/1.4 va
 button, select { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
 h1, h2, h3, p { margin: 0; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-.pile :focus-visible, .share :focus-visible { outline-color: #ffd23d; }
+.pile :focus-visible { outline-color: #ffd23d; }
 
 /* The map, drawn by tools/make-map.mjs. It fades behind the date and clock so they stay easy to read.
    lvh keeps it still when a phone's address bar slides away. */
@@ -125,8 +125,8 @@ dialog[open] { animation: arrive .3s ease-out; }
 .testing p { width: 100%; font-weight: 700; }
 .finish { display: grid; gap: 16px; justify-items: center; text-align: center; }
 .finish .passport { color: var(--violet); width: min(66vw, 240px); }
-.share { width: 100%; max-width: 420px; display: grid; gap: 12px; background: var(--ink); color: #fff; border-radius: 20px; padding: 16px; }
-.share pre { margin: 0; font: 600 16px/1.4 var(--font-ui); white-space: pre-wrap; user-select: text; }
+.finish #copy { width: 100%; max-width: 320px; margin-bottom: 8px; }
+.finish pre { margin: 0; max-width: 100%; font: 600 16px/1.4 var(--font-ui); white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
 .cards { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 2px 20px 8px; scroll-padding: 20px; }
 .lc { flex: 0 0 min(84%, 330px); scroll-snap-align: start; border: 3px solid var(--ink); border-top: 12px solid var(--c); border-radius: 18px; background: #fff; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; }
 .lc .hd { align-items: center; font-weight: 700; color: var(--title); }
