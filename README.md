@@ -1,9 +1,11 @@
-# Crossling
+# Wordport
+
+Formerly Crossling. The repository and the saved-progress key keep the old name. The name players see is set once, in `src/game/name.js`.
 
 A daily multilingual word mixup: one keystone word, five languages, one shared pile of letters. Today's English word is shown at the top, and players spell its Spanish, French, German and Italian versions, one language at a time.
 
-- Creative direction: the Crossling creative direction brief
-- Build plan: the Crossling production roadmap
+- Creative direction: the creative direction brief
+- Build plan: the production roadmap
 
 ## Run it
 
@@ -13,7 +15,7 @@ npm run dev        # local dev server
 npm test           # game-rule and validator tests
 npm run validate   # check every puzzle file
 npm run build      # validates puzzles, then builds the site into dist/
-npm run build:playtest  # same, plus "Solve puzzle" and "Start this puzzle over" buttons in How to play, for testers
+npm run build:playtest  # same, plus "Solve puzzle" and "Start this puzzle over" buttons for testers
 ```
 
 ## Layout
@@ -24,6 +26,7 @@ src/
   game/                 rules only, no DOM: pile, rows, checking, reveal, share text
     languages.js        languages (colours, speech locale) and regions
     engine.js
+    name.js             the game's name
   ui/                   app (boxes, pile), how to play, learn card, the pop-up sheet
   services/             one file per outside concern: puzzles, storage, analytics
   styles/               tokens.css (colours, fonts), app.css
@@ -33,6 +36,14 @@ public/puzzles/
 tools/validate-puzzle.js
 test/
 ```
+
+## Testing buttons
+
+A playtest build hides its testing buttons from everyone who opens the shared link. Add `#testing` to the end of the address, then tap "?" to find "Solve puzzle" and "Start this puzzle over".
+
+## Sound effects
+
+`src/services/sfx.js` makes every effect in code, so there are no audio files to license. The music-note button turns them off, and the choice is saved. Effects stay silent while a word is being spoken, and pressing Hear it cuts off any effect still playing.
 
 ## Fitting every screen
 

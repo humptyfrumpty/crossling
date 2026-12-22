@@ -3,7 +3,8 @@ import * as G from '../game/engine.js';
 import { loadPuzzle, pickToday, localDate } from '../services/puzzles.js';
 import * as storage from '../services/storage.js';
 import { track } from '../services/analytics.js';
-import { sayWord } from '../services/audio.js';
+import { sayWord, isSpeaking } from '../services/audio.js';
+import { playSfx, setSfx, setupSfx, hushSfx } from '../services/sfx.js';
 import { openLearn } from './learn.js';
 import { openHow } from './how.js';
 import { closeSheet, isSheetOpen } from './sheet.js';
@@ -13,8 +14,9 @@ const $ = (id) => document.getElementById(id);
 const DAYS_SHOWN = 3;
 const FLOOD_MS = 850; // how long a solved word shows in its box before it shrinks
 const MSG_MS = 3500;
-// Playtest builds only (npm run build:playtest): buttons to solve a puzzle at once and to replay it.
-const PLAYTEST = import.meta.env.VITE_PLAYTEST === '1';
+// Playtest builds only (npm run build:playtest), and only when the address ends in #testing:
+// buttons under "?" to solve a puzzle at once and to replay it.
+const testing = () => import.meta.env.VITE_PLAYTEST === '1' && location.hash === '#testing';
 // Today's English word is shown from the start; players solve the other languages.
 const MODE = { given: ['en'] };
 
@@ -25,6 +27,8 @@ let msgTimer = null;
 export async function startApp(opts) {
   ({ region, dates } = opts);
   store = storage.load();
+  setupSfx({ enabled: store.sound !== false, isSpeaking });
+  renderSound();
   bindEvents();
   await show(store.last && dates.includes(store.last) ? store.last : pickToday(dates));
   if (!store.seenHow) help();
@@ -53,12 +57,14 @@ function say(text) {
   if (text) msgTimer = setTimeout(() => { $('msg').textContent = ''; }, MSG_MS);
 }
 
+function renderSound() { $('sound').setAttribute('aria-pressed', store.sound !== false); }
+
 function renderDays() {
   const today = localDate();
   const shown = dates.filter((d) => d <= today || d === pickToday(dates)).slice(-DAYS_SHOWN);
   $('days').innerHTML = shown.map((d) => {
     const done = store[`${d}:${region}`]?.done;
-    const label = new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    const label = new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
     return `<option value="${d}"${d === p.date ? ' selected' : ''}>${label}${done ? ' ✓' : ''}</option>`;
   }).join('');
 }
@@ -131,6 +137,7 @@ function after(result, landed) {
   if (!result) return;
   say('');
   if (result.type === 'solved') {
+    playSfx(result.done ? 'finished' : 'correct');
     track('row_solved', { lang: result.lang, position: st.solved.length });
     if (result.done) {
       stopClock();
@@ -140,6 +147,7 @@ function after(result, landed) {
     return;
   }
   if (result.type === 'wrong') {
+    playSfx('incorrect');
     persist(); render();
     say(!result.kept.length ? 'Not quite. The letters went back to the pile.'
       : `Not quite. ${result.kept.length === 1 ? 'The letter in the right spot stayed.' : 'Letters in the right spot stayed.'}`);
@@ -147,11 +155,13 @@ function after(result, landed) {
     return;
   }
   if (result.type === 'skipped') {
+    playSfx('skip');
     track('row_skipped', { lang: result.lang });
     persist(); render({ arrive: true });
     say(`${LANGS[result.lang].name} will be back at the end.`);
     return;
   }
+  playSfx('tile', st.rows[st.act].filter((t) => t !== null).length - 1);
   persist(); render({ landed });
 }
 
@@ -162,9 +172,10 @@ function act(fn, landed) {
 }
 
 function help() {
-  const extra = PLAYTEST ? `<div class="testing"><p>For testing</p>${st.done ? '' : '<button class="btn" id="solveAll">Solve puzzle</button>'}<button class="btn" id="restart">Start this puzzle over</button></div>` : '';
+  const tools = testing();
+  const extra = tools ? `<div class="testing"><p>For testing</p>${st.done ? '' : '<button class="btn" id="solveAll">Solve puzzle</button>'}<button class="btn" id="restart">Start this puzzle over</button></div>` : '';
   const el = openHow({ extra, closed: () => { store.seenHow = true; storage.save(store); } });
-  if (!PLAYTEST) return;
+  if (!tools) return;
   const solve = el.querySelector('#solveAll');
   if (solve) solve.onclick = () => { closeSheet(); act(() => G.solveAll(p, st, tiles)); };
   el.querySelector('#restart').onclick = () => { closeSheet(); stopClock(); delete store[key()]; storage.save(store); show(p.date); };
@@ -175,12 +186,13 @@ function bindEvents() {
     if (ev.target.closest('#hear')) {
       const l = flood?.lang ?? st.act, r = G.hear(st, l);
       if (!r) return;
+      hushSfx();
       sayWord(p.entries[l], l);
       if (r.counted) { track('hint_used', { lang: l, step: 'hear' }); persist(); }
       return;
     }
     const b = ev.target.closest('[data-j]');
-    if (b && !flood && G.unplace(st, st.act, +b.dataset.j)) { say(''); persist(); render(); }
+    if (b && !flood && G.unplace(st, st.act, +b.dataset.j)) { playSfx('tile'); say(''); persist(); render(); }
   });
   $('pile').addEventListener('click', (ev) => {
     const b = ev.target.closest('[data-t]'); if (!b) return;
@@ -191,8 +203,13 @@ function bindEvents() {
   });
   $('days').addEventListener('change', () => { if (st) persist(); show($('days').value); });
   $('how').onclick = help;
-  $('shuffle').onclick = () => { G.shuffle(st.order); persist(); renderPile(); };
-  $('clear').onclick = () => { if (!flood && G.clearRow(st, st.act)) { say(''); persist(); render(); } };
+  $('sound').onclick = () => {
+    store.sound = store.sound === false;
+    storage.save(store); setSfx(store.sound); renderSound();
+    playSfx('tile', 2); // heard only when sound was just switched on
+  };
+  $('shuffle').onclick = () => { playSfx('shuffle'); G.shuffle(st.order); persist(); renderPile(); };
+  $('clear').onclick = () => { if (!flood && G.clearRow(st, st.act)) { playSfx('clear'); say(''); persist(); render(); } };
   $('skip').onclick = () => act(() => G.skip(p, st, tiles));
   $('learnBtn').onclick = () => openLearn(p, st);
   document.addEventListener('keydown', (ev) => {
@@ -201,7 +218,7 @@ function bindEvents() {
       act(() => G.typeKey(p, st, tiles, ev.key.toUpperCase()));
       ev.preventDefault();
     } else if (ev.key === 'Backspace') {
-      if (!flood && G.clearRow(st, st.act, { last: true })) { say(''); persist(); render(); }
+      if (!flood && G.clearRow(st, st.act, { last: true })) { playSfx('tile'); say(''); persist(); render(); }
       ev.preventDefault();
     }
   });

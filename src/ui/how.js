@@ -1,8 +1,9 @@
+import { NAME } from '../game/name.js';
 import { openSheet } from './sheet.js';
 
-// extra: buttons shown only in playtest builds.
+// extra: the testing buttons, when they are switched on.
 export function openHow({ extra = '', closed } = {}) {
-  return openSheet(`<div class="sheet"><h2 id="sheet-title">How to play</h2>
+  return openSheet(`<div class="sheet"><h2 id="sheet-title">How to play ${NAME}</h2>
   <ul class="steps">
     <li><b>Spell today’s word in four languages.</b> They come one at a time.</li>
     <li><b>Tap letters to fill the box.</b> Tap a letter in the box to send it back.</li>
