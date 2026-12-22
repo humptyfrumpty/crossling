@@ -1,14 +1,16 @@
-/* Design tokens: a night sky, paper boxes with airmail borders, postage-stamp letters.
+/* Design tokens: a vintage map, paper boxes with airmail borders, postage-stamp letters.
    Language colours live in src/game/languages.js. */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   --ink: #14133d;
   --paper: #fffaf0;
   --white: #fff;
   --soft: #4a4c7c;      /* quieter text on paper */
   --violet: #7c3aed;
+  --teal: #1f7781;       /* the ribbon under today's word */
   --coral: #ff7a59;
-  --moon: #ffe9a8;
+  --map: #e6cf9f;       /* the paper map, before its picture loads */
+  --sepia: #3b2410;     /* text straight on the map */
   --tray: #0f1240;
   --edge: 0 0 0 5px #fff, 0 8px 0 5px #0a0c3899; /* die-cut sticker edge */
 

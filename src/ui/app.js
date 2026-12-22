@@ -8,7 +8,7 @@ import { playSfx, setSfx, setupSfx, hushSfx } from '../services/sfx.js';
 import { openLearn } from './learn.js';
 import { openHow } from './how.js';
 import { closeSheet, isSheetOpen } from './sheet.js';
-import { esc, langVars, passportHTML, speaker } from './html.js';
+import { stampFace, esc, langVars, passportHTML, speaker } from './html.js';
 
 const $ = (id) => document.getElementById(id);
 const DAYS_SHOWN = 3;
@@ -45,7 +45,7 @@ async function show(date) {
   persist();
   renderDays();
   $('word').textContent = p.keystone;
-  $('word').parentElement.classList.toggle('long', p.keystone.length > 7);
+  $('word').closest('.today').classList.toggle('long', p.keystone.length > 7);
   if (!st.done && st.t > 0) startClock();
   render();
   track('puzzle_started', { date: p.date, region });
@@ -73,14 +73,14 @@ function renderDays() {
 function solvedWordHTML(l) {
   const chars = [...p.entries[l].display.toUpperCase()];
   return `<span class="word${chars.length > 6 ? ' many' : ''}" style="--n:${chars.length}" lang="${l}" aria-label="${esc(p.entries[l].display)}">`
-    + chars.map((ch, i) => `<span class="stamp lang" style="--i:${i}" aria-hidden="true"><i>${esc(ch)}</i></span>`).join('') + '</span>';
+    + chars.map((ch, i) => `<span class="stamp lang" style="--i:${i}" aria-hidden="true">${stampFace(ch)}</span>`).join('') + '</span>';
 }
 
 function openWordHTML(l, landed) {
   const row = st.rows[l], next = G.nextSlot(st, l);
   return `<span class="word${row.length > 6 ? ' many' : ''}" style="--n:${row.length}">` + row.map((t, j) => (t === null
     ? `<span class="slot${j === next ? ' next' : ''}"></span>`
-    : `<button class="stamp placed${t === landed ? ' land' : ''}" data-j="${j}" aria-label="${tiles[t]}, letter ${j + 1}. Send back."><i>${tiles[t]}</i></button>`)).join('') + '</span>';
+    : `<button class="stamp placed${t === landed ? ' land' : ''}" data-j="${j}" aria-label="${tiles[t]}, letter ${j + 1}. Send back.">${stampFace(tiles[t])}</button>`)).join('') + '</span>';
 }
 
 const miniHTML = (l, isNew) => `<div class="mini${isNew ? ' new' : ''}" style="${langVars(l)}"><span>${LANGS[l].name}</span>${solvedWordHTML(l)}</div>`;
@@ -110,7 +110,7 @@ function renderPile() {
   $('pile').hidden = !n;
   $('pile').style.setProperty('--cols', n > 21 ? 8 : n > 12 ? 7 : n > 10 ? 6 : n > 7 ? 5 : n || 1);
   $('pile').innerHTML = left.map((t, i) => (inOpen.has(t) ? '<span class="gone"></span>'
-    : `<button class="stamp" data-t="${t}" style="--r:${[-3, 2, -1.5, 3, -2, 1.5, -2.5][i % 7]}deg" aria-label="Letter ${tiles[t]}"><i>${tiles[t]}</i></button>`)).join('');
+    : `<button class="stamp" data-t="${t}" style="--r:${[-3, 2, -1.5, 3, -2, 1.5, -2.5][i % 7]}deg" aria-label="Letter ${tiles[t]}">${stampFace(tiles[t])}</button>`)).join('');
 }
 
 function startClock() {

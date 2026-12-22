@@ -45,6 +45,10 @@ A playtest build hides its testing buttons from everyone who opens the shared li
 
 `src/services/sfx.js` makes every effect in code, so there are no audio files to license. The music-note button turns them off, and the choice is saved. Effects stay silent while a word is being spoken, and pressing Hear it cuts off any effect still playing.
 
+## Background art
+
+`tools/make-map.mjs` draws the map and compass in `src/assets`. Its first lines say how to run it. The coastlines are Natural Earth data, which is in the public domain.
+
 ## Fitting every screen
 
 Sizes in `app.css` are multiples of `--v`, a unit tied to the screen's height, so the whole puzzle fits without scrolling. There are layouts for phones, short phones, phones held sideways, tablets and computers. After a layout change, check the first screen (most letters) and the last (three solved words) at 320×568, 390×664, 844×390 and 1280×650.
