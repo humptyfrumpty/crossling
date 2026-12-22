@@ -39,7 +39,7 @@ test/
 
 ## Live site
 
-The live site is hosted free on Cloudflare Workers, as the Worker named `crossling`, connected to this repository. Every merge to `main` rebuilds and publishes it.
+The live site is hosted free on Cloudflare Workers, as the Worker named `wordport`, connected to this repository. Every merge to `main` rebuilds and publishes it.
 
 - Settings: `wrangler.jsonc`. Its `name` must match the Worker's name in Cloudflare.
 - Build command: `npm run build` (the testing buttons are left out of this build)
