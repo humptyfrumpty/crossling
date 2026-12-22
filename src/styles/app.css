@@ -108,8 +108,8 @@ main { position: relative; min-height: 100svh; max-width: 480px; margin: 0 auto;
 @keyframes thud { from { transform: scale(1.5) rotate(-2deg); opacity: 0; } }
 
 /* Passport stamp */
-.passport { display: block; width: min(100%, calc(var(--v) * 27)); margin: 0 auto; rotate: -8deg; }
-.stage .passport { margin-top: calc(var(--v) * 1.5); color: var(--violet); background: radial-gradient(closest-side, #f6e7c2e6 96%, #f6e7c200); }
+.passport { display: block; width: min(100%, calc(var(--v) * 34)); margin: 0 auto; rotate: -7deg; color: var(--stamp); }
+.stage .passport { margin-top: calc(var(--v) * 2.6); background: #f6e7c2e6; clip-path: polygon(7.9% 1.6%, 92.1% 1.6%, 99% 12.4%, 99% 87.6%, 92.1% 98.4%, 7.9% 98.4%, 1% 87.6%, 1% 12.4%); } /* paper only inside the frame */
 
 /* Sheets: how to play, and what you learned */
 dialog { border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 860px; max-height: 94svh; overflow: auto; overscroll-behavior: contain; background: var(--paper); color: var(--ink); color-scheme: light; border-radius: 26px 26px 0 0; }
@@ -124,7 +124,7 @@ dialog[open] { animation: arrive .3s ease-out; }
 .testing { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border-top: 2px dashed #14133d40; padding-top: 16px; }
 .testing p { width: 100%; font-weight: 700; }
 .finish { display: grid; gap: 16px; justify-items: center; text-align: center; }
-.finish .passport { color: var(--violet); width: min(66vw, 240px); }
+.finish .passport { width: min(78vw, 290px); margin-block: 14px 6px; }
 .finish #copy { width: 100%; max-width: 320px; margin-bottom: 8px; }
 .finish pre { margin: 0; max-width: 100%; font: 600 16px/1.4 var(--font-ui); white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
 .cards { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 2px 20px 8px; scroll-padding: 20px; }
@@ -212,7 +212,7 @@ dialog[open] { animation: arrive .3s ease-out; }
   .word { grid-template-columns: repeat(var(--n), minmax(0, calc(var(--v) * 5.6))); }
   .pile { padding-block: calc(var(--v) * 1.2); --most: calc(var(--v) * 6); --gap: 9px; row-gap: var(--v); }
   .btn { height: 44px; }
-  .stage .passport { width: calc(var(--v) * 19); margin-top: 0; }
+  .stage .passport { width: calc(var(--v) * 22); margin-top: calc(var(--v) * 1.2); }
 }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after, dialog[open] { animation: none !important; transition: none !important; } }
