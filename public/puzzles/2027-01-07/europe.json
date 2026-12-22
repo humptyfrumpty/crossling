@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-07",
+  "region": "europe",
+  "number": 20,
+  "keystone": "Sugar",
+  "entries": {
+    "en": {
+      "answer": "SUGAR",
+      "display": "sugar"
+    },
+    "es": {
+      "answer": "AZUCAR",
+      "display": "azúcar",
+      "clue": "Starts with A and has a Z right after it",
+      "learn": {
+        "art": "el azúcar · masculine or feminine",
+        "say": "ah-SOO-kar",
+        "ipa": "aˈsu.kaɾ",
+        "tip": "In Spain the Z sounds like “th”: ah-THOO-kar.",
+        "ex": "Sin azúcar, por favor.",
+        "tr": "No sugar, please."
+      }
+    },
+    "fr": {
+      "answer": "SUCRE",
+      "display": "sucre",
+      "clue": "Ends in -CRE, a bit like “acre”",
+      "learn": {
+        "art": "le sucre · masculine",
+        "say": "sewkr",
+        "ipa": "sykʁ",
+        "tip": "“Un sucre” is one sugar cube.",
+        "ex": "Tu veux du sucre ?",
+        "tr": "Do you want sugar?"
+      }
+    },
+    "de": {
+      "answer": "ZUCKER",
+      "display": "Zucker",
+      "clue": "Starts with Z, ends in -CKER",
+      "learn": {
+        "art": "der Zucker · masculine",
+        "say": "TSOO-ker",
+        "ipa": "ˈtsʊkɐ",
+        "tip": "“Zuckerwatte” is cotton candy.",
+        "ex": "Ich trinke Tee mit Zucker.",
+        "tr": "I drink tea with sugar."
+      }
+    },
+    "it": {
+      "answer": "ZUCCHERO",
+      "display": "zucchero",
+      "clue": "Starts like “zucchini”",
+      "learn": {
+        "art": "lo zucchero · masculine",
+        "say": "TSOO-keh-ro",
+        "ipa": "ˈtsuk.ke.ro",
+        "tip": "CH in Italian is a hard K. Before a Z, “il” becomes “lo”.",
+        "ex": "Quanto zucchero vuoi?",
+        "tr": "How much sugar do you want?"
+      }
+    }
+  },
+  "roots": "All five are one word that travelled with the goods. It began as Sanskrit sharkara, “grit”, passed through Persian, and became Arabic sukkar. Spanish kept a bit of the Arabic “the”, al-, which is where the A in azúcar comes from."
+}

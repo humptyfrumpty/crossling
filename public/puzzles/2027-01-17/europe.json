@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-17",
+  "region": "europe",
+  "number": 30,
+  "keystone": "Sun",
+  "entries": {
+    "en": {
+      "answer": "SUN",
+      "display": "sun"
+    },
+    "es": {
+      "answer": "SOL",
+      "display": "sol",
+      "clue": "A note in the scale: do, re, mi, fa, ___",
+      "learn": {
+        "art": "el sol · masculine",
+        "say": "sohl",
+        "ipa": "sol",
+        "tip": "“Tomar el sol” means to sunbathe.",
+        "ex": "Hoy hace sol.",
+        "tr": "It’s sunny today."
+      }
+    },
+    "fr": {
+      "answer": "SOLEIL",
+      "display": "soleil",
+      "clue": "“Cirque du ___”",
+      "learn": {
+        "art": "le soleil · masculine",
+        "say": "soh-LAY",
+        "ipa": "sɔ.lɛj",
+        "tip": "The ending -EIL sounds like “ay”, with a light Y at the end.",
+        "ex": "Le soleil brille.",
+        "tr": "The sun is shining."
+      }
+    },
+    "de": {
+      "answer": "SONNE",
+      "display": "Sonne",
+      "clue": "Like “son”, with NE added",
+      "learn": {
+        "art": "die Sonne · feminine",
+        "say": "ZON-uh",
+        "ipa": "ˈzɔnə",
+        "tip": "An S before a vowel sounds like Z.",
+        "ex": "Die Sonne scheint.",
+        "tr": "The sun is shining."
+      }
+    },
+    "it": {
+      "answer": "SOLE",
+      "display": "sole",
+      "clue": "The song “’O ___ mio”",
+      "learn": {
+        "art": "il sole · masculine",
+        "say": "SOH-leh",
+        "ipa": "ˈso.le",
+        "tip": "“’O sole mio” is in Neapolitan, not standard Italian.",
+        "ex": "C’è il sole!",
+        "tr": "The sun is out!"
+      }
+    }
+  },
+  "roots": "Sol, soleil and sole come from Latin sol, and Sonne and sun are Germanic. Both lines grew from the same ancient word. The sun is masculine in Spanish, French and Italian, but feminine in German, the reverse of the moon."
+}

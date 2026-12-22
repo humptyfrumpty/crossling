@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-24",
+  "region": "europe",
+  "number": 6,
+  "keystone": "Candle",
+  "entries": {
+    "en": {
+      "answer": "CANDLE",
+      "display": "candle"
+    },
+    "es": {
+      "answer": "VELA",
+      "display": "vela",
+      "clue": "It also means a sail on a boat",
+      "learn": {
+        "art": "la vela · feminine",
+        "say": "BEH-lah",
+        "ipa": "ˈbe.la",
+        "tip": "The V is said like a b.",
+        "ex": "Apaga la vela antes de dormir.",
+        "tr": "Blow out the candle before you go to sleep."
+      }
+    },
+    "fr": {
+      "answer": "BOUGIE",
+      "display": "bougie",
+      "clue": "English slang for fancy, with the same spelling",
+      "learn": {
+        "art": "la bougie · feminine",
+        "say": "boo-ZHEE",
+        "ipa": "bu.ʒi",
+        "tip": "It’s also the everyday word for a spark plug.",
+        "ex": "Souffle les bougies !",
+        "tr": "Blow out the candles!"
+      }
+    },
+    "de": {
+      "answer": "KERZE",
+      "display": "Kerze",
+      "clue": "Starts with K, and the Z sounds like “ts”",
+      "learn": {
+        "art": "die Kerze · feminine",
+        "say": "KAIR-tsuh",
+        "ipa": "ˈkɛʁtsə",
+        "tip": "A final German E is always said, as a soft “uh”.",
+        "ex": "Sie zündet eine Kerze an.",
+        "tr": "She’s lighting a candle."
+      }
+    },
+    "it": {
+      "answer": "CANDELA",
+      "display": "candela",
+      "clue": "Like the English word, but it ends in -ELA",
+      "learn": {
+        "art": "la candela · feminine",
+        "say": "kahn-DEH-lah",
+        "ipa": "kanˈde.la",
+        "tip": "“A lume di candela” means by candlelight.",
+        "ex": "Accendiamo una candela.",
+        "tr": "Let’s light a candle."
+      }
+    }
+  },
+  "roots": "Candela and candle come from Latin candere, “to shine”. Vela comes from velar, “to stay awake”, because candles kept people company at night. Bougie is named after Bougie, now Béjaïa, an Algerian port that shipped wax to Europe. Nobody is quite sure where Kerze began."
+}

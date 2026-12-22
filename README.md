@@ -26,6 +26,7 @@ src/
   game/                 rules only, no DOM: pile, rows, checking, reveal, share text
     languages.js        languages (colours, speech locale) and regions
     engine.js
+    days.js             which day's puzzle is open
     name.js             the game's name
   ui/                   app (boxes, pile), how to play, learn card, the pop-up sheet
   services/             one file per outside concern: puzzles, storage, analytics
@@ -49,7 +50,7 @@ The live site is hosted free on Cloudflare Workers, as the Worker named `wordpor
 
 ## Testing buttons
 
-A playtest build hides its testing buttons from everyone who opens the shared link. Add `#testing` to the end of the address, then tap "?" to find "Solve puzzle" and "Start this puzzle over".
+A playtest build hides its testing buttons from everyone who opens the shared link. Add `#testing` to the end of the address, then tap "?" to find "Solve puzzle" and "Start this puzzle over". The date at the top also becomes a menu of every day, so testers can check puzzles before they open.
 
 ## Sound effects
 
@@ -62,6 +63,12 @@ A playtest build hides its testing buttons from everyone who opens the shared li
 ## Fitting every screen
 
 Sizes in `app.css` are multiples of `--v`, a unit tied to the screen's height, so the whole puzzle fits without scrolling. There are layouts for phones, short phones, phones held sideways, tablets and computers. After a layout change, check the first screen (most letters) and the last (three solved words) at 320×568, 390×664, 844×390 and 1280×650.
+
+## One word a day
+
+Players only ever see today's word. It opens at midnight on their own clock. Later days stay closed, and earlier days close when the next one opens. `src/game/days.js` holds the rule. If the puzzles run out, the last one stays open until more are added.
+
+Puzzle files are public, so someone who goes looking on the site can still read later days.
 
 ## Puzzle files
 

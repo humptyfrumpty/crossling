@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-03",
+  "region": "europe",
+  "number": 16,
+  "keystone": "Day",
+  "entries": {
+    "en": {
+      "answer": "DAY",
+      "display": "day"
+    },
+    "es": {
+      "answer": "DIA",
+      "display": "día",
+      "clue": "“Buenos ___s”, said in the morning",
+      "learn": {
+        "art": "el día · masculine",
+        "say": "DEE-ah",
+        "ipa": "ˈdi.a",
+        "tip": "It ends in A, but it’s masculine: “un buen día”.",
+        "ex": "¡Que tengas un buen día!",
+        "tr": "Have a good day!"
+      }
+    },
+    "fr": {
+      "answer": "JOUR",
+      "display": "jour",
+      "clue": "“Bon___” is hello, with this on the end",
+      "learn": {
+        "art": "le jour · masculine",
+        "say": "zhoor",
+        "ipa": "ʒuʁ",
+        "tip": "“Soup du jour” is simply the soup of the day.",
+        "ex": "Quel jour sommes-nous ?",
+        "tr": "What day is it?"
+      }
+    },
+    "de": {
+      "answer": "TAG",
+      "display": "Tag",
+      "clue": "“Guten ___!” is hello",
+      "learn": {
+        "art": "der Tag · masculine",
+        "say": "tahk",
+        "ipa": "taːk",
+        "tip": "A G at the end sounds like K.",
+        "ex": "Schönen Tag noch!",
+        "tr": "Have a nice day!"
+      }
+    },
+    "it": {
+      "answer": "GIORNO",
+      "display": "giorno",
+      "clue": "“Buon___!” is hello",
+      "learn": {
+        "art": "il giorno · masculine",
+        "say": "JOR-no",
+        "ipa": "ˈdʒor.no",
+        "tip": "The I is silent. It only makes the G soft.",
+        "ex": "Che giorno è oggi?",
+        "tr": "What day is it today?"
+      }
+    }
+  },
+  "roots": "Día comes from Latin dies. Jour and giorno come from diurnus, “of the day”, the source of “journal” and “journey”. Day and Tag are Germanic, and day isn’t related to día at all. They only look alike by chance."
+}

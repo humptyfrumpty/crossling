@@ -1,6 +1,7 @@
 import { LANGS } from '../game/languages.js';
 import * as G from '../game/engine.js';
-import { loadPuzzle, pickToday, localDate } from '../services/puzzles.js';
+import { pickToday } from '../game/days.js';
+import { loadPuzzle } from '../services/puzzles.js';
 import * as storage from '../services/storage.js';
 import { track } from '../services/analytics.js';
 import { sayWord, isSpeaking } from '../services/audio.js';
@@ -11,11 +12,10 @@ import { closeSheet, isSheetOpen } from './sheet.js';
 import { stampFace, esc, langVars, passportHTML, setHear } from './html.js';
 
 const $ = (id) => document.getElementById(id);
-const DAYS_SHOWN = 3;
 const FLOOD_MS = 850; // how long a solved word shows in its box before it shrinks
 const MSG_MS = 3500;
 // Playtest builds only (npm run build:playtest), and only when the address ends in #testing:
-// buttons under "?" to solve a puzzle at once and to replay it.
+// a menu of every day, and buttons under "?" to solve a puzzle at once and to replay it.
 const testing = () => import.meta.env.VITE_PLAYTEST === '1' && location.hash === '#testing';
 // Today's English word is shown from the start; players solve the other languages.
 const MODE = { given: ['en'] };
@@ -31,12 +31,12 @@ export async function startApp(opts) {
   setupSfx({ enabled: store.sound !== false, isSpeaking });
   renderSound();
   bindEvents();
-  await show(store.last && dates.includes(store.last) ? store.last : pickToday(dates));
+  await show(pickToday(dates));
   if (!store.seenHow) help();
 }
 
 const key = () => `${p.date}:${region}`;
-const persist = () => { store[key()] = st; store.last = p.date; storage.save(store); };
+const persist = () => { store[key()] = st; storage.save(store); };
 
 async function show(date) {
   stopClock(); endFlood(); say(''); slowNext = null;
@@ -61,13 +61,12 @@ function say(text) {
 function renderSound() { $('sound').setAttribute('aria-pressed', store.sound !== false); }
 
 function renderDays() {
-  const today = localDate();
-  const shown = dates.filter((d) => d <= today || d === pickToday(dates)).slice(-DAYS_SHOWN);
-  $('days').innerHTML = shown.map((d) => {
-    const done = store[`${d}:${region}`]?.done;
-    const label = new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
-    return `<option value="${d}"${d === p.date ? ' selected' : ''}>${label}${done ? ' ✓' : ''}</option>`;
-  }).join('');
+  const label = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
+    + (store[`${d}:${region}`]?.done ? ' ✓' : '');
+  $('date').textContent = label(p.date);
+  $('date').hidden = testing();
+  $('days').hidden = !testing();
+  if (testing()) $('days').innerHTML = dates.map((d) => `<option value="${d}"${d === p.date ? ' selected' : ''}>${label(d)}</option>`).join('');
 }
 
 // A solved word shows its real spelling (CORAZÓN, CŒUR) in its language's colour.
@@ -183,7 +182,17 @@ function help() {
   el.querySelector('#restart').onclick = () => { closeSheet(); stopClock(); delete store[key()]; storage.save(store); show(p.date); };
 }
 
+// A page left open overnight moves on to the new day's word when the player comes back to it.
+function catchUp() {
+  if (document.hidden || !p || testing()) return;
+  const today = pickToday(dates);
+  if (today === p.date) return;
+  if (isSheetOpen()) closeSheet();
+  show(today);
+}
+
 function bindEvents() {
+  document.addEventListener('visibilitychange', catchUp);
   $('stage').addEventListener('click', (ev) => {
     if (ev.target.closest('#hear')) {
       const l = flood?.lang ?? st.act, r = G.hear(st, l);

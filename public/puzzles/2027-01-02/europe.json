@@ -1,0 +1,66 @@
+{
+  "date": "2027-01-02",
+  "region": "europe",
+  "number": 15,
+  "keystone": "Time",
+  "entries": {
+    "en": {
+      "answer": "TIME",
+      "display": "time"
+    },
+    "es": {
+      "answer": "TIEMPO",
+      "display": "tiempo",
+      "clue": "Like “tempo”, with an extra I near the start",
+      "learn": {
+        "art": "el tiempo · masculine",
+        "say": "TYEM-po",
+        "ipa": "ˈtjem.po",
+        "tip": "It also means the weather: “¿Qué tiempo hace?”",
+        "ex": "No tengo tiempo.",
+        "tr": "I don’t have time."
+      }
+    },
+    "fr": {
+      "answer": "TEMPS",
+      "display": "temps",
+      "clue": "Four consonants, and you only hear the first",
+      "soundNote": "M, P and S all stay silent.",
+      "learn": {
+        "art": "le temps · masculine",
+        "say": "tahn, through the nose",
+        "ipa": "tɑ̃",
+        "tip": "It ends in S even in the singular. It means weather too.",
+        "ex": "Prends ton temps.",
+        "tr": "Take your time."
+      }
+    },
+    "de": {
+      "answer": "ZEIT",
+      "display": "Zeit",
+      "clue": "Hidden in “___geist”",
+      "learn": {
+        "art": "die Zeit · feminine",
+        "say": "tsyte",
+        "ipa": "tsaɪ̯t",
+        "tip": "German EI always sounds like “eye”.",
+        "ex": "Ich habe keine Zeit.",
+        "tr": "I don’t have time."
+      }
+    },
+    "it": {
+      "answer": "TEMPO",
+      "display": "tempo",
+      "clue": "English borrowed it for the speed of music",
+      "learn": {
+        "art": "il tempo · masculine",
+        "say": "TEM-po",
+        "ipa": "ˈtɛm.po",
+        "tip": "“Che tempo fa?” asks about the weather, not the clock.",
+        "ex": "Non c’è tempo.",
+        "tr": "There’s no time."
+      }
+    }
+  },
+  "roots": "Tiempo, temps and tempo come from Latin tempus, as does “temporary”. In all three languages the word means weather as well. Zeit is a cousin of English “tide”, which once meant time. That’s why Christmas is still “Yuletide”."
+}

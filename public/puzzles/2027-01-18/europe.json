@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-18",
+  "region": "europe",
+  "number": 31,
+  "keystone": "Mother",
+  "entries": {
+    "en": {
+      "answer": "MOTHER",
+      "display": "mother"
+    },
+    "es": {
+      "answer": "MADRE",
+      "display": "madre",
+      "clue": "“Sierra ___”, the mountains in Mexico",
+      "learn": {
+        "art": "la madre · feminine",
+        "say": "MAH-dreh",
+        "ipa": "ˈma.ðɾe",
+        "tip": "At home, most people say “mamá”.",
+        "ex": "Mi madre vive en Sevilla.",
+        "tr": "My mother lives in Seville."
+      }
+    },
+    "fr": {
+      "answer": "MERE",
+      "display": "mère",
+      "clue": "Four letters, with two E’s",
+      "learn": {
+        "art": "la mère · feminine",
+        "say": "mehr",
+        "ipa": "mɛʁ",
+        "tip": "It sounds just like “mer”, the sea.",
+        "ex": "Ma mère adore cuisiner.",
+        "tr": "My mother loves to cook."
+      }
+    },
+    "de": {
+      "answer": "MUTTER",
+      "display": "Mutter",
+      "clue": "Spelled like speaking under your breath",
+      "learn": {
+        "art": "die Mutter · feminine",
+        "say": "MOO-ter",
+        "ipa": "ˈmʊtɐ",
+        "tip": "The plural is Mütter. At home, it’s “Mama”.",
+        "ex": "Meine Mutter ist Ärztin.",
+        "tr": "My mother is a doctor."
+      }
+    },
+    "it": {
+      "answer": "MADRE",
+      "display": "madre",
+      "clue": "The very same letters as the Spanish word",
+      "learn": {
+        "art": "la madre · feminine",
+        "say": "MAH-dreh",
+        "ipa": "ˈma.dre",
+        "tip": "With close family you drop the “the”: “mia madre”.",
+        "ex": "Mia madre è di Napoli.",
+        "tr": "My mother is from Naples."
+      }
+    }
+  },
+  "roots": "All five are one ancient word, among the oldest we can trace. Madre and mère come from Latin mater, and Mutter and mother are Germanic. It probably started with “ma”, one of the first sounds a baby makes."
+}

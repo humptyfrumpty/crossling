@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-23",
+  "region": "europe",
+  "number": 5,
+  "keystone": "Night",
+  "entries": {
+    "en": {
+      "answer": "NIGHT",
+      "display": "night"
+    },
+    "es": {
+      "answer": "NOCHE",
+      "display": "noche",
+      "clue": "“Esta ___” means tonight",
+      "learn": {
+        "art": "la noche · feminine",
+        "say": "NOH-cheh",
+        "ipa": "ˈno.tʃe",
+        "tip": "“Buenas noches” is both good evening and good night.",
+        "ex": "Hace frío esta noche.",
+        "tr": "It’s cold tonight."
+      }
+    },
+    "fr": {
+      "answer": "NUIT",
+      "display": "nuit",
+      "clue": "Van Gogh painted “La ___ étoilée”",
+      "soundNote": "The T at the end stays silent.",
+      "learn": {
+        "art": "la nuit · feminine",
+        "say": "nwee",
+        "ipa": "nɥi",
+        "tip": "Say “bonne nuit” only at bedtime. Earlier in the evening it’s “bonsoir”.",
+        "ex": "Il travaille la nuit.",
+        "tr": "He works at night."
+      }
+    },
+    "de": {
+      "answer": "NACHT",
+      "display": "Nacht",
+      "clue": "Mozart’s “Eine kleine ___musik”",
+      "learn": {
+        "art": "die Nacht · feminine",
+        "say": "nahkht",
+        "ipa": "naxt",
+        "tip": "The “ch” is the raspy sound in Scottish “loch”.",
+        "ex": "Gute Nacht, schlaf gut!",
+        "tr": "Good night, sleep well!"
+      }
+    },
+    "it": {
+      "answer": "NOTTE",
+      "display": "notte",
+      "clue": "“Buona___”, said at bedtime",
+      "learn": {
+        "art": "la notte · feminine",
+        "say": "NOHT-teh",
+        "ipa": "ˈnɔt.te",
+        "tip": "“Buonanotte” is usually written as one word.",
+        "ex": "È stata una lunga notte.",
+        "tr": "It’s been a long night."
+      }
+    }
+  },
+  "roots": "Noche, nuit and notte come from Latin nox, which also gave English “nocturnal”. Nacht and night are Germanic. All five go back to one very old word, and most still begin with N and keep a T near the end."
+}

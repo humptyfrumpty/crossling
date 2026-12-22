@@ -1,0 +1,66 @@
+{
+  "date": "2027-01-08",
+  "region": "europe",
+  "number": 21,
+  "keystone": "Milk",
+  "entries": {
+    "en": {
+      "answer": "MILK",
+      "display": "milk"
+    },
+    "es": {
+      "answer": "LECHE",
+      "display": "leche",
+      "clue": "“Dulce de ___”",
+      "learn": {
+        "art": "la leche · feminine",
+        "say": "LEH-cheh",
+        "ipa": "ˈle.tʃe",
+        "tip": "“Tres leches” is a cake soaked in three kinds of milk.",
+        "ex": "¿Quieres leche en el café?",
+        "tr": "Do you want milk in your coffee?"
+      }
+    },
+    "fr": {
+      "answer": "LAIT",
+      "display": "lait",
+      "clue": "“Café au ___”",
+      "soundNote": "The T at the end stays silent.",
+      "learn": {
+        "art": "le lait · masculine",
+        "say": "leh",
+        "ipa": "lɛ",
+        "tip": "AI sounds like the E in “bed”.",
+        "ex": "Un café avec du lait, s’il vous plaît.",
+        "tr": "A coffee with milk, please."
+      }
+    },
+    "de": {
+      "answer": "MILCH",
+      "display": "Milch",
+      "clue": "The English word, with CH where the K was",
+      "learn": {
+        "art": "die Milch · feminine",
+        "say": "milkh",
+        "ipa": "mɪlç",
+        "tip": "This “ch” is soft, like the H in “huge”.",
+        "ex": "Die Milch ist im Kühlschrank.",
+        "tr": "The milk is in the fridge."
+      }
+    },
+    "it": {
+      "answer": "LATTE",
+      "display": "latte",
+      "clue": "In Rome, it comes without coffee",
+      "learn": {
+        "art": "il latte · masculine",
+        "say": "LAHT-teh",
+        "ipa": "ˈlat.te",
+        "tip": "For the coffee drink, ask for a “caffè latte”.",
+        "ex": "Un bicchiere di latte, per favore.",
+        "tr": "A glass of milk, please."
+      }
+    }
+  },
+  "roots": "Leche, lait and latte come from Latin lac. So does “lettuce”, named for its milky juice. Milk and Milch come from an old verb for milking a cow. The Greek word for milk, gala, gave us “galaxy”, the Milky Way."
+}

@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-15",
+  "region": "europe",
+  "number": 28,
+  "keystone": "Key",
+  "entries": {
+    "en": {
+      "answer": "KEY",
+      "display": "key"
+    },
+    "es": {
+      "answer": "LLAVE",
+      "display": "llave",
+      "clue": "Starts with a double L",
+      "learn": {
+        "art": "la llave · feminine",
+        "say": "YAH-beh",
+        "ipa": "ˈʝa.βe",
+        "tip": "A “llave inglesa”, an English key, is a wrench.",
+        "ex": "No encuentro la llave.",
+        "tr": "I can’t find the key."
+      }
+    },
+    "fr": {
+      "answer": "CLE",
+      "display": "clé",
+      "clue": "Three letters. The older spelling added an F",
+      "learn": {
+        "art": "la clé · feminine",
+        "say": "klay",
+        "ipa": "kle",
+        "tip": "You’ll also see it written “clef”, as in a treble clef.",
+        "ex": "Où est la clé ?",
+        "tr": "Where’s the key?"
+      }
+    },
+    "de": {
+      "answer": "SCHLUSSEL",
+      "display": "Schlüssel",
+      "clue": "Nine letters: SCHL, then a U and a double S",
+      "learn": {
+        "art": "der Schlüssel · masculine",
+        "say": "SHLEW-sel",
+        "ipa": "ˈʃlʏsl̩",
+        "tip": "One key or ten, the word is the same: die Schlüssel.",
+        "ex": "Ich habe meinen Schlüssel vergessen.",
+        "tr": "I forgot my key."
+      }
+    },
+    "it": {
+      "answer": "CHIAVE",
+      "display": "chiave",
+      "clue": "Starts like “Chianti”",
+      "learn": {
+        "art": "la chiave · feminine",
+        "say": "KYAH-veh",
+        "ipa": "ˈkja.ve",
+        "tip": "CH in Italian is a hard K.",
+        "ex": "La chiave è nella porta.",
+        "tr": "The key is in the door."
+      }
+    }
+  },
+  "roots": "Llave, clé and chiave all come from Latin clavis. Your clavicle, or collarbone, is a “little key”. Schlüssel comes from schließen, “to close”. And key? Nobody knows where it came from."
+}

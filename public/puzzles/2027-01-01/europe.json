@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-01",
+  "region": "europe",
+  "number": 14,
+  "keystone": "Luck",
+  "entries": {
+    "en": {
+      "answer": "LUCK",
+      "display": "luck"
+    },
+    "es": {
+      "answer": "SUERTE",
+      "display": "suerte",
+      "clue": "“¡Buena ___!”, said before an exam",
+      "learn": {
+        "art": "la suerte · feminine",
+        "say": "SWAIR-teh",
+        "ipa": "ˈsweɾ.te",
+        "tip": "“Por suerte” means luckily.",
+        "ex": "¡Buena suerte!",
+        "tr": "Good luck!"
+      }
+    },
+    "fr": {
+      "answer": "CHANCE",
+      "display": "chance",
+      "clue": "Looks like an English word, but means good fortune",
+      "learn": {
+        "art": "la chance · feminine",
+        "say": "shahnss",
+        "ipa": "ʃɑ̃s",
+        "tip": "Careful: a chance to do something is usually “une occasion”.",
+        "ex": "Tu as de la chance !",
+        "tr": "You’re lucky!"
+      }
+    },
+    "de": {
+      "answer": "GLUCK",
+      "display": "Glück",
+      "clue": "“Viel ___!”, said to wish someone well",
+      "learn": {
+        "art": "das Glück · neuter",
+        "say": "glewk",
+        "ipa": "ɡlʏk",
+        "tip": "The same word also means happiness.",
+        "ex": "Viel Glück!",
+        "tr": "Good luck!"
+      }
+    },
+    "it": {
+      "answer": "FORTUNA",
+      "display": "fortuna",
+      "clue": "The Roman goddess with the wheel",
+      "learn": {
+        "art": "la fortuna · feminine",
+        "say": "for-TOO-nah",
+        "ipa": "forˈtu.na",
+        "tip": "Before an exam, Italians often say “in bocca al lupo”: into the wolf’s mouth.",
+        "ex": "Che fortuna!",
+        "tr": "What luck!"
+      }
+    }
+  },
+  "roots": "Suerte comes from Latin sors, the lot you drew. Chance comes from a word for falling, as dice do. Fortuna was a goddess. Luck and Glück are close relatives: English borrowed “luck” from Dutch or Low German in the 1400s."
+}

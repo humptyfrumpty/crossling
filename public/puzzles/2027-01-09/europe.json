@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-09",
+  "region": "europe",
+  "number": 22,
+  "keystone": "Table",
+  "entries": {
+    "en": {
+      "answer": "TABLE",
+      "display": "table"
+    },
+    "es": {
+      "answer": "MESA",
+      "display": "mesa",
+      "clue": "A flat-topped hill in the American Southwest",
+      "learn": {
+        "art": "la mesa · feminine",
+        "say": "MEH-sah",
+        "ipa": "ˈme.sa",
+        "tip": "“Sobremesa” is the time you spend chatting after a meal.",
+        "ex": "La mesa está lista.",
+        "tr": "The table is ready."
+      }
+    },
+    "fr": {
+      "answer": "TABLE",
+      "display": "table",
+      "clue": "Same five letters as English",
+      "learn": {
+        "art": "la table · feminine",
+        "say": "tahbl",
+        "ipa": "tabl",
+        "tip": "“À table !” means dinner’s ready.",
+        "ex": "Une table pour deux, s’il vous plaît.",
+        "tr": "A table for two, please."
+      }
+    },
+    "de": {
+      "answer": "TISCH",
+      "display": "Tisch",
+      "clue": "Sounds like “dish”, with a T",
+      "learn": {
+        "art": "der Tisch · masculine",
+        "say": "tish",
+        "ipa": "tɪʃ",
+        "tip": "At a German “Stammtisch”, the same friends meet every week.",
+        "ex": "Der Tisch ist reserviert.",
+        "tr": "The table is reserved."
+      }
+    },
+    "it": {
+      "answer": "TAVOLO",
+      "display": "tavolo",
+      "clue": "Starts like “tavern”, ends in -OLO",
+      "learn": {
+        "art": "il tavolo · masculine",
+        "say": "TAH-vo-lo",
+        "ipa": "ˈta.vo.lo",
+        "tip": "Once it’s set for a meal, it’s “la tavola”: “A tavola!”",
+        "ex": "Un tavolo per due, per favore.",
+        "tr": "A table for two, please."
+      }
+    }
+  },
+  "roots": "Three Latin words for one piece of furniture. Mesa comes from mensa, “table”. Table and tavolo come from tabula, a flat board. Tisch comes from discus, a round plate, just like “dish”, “desk” and “disk”."
+}

@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-13",
+  "region": "europe",
+  "number": 26,
+  "keystone": "Street",
+  "entries": {
+    "en": {
+      "answer": "STREET",
+      "display": "street"
+    },
+    "es": {
+      "answer": "CALLE",
+      "display": "calle",
+      "clue": "Starts like “call”, ends in E",
+      "learn": {
+        "art": "la calle · feminine",
+        "say": "KAH-yeh",
+        "ipa": "ˈka.ʝe",
+        "tip": "A double L sounds like the Y in “yes”.",
+        "ex": "Vivo en esta calle.",
+        "tr": "I live on this street."
+      }
+    },
+    "fr": {
+      "answer": "RUE",
+      "display": "rue",
+      "clue": "Three letters. Paris signs start with it",
+      "learn": {
+        "art": "la rue · feminine",
+        "say": "rew",
+        "ipa": "ʁy",
+        "tip": "In English, “rue” means to regret. In French it’s only a street.",
+        "ex": "C’est la première rue à gauche.",
+        "tr": "It’s the first street on the left."
+      }
+    },
+    "de": {
+      "answer": "STRASSE",
+      "display": "Straße",
+      "clue": "“Sesam___” is a German TV classic",
+      "learn": {
+        "art": "die Straße · feminine",
+        "say": "SHTRAH-suh",
+        "ipa": "ˈʃtʁaːsə",
+        "tip": "The letter ß is a sharp S. You can also write it as SS.",
+        "ex": "Die Straße ist sehr lang.",
+        "tr": "The street is very long."
+      }
+    },
+    "it": {
+      "answer": "STRADA",
+      "display": "strada",
+      "clue": "Fellini made a film called “La ___”",
+      "learn": {
+        "art": "la strada · feminine",
+        "say": "STRAH-dah",
+        "ipa": "ˈstra.da",
+        "tip": "In addresses, Italians write “via” instead.",
+        "ex": "La strada è chiusa.",
+        "tr": "The street is closed."
+      }
+    }
+  },
+  "roots": "Street, Straße and strada come from Latin via strata, “paved road”. German and English picked it up very early, from the roads the Romans built. Calle comes from callis, a narrow track. Rue comes from ruga, “wrinkle”: a crease running through the town."
+}

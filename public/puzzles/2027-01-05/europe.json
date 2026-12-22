@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-05",
+  "region": "europe",
+  "number": 18,
+  "keystone": "Cup",
+  "entries": {
+    "en": {
+      "answer": "CUP",
+      "display": "cup"
+    },
+    "es": {
+      "answer": "TAZA",
+      "display": "taza",
+      "clue": "Four letters, with a Z in the middle",
+      "learn": {
+        "art": "la taza · feminine",
+        "say": "TAH-sah",
+        "ipa": "ˈta.sa",
+        "tip": "In Spain the Z sounds like “th”: TAH-thah.",
+        "ex": "Quiero una taza de té.",
+        "tr": "I’d like a cup of tea."
+      }
+    },
+    "fr": {
+      "answer": "TASSE",
+      "display": "tasse",
+      "clue": "A “demi___” is a half-size one",
+      "learn": {
+        "art": "la tasse · feminine",
+        "say": "tahss",
+        "ipa": "tas",
+        "tip": "“Boire la tasse” means to swallow water while swimming.",
+        "ex": "Une tasse de thé, s’il vous plaît.",
+        "tr": "A cup of tea, please."
+      }
+    },
+    "de": {
+      "answer": "TASSE",
+      "display": "Tasse",
+      "clue": "Written like the French word, with the last E said aloud",
+      "learn": {
+        "art": "die Tasse · feminine",
+        "say": "TAH-suh",
+        "ipa": "ˈtasə",
+        "tip": "“Nicht alle Tassen im Schrank haben” means to be a bit crazy.",
+        "ex": "Die Tasse ist heiß.",
+        "tr": "The cup is hot."
+      }
+    },
+    "it": {
+      "answer": "TAZZA",
+      "display": "tazza",
+      "clue": "Like the Spanish word, with a double Z",
+      "learn": {
+        "art": "la tazza · feminine",
+        "say": "TAHT-sah",
+        "ipa": "ˈtat.tsa",
+        "tip": "A double Z is a strong “ts”, as in pizza.",
+        "ex": "La tazza è sul tavolo.",
+        "tr": "The cup is on the table."
+      }
+    }
+  },
+  "roots": "Taza, tasse, Tasse and tazza all go back to an Arabic word for a bowl, tasa, which came from Persian. It reached Europe with trade around the Mediterranean. Cup took a separate road, from Latin cuppa."
+}

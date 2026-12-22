@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-25",
+  "region": "europe",
+  "number": 7,
+  "keystone": "Gift",
+  "entries": {
+    "en": {
+      "answer": "GIFT",
+      "display": "gift"
+    },
+    "es": {
+      "answer": "REGALO",
+      "display": "regalo",
+      "clue": "Starts like “regal”",
+      "learn": {
+        "art": "el regalo · masculine",
+        "say": "rreh-GAH-lo",
+        "ipa": "reˈɣa.lo",
+        "tip": "“De regalo” means thrown in for free.",
+        "ex": "Este regalo es para ti.",
+        "tr": "This gift is for you."
+      }
+    },
+    "fr": {
+      "answer": "CADEAU",
+      "display": "cadeau",
+      "clue": "Ends in -EAU, like “bureau”",
+      "soundNote": "The last three letters make one sound: oh.",
+      "learn": {
+        "art": "le cadeau · masculine",
+        "say": "kah-DOH",
+        "ipa": "ka.do",
+        "tip": "The plural is cadeaux, and it sounds the same.",
+        "ex": "Merci pour le cadeau !",
+        "tr": "Thanks for the gift!"
+      }
+    },
+    "de": {
+      "answer": "GESCHENK",
+      "display": "Geschenk",
+      "clue": "Begins with GE and hides a “shenk” sound",
+      "learn": {
+        "art": "das Geschenk · neuter",
+        "say": "guh-SHENK",
+        "ipa": "ɡəˈʃɛŋk",
+        "tip": "Careful: the German word “Gift” means poison.",
+        "ex": "Das ist ein schönes Geschenk.",
+        "tr": "That’s a lovely gift."
+      }
+    },
+    "it": {
+      "answer": "REGALO",
+      "display": "regalo",
+      "clue": "The very same letters as the Spanish word",
+      "learn": {
+        "art": "il regalo · masculine",
+        "say": "reh-GAH-lo",
+        "ipa": "reˈɡa.lo",
+        "tip": "“Regalare” means to give something as a present.",
+        "ex": "Ho un regalo per te.",
+        "tr": "I have a gift for you."
+      }
+    }
+  },
+  "roots": "Regalo is shared by Spanish and Italian. Cadeau came from the south of France, and once meant a fancy capital letter. Geschenk comes from schenken, which first meant “to pour someone a drink”. As for German Gift, a “giving” slowly became a dose, and then a poison."
+}
