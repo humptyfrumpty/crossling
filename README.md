@@ -37,6 +37,15 @@ tools/validate-puzzle.js
 test/
 ```
 
+## Live site
+
+The live site is hosted free on Cloudflare Pages, connected to this repository. Every merge to `main` rebuilds and publishes it in about a minute; every pull request gets its own preview address.
+
+- Build command: `npm run build` (the testing buttons are left out of this build)
+- Build output directory: `dist`
+- Node version: 22, from `.node-version`
+- Caching rules: `public/_headers`. Built files are cached for a year (their names change on every build); puzzles and the page are always checked for a newer copy.
+
 ## Testing buttons
 
 A playtest build hides its testing buttons from everyone who opens the shared link. Add `#testing` to the end of the address, then tap "?" to find "Solve puzzle" and "Start this puzzle over".
