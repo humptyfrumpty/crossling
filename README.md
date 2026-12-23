@@ -31,11 +31,13 @@ src/
     name.js             the game's name
   ui/                   app (boxes, pile), how to play, learn card, the pop-up sheet
   services/             one file per outside concern: puzzles, storage, analytics
+  numbers.js            the owner's private numbers page (numbers.html)
   styles/               tokens.css (colours, fonts), app.css
 public/puzzles/
   index.json            which dates exist per region
   YYYY-MM-DD/europe.json one file per day per region
 tools/validate-puzzle.js
+worker/                 the server: keeps the play counts
 test/
 ```
 
@@ -48,6 +50,18 @@ The live site is hosted free on Cloudflare Workers, as the Worker named `wordpor
 - Build output directory: `dist`
 - Node version: 22, from `.node-version`
 - Caching rules: `public/_headers`. Built files are cached for a year (their names change on every build); puzzles and the page are always checked for a newer copy.
+
+## Counting players
+
+The game counts how many people play, come back, finish, share and tap Next stop. No outside company is involved.
+
+- **What is sent:** a random number made on the device, the puzzle's date, and one of `played`, `finished`, `shared`, `next`, `nextDone`. Each is sent once a day. `src/services/analytics.js` is the only file that sends anything.
+- **Where it goes:** `/api/count` in `worker/index.js`, which keeps it in a small database (a Durable Object) that belongs to the Worker. It is created on the first deploy. Pull request previews get their own empty one.
+- **What it means:** `worker/counts.js` does the sums. Coming back a week later is playing 7 or 8 days after the first day. Players whose time isn't up yet are left out of a rate.
+- **Reading it:** `/numbers`, opened once per device with the owner's private link (`/numbers#key`). That also leaves the device out of the counts.
+- **The key:** only its SHA-256 is in `wrangler.jsonc`, twice. To change it, make a long random key, replace both fingerprints and deploy. The old link stops working.
+
+Playtest builds and `npm run dev` count nothing. To try the counting, run `npx wrangler dev`.
 
 ## Testing buttons
 

@@ -3,7 +3,7 @@ import * as G from '../game/engine.js';
 import { pickToday } from '../game/days.js';
 import { loadPuzzle } from '../services/puzzles.js';
 import * as storage from '../services/storage.js';
-import { track } from '../services/analytics.js';
+import { track, sendWaiting } from '../services/analytics.js';
 import { sayWord, isSpeaking } from '../services/audio.js';
 import { playSfx, setSfx, setupSfx, hushSfx } from '../services/sfx.js';
 import { hasNext, newNext, isNextDone } from '../game/next.js';
@@ -36,6 +36,7 @@ export async function startApp(opts) {
   bindEvents();
   await show(pickToday(dates));
   if (!store.seenHow) help();
+  sendWaiting();
 }
 
 const key = () => `${p.date}:${region}`;
@@ -214,7 +215,9 @@ function after(result, landed) {
 function act(fn, landed) {
   if (st.done) return;
   if (flood) finishFlood(); // already on to the next word
-  startClock(); after(fn(), landed);
+  startClock();
+  track('puzzle_played', { date: p.date }); // the first move is what counts as playing, not opening the page
+  after(fn(), landed);
 }
 
 function help() {
