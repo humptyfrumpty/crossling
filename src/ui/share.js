@@ -6,10 +6,10 @@ export function bindShare(el, p, st) {
   const pre = el.querySelector('#sharetxt'), copy = el.querySelector('#copy');
   pre.textContent = shareText(p, st);
   copy.onclick = async () => {
+    track('share_tapped', { date: p.date }); // counts even when the browser blocks copying
     try {
       await navigator.clipboard.writeText(pre.textContent);
       copy.textContent = 'Copied!';
-      track('result_shared', { date: p.date });
     } catch {
       // The browser won't let us copy, so show the text, already selected.
       pre.hidden = false;

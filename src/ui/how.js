@@ -12,5 +12,6 @@ export function openHow({ extra = '', closed } = {}) {
     <li><b>Stuck? Tap Skip.</b> That language comes back at the end.</li>
     <li><b>Want more? Go to the Next stop.</b> Put today’s words into four new sentences.</li>
   </ul>
+  <p class="sub">We count plays with a random number for each device. We never see your name or who you are.</p>
   <button class="btn main" data-close>Let’s play</button>${extra}</div>`, closed);
 }

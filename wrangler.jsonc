@@ -1,13 +1,19 @@
 {
-  // Cloudflare Worker that serves the built game as static files.
+  // Cloudflare Worker that serves the built game as static files and keeps the play counts.
   // "name" must match the Worker's name in the Cloudflare dashboard.
   "name": "wordport",
   "compatibility_date": "2026-12-17",
   "workers_dev": true,
   // Runs before every deploy, so the dashboard needs no build command of its own.
   "build": { "command": "npm run build" },
-  "assets": { "directory": "./dist" },
-  // Pull requests get their own preview address. Cloudflare needs this block even when empty.
+  // Files are served as before; only /api/* runs code.
+  "main": "worker/index.js",
+  "assets": { "directory": "./dist", "run_worker_first": ["/api/*"] },
+  // The counts live in one small database that comes with the Worker, so nothing needs setting up by hand.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Counts"] }],
+  // The fingerprint (SHA-256) of the key in the owner's private link. The key itself is never in this repository.
+  "vars": { "OWNER_KEY_SHA256": "15c2d2913d8203662908a744bb935ac4e8f958a764be8baa8fbd2f8953f7b6be" },
+  // Pull requests get their own preview address, with their own empty counts. Cloudflare needs this block.
   "preview_urls": true,
-  "previews": {}
+  "previews": { "vars": { "OWNER_KEY_SHA256": "15c2d2913d8203662908a744bb935ac4e8f958a764be8baa8fbd2f8953f7b6be" } }
 }
